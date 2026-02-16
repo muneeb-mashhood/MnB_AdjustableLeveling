@@ -233,20 +233,44 @@
 			id="adjlvl_title_ChangesPopup" 
 			text="ADJUSTABLE LEVELING CHANGES" />
 		<string 
-			id="adjlvl_title_ChangesPopupText_1_2_12_2" 
+			id="adjlvl_title_ChangesPopupText_1_13_2" 
 			text=">> ATTENTION !!
-			Adjustable Leveling has been updated and its skill modifier settings have been reworked:
+			Adjustable Leveling v1.13.2 update notes:
 			
-			- General skill user modifiers no longer override each other and instead apply depending on skill user.
-			- Specific skill modifiers are treated as factors further modifying the result.
+			- Added complete localization fallback keys for all referenced native skill IDs and TOR skill IDs.
+			- Improved localization consistency between English and German language files.
+			- Includes recent War Sails naval skill integration and diagnostics improvements.
 			
 			Total skill gain = (gain * user modifier * specific modifier)
-			WARNING: modifiers which are set to 0 will cause the skill not to progress!
+			WARNING: modifiers set to 0 will stop skill progress!
 			
-			>> Check the settings before continuing a campaign!" />
+			>> Please review localization and naval skill multipliers in MCM." />
 		<string 
 			id="adjlvl_title_PopupAttention" 
 			text="ATTENTION" />
+
+		<!-- FALLBACK SKILL/TOR KEYS USED IN CODE -->
+		<string id="PiHpR4QL" text="One Handed" />
+		<string id="t78atYqH" text="Two Handed" />
+		<string id="haax8kMa" text="Polearm" />
+		<string id="5rj7xQE4" text="Bow" />
+		<string id="TTWL7RLe" text="Crossbow" />
+		<string id="2wclahIJ" text="Throwing" />
+		<string id="p9i3zRm9" text="Riding" />
+		<string id="skZS2UlW" text="Athletics" />
+		<string id="smithingskill" text="Smithing" />
+		<string id="LJ6Krlbr" text="Scouting" />
+		<string id="m8o51fc7" text="Tactics" />
+		<string id="V0ZMJ0PX" text="Roguery" />
+		<string id="EGeY1gfs" text="Charm" />
+		<string id="HsLfmEmb" text="Leadership" />
+		<string id="GmcgoiGy" text="Trade" />
+		<string id="stewardskill" text="Steward" />
+		<string id="JKH59XNp" text="Medicine" />
+		<string id="engineeringskill" text="Engineering" />
+		<string id="tor_skill_faith_str" text="Faith" />
+		<string id="tor_skill_gunpowder_str" text="Gunpowder" />
+		<string id="tor_skill_spellcraft_str" text="Spellcraft" />
 			
 	</strings>
 </base>

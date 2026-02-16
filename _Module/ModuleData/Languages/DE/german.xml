@@ -234,20 +234,44 @@
 			id="adjlvl_title_ChangesPopup" 
 			text="ADJUSTABLE LEVELING ÄNDERUNGEN" />
 		<string 
-			id="adjlvl_title_ChangesPopupText_1_2_12_2" 
+			id="adjlvl_title_ChangesPopupText_1_13_2" 
 			text=">> ACHTUNG !!
-			Adjustable Leveling wurde aktualisiert und die Fertigkeits Multiplikator Einstellungen überarbeitet.
+			Adjustable Leveling v1.13.2 Änderungsnotizen:
 			
-			- Generelle benutzerabhängige Fertigkeits-Multiplikatoren überschreiben einander nicht länger und werden stattdessen je nach Benutzer angewendet.
-			- Spezielle Fertigkeits-Multiplikatoren werden als Faktor zu diesen hinzugerechnet.
+			- Vollständige Lokalisierungs-Fallback-Schlüssel für alle verwendeten nativen Fertigkeits-IDs und TOR-Fertigkeits-IDs hinzugefügt.
+			- Lokalisierungskonsistenz zwischen Englisch und Deutsch verbessert.
+			- Enthält die aktuellen Verbesserungen zur War-Sails-Seefahrer-Integration und Diagnoseprotokollierung.
 			
 			Gesamte Fertigkeitspunkte = (Erhaltene * genereller Multi. * spezieller Multi.)
-			WARNUNG: ein Multiplikator mit Wert 0 setzt weitere Fertigkeitssteigerung aus!
+			WARNUNG: Multiplikatoren mit Wert 0 stoppen den Fertigkeitsfortschritt!
 			
-			>> Überprüfe die Einstellungen bevor eine Kampagne forgesetzt wird!" />
+			>> Bitte überprüfe Lokalisierung und Seefahrer-Fertigkeitsmultiplikatoren im MCM." />
 		<string 
 			id="adjlvl_title_PopupAttention" 
 			text="ACHTUNG" />
+
+		<!-- FALLBACK SCHLUESSEL FUER FERTIGKEITEN/TOR -->
+		<string id="PiHpR4QL" text="Einhand" />
+		<string id="t78atYqH" text="Zweihand" />
+		<string id="haax8kMa" text="Stangenwaffen" />
+		<string id="5rj7xQE4" text="Bogen" />
+		<string id="TTWL7RLe" text="Armbrust" />
+		<string id="2wclahIJ" text="Wurfwaffen" />
+		<string id="p9i3zRm9" text="Reiten" />
+		<string id="skZS2UlW" text="Athletik" />
+		<string id="smithingskill" text="Schmieden" />
+		<string id="LJ6Krlbr" text="Spaehen" />
+		<string id="m8o51fc7" text="Taktik" />
+		<string id="V0ZMJ0PX" text="Gaunerei" />
+		<string id="EGeY1gfs" text="Charme" />
+		<string id="HsLfmEmb" text="Fuehrung" />
+		<string id="GmcgoiGy" text="Handel" />
+		<string id="stewardskill" text="Verwalter" />
+		<string id="JKH59XNp" text="Heilkunde" />
+		<string id="engineeringskill" text="Ingenieurskunst" />
+		<string id="tor_skill_faith_str" text="Glaube" />
+		<string id="tor_skill_gunpowder_str" text="Schwarzpulver" />
+		<string id="tor_skill_spellcraft_str" text="Zauberkunst" />
 			
 	</strings>
 </base>

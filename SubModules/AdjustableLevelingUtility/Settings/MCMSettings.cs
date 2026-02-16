@@ -13,6 +13,7 @@ using System.Reflection;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
+using TaleWorlds.ObjectSystem;
 
 namespace AdjustableLeveling.Settings
 {
@@ -48,6 +49,13 @@ namespace AdjustableLeveling.Settings
 
 		private const string SkillLevelingCompanionSkillsGroupName = "{=adjlvl_group_SkillLeveling}Skill Leveling/{=adjlvl_group_CompanionSkills}Companion Skills";
 		private const string CompanionSpecificSkillHintText = "{=adjlvl_hint_CompanionSkillSpecific}Further modifies Companion skills with a factor. [Default: 1.00]";
+
+		private static readonly HashSet<string> WarSailsSkillIds = new(StringComparer.InvariantCultureIgnoreCase)
+		{
+			"Mariner",
+			"Boatswain",
+			"Shipmaster",
+		};
 		#endregion
 
 		#region PROPERTIES
@@ -60,6 +68,7 @@ namespace AdjustableLeveling.Settings
 		private Dictionary<int, Func<SkillUserEnum, float>> SkillModifierGetters { get; } = [];
 		private List<int> WarnMissingSkillGetterOnceList { get; } = [];
 		private List<int> WarnMissingSkillModifierOnceList { get; } = [];
+		private HashSet<int> WarSailsSkillRuntimeSeenHashCodes { get; } = [];
 
 		#region SETTINGS PROPERTIES
 		#region CHARACTER LEVELING MODIFIERS
@@ -102,7 +111,7 @@ namespace AdjustableLeveling.Settings
 		public float TroopXPModifier { get; set; } = 1f;
 		public bool EnableLogging { get; set; } = false;
 
-		public bool WarningShown_1_2_12_2 { get; set; } = false;
+		public bool WarningShown_1_13_2 { get; set; } = false;
 		public Action OpenLogFolderAction { get; set; }
 		public Action ResetAllValuesAction { get; set; }
 		#endregion
@@ -353,9 +362,9 @@ namespace AdjustableLeveling.Settings
 						.SetOrder(_otherPropertyOrder++))
 
 					.AddBool(
-						nameof(WarningShown_1_2_12_2),
+						nameof(WarningShown_1_13_2),
 						"{=adjlvl_name_DisableStartUpWarning}Uncheck to show version warning on startup again",
-						new ProxyRef<bool>(() => WarningShown_1_2_12_2, v => WarningShown_1_2_12_2 = v), b => b
+						new ProxyRef<bool>(() => WarningShown_1_13_2, v => WarningShown_1_13_2 = v), b => b
 						.SetHintText("{=adjlvl_hint_DisableStartUpWarning}Show the version warning again on starting the game")
 						.SetOrder(_otherPropertyOrder++))
 
@@ -452,29 +461,30 @@ namespace AdjustableLeveling.Settings
 
 		public void AttentionWindow(bool isContinuedGame)
 		{
-			if (WarningShown_1_2_12_2)
+			if (WarningShown_1_13_2)
 				return;
 
 			// Version warning popup
 			InformationManager.ShowInquiry(new InquiryData(
 				LocalizationUtils.Localize("{=adjlvl_title_ChangesPopup}ADJUSTABLE LEVELING CHANGES"),
-				LocalizationUtils.Localize("{=adjlvl_title_ChangesPopupText_1_2_12_2}>> ATTENTION !!" +
-				"\nAdjustable Leveling has been updated and its skill modifier settings have been reworked:" +
+				LocalizationUtils.Localize("{=adjlvl_title_ChangesPopupText_1_13_2}>> ATTENTION !!" +
+				"\nAdjustable Leveling v1.13.2 update notes:" +
 				"\n" +
-				"\n- General skill user modifiers no longer override each other and instead apply depending on skill user." +
-				"\n- Specific skill modifiers are treated as factors further modifying the result." +
+				"\n- Added complete localization fallback keys for all referenced native skill IDs and TOR skill IDs." +
+				"\n- Improved localization consistency between English and German language files." +
+				"\n- Includes recent War Sails naval skill integration and diagnostics improvements." +
 				"\n" +
 				"\nTotal skill gain = (gain * user modifier * specific modifier)" +
-				"\nWARNING: modifiers which are set to 0 will cause the skill not to progress!" +
+				"\nWARNING: modifiers set to 0 will stop skill progress!" +
 				"\n" +
-				"\n>> Check the settings before continuing a campaign!"),
+				"\n>> Please review localization and naval skill multipliers in MCM."),
 				true,
 				false,
 				LocalizationUtils.Localize("{=adjlvl_title_PopupAttention}ATTENTION"),
 				"",
 				() =>
 				{
-					WarningShown_1_2_12_2 = true;
+					WarningShown_1_13_2 = true;
 					BaseSettingsProvider.Instance?.SaveSettings(isContinuedGame ? PerCampaignSettings : GlobalSettings);
 				},
 				() => { }));
@@ -582,10 +592,21 @@ namespace AdjustableLeveling.Settings
 			if (skill != null)
 			{
 				var hashCode = skill.GetHashCode();
+				if (!SkillModifierGetters.ContainsKey(hashCode))
+					TryRegisterRuntimeOptionalSkillGetter(skill);
+
 				if (SkillModifierGetters.TryGetValue(hashCode, out var func))
+				{
 					skillModifier = func(skillUser);
+
+					if (IsWarSailsSkill(skill) && WarSailsSkillRuntimeSeenHashCodes.Add(hashCode))
+						GeneralUtility.TraceOnce($"war-sails-runtime-hit:{skill.StringId}:{hashCode}", $"[WarSails] Runtime skill modifier resolved for '{skill.StringId}' ({skill.Name}) with user '{skillUser}', skill-modifier {skillModifier:0.00}.");
+				}
 				else
 				{
+					if (IsWarSailsSkill(skill))
+						GeneralUtility.TraceOnce($"war-sails-runtime-miss:{skill.StringId}:{hashCode}", $"[WarSails] Runtime skill modifier getter missing for '{skill.StringId}' ({skill.Name}), hash {hashCode}; falling back to user-only modifier '{skillUser}'.");
+
 					// getter not found
 					if (!WarnMissingSkillGetterOnceList.Contains(hashCode))
 					{
@@ -633,15 +654,156 @@ namespace AdjustableLeveling.Settings
 			return output;
 		}
 
-		private void AddOptionalDefaultSkill(string id, string name, string defaultSkillsPropertyName)
+		private static bool IsWarSailsSkillId(string id)
+		{
+			if (string.IsNullOrWhiteSpace(id))
+				return false;
+
+			return WarSailsSkillIds.Contains(id);
+		}
+
+		private static bool IsWarSailsSkill(SkillObject skill)
+		{
+			if (skill == null)
+				return false;
+
+			return IsWarSailsSkillId(skill.StringId) || IsWarSailsSkillId(skill.Name?.ToString());
+		}
+
+		private static SkillObject ResolveOptionalSkillObject(string id, string defaultSkillsPropertyName)
 		{
 			try
 			{
 				var property = typeof(DefaultSkills).GetProperty(defaultSkillsPropertyName, BindingFlags.Public | BindingFlags.Static);
-				if (property == null || !typeof(SkillObject).IsAssignableFrom(property.PropertyType))
-					return;
+				if (property != null && typeof(SkillObject).IsAssignableFrom(property.PropertyType))
+				{
+					var skillFromProperty = property.GetValue(null) as SkillObject;
+					if (skillFromProperty != null)
+						return skillFromProperty;
+				}
+			}
+			catch
+			{
+			}
 
-				AddSkill(id, name, () => (SkillObject)property.GetValue(null));
+			try
+			{
+				return MBObjectManager.Instance?.GetObject<SkillObject>(id);
+			}
+			catch
+			{
+				return null;
+			}
+		}
+
+		private static string ResolveWarSailsSkillId(SkillObject skill)
+		{
+			if (skill == null)
+				return null;
+
+			foreach (var knownId in WarSailsSkillIds)
+			{
+				if (knownId.Equals(skill.StringId, StringComparison.InvariantCultureIgnoreCase)
+					|| knownId.Equals(skill.Name?.ToString(), StringComparison.InvariantCultureIgnoreCase))
+					return knownId;
+			}
+
+			return null;
+		}
+
+		private void EnsureSkillModifierDefaults(string id)
+		{
+			if (string.IsNullOrWhiteSpace(id))
+				return;
+
+			if (!SkillXPModifiers.ContainsKey(PlayerTag + id))
+				SkillXPModifiers[PlayerTag + id] = 1f;
+			if (!SkillXPModifiers.ContainsKey(NPCTag + id))
+				SkillXPModifiers[NPCTag + id] = 1f;
+			if (!SkillXPModifiers.ContainsKey(ClanTag + id))
+				SkillXPModifiers[ClanTag + id] = 1f;
+			if (!SkillXPModifiers.ContainsKey(CompanionTag + id))
+				SkillXPModifiers[CompanionTag + id] = 1f;
+		}
+
+		private void RegisterSkillModifierGetter(string id, SkillObject skill, bool runtimeRegistration = false)
+		{
+			if (string.IsNullOrWhiteSpace(id) || skill == null)
+				return;
+
+			var hashCode = skill.GetHashCode();
+			SkillModifierGetters[hashCode] = skillUser =>
+			{
+				var found = false;
+				var modifier = 1f;
+				switch (skillUser)
+				{
+					case SkillUserEnum.Player:
+						if (SkillXPModifiers.TryGetValue(PlayerTag + id, out modifier))
+							found = true;
+						break;
+					default:
+					case SkillUserEnum.NPC:
+						if (SkillXPModifiers.TryGetValue(NPCTag + id, out modifier))
+							found = true;
+						break;
+					case SkillUserEnum.Clan:
+						if (SkillXPModifiers.TryGetValue(ClanTag + id, out modifier))
+							found = true;
+						break;
+					case SkillUserEnum.Companion:
+						if (SkillXPModifiers.TryGetValue(CompanionTag + id, out modifier))
+							found = true;
+						break;
+				}
+
+				if (!found && !WarnMissingSkillModifierOnceList.Contains(hashCode))
+				{
+					GeneralUtility.Message($"WARNING: Adjustable Leveling could not find skill xp modifier '{id}' ({skill.Name}) for '{skillUser}' in {nameof(SkillXPModifiers)}, defaulting 1x [will only warn once]", false, Colors.Yellow);
+					WarnMissingSkillModifierOnceList.Add(hashCode);
+				}
+#if DEBUG_PRINT
+				GeneralUtility.Message($"{nameof(SkillModifierGetters)}: {skillUser} {skill.Name} -> {modifier}", false);
+#endif
+				return modifier;
+			};
+
+			if (runtimeRegistration)
+				GeneralUtility.TraceOnce($"war-sails-runtime-register:{id}:{hashCode}", $"[WarSails] Runtime auto-registered getter for '{id}' (resolved as '{skill.StringId}', hash: {hashCode}).");
+		}
+
+		private bool TryRegisterRuntimeOptionalSkillGetter(SkillObject skill)
+		{
+			if (!IsWarSailsSkill(skill))
+				return false;
+
+			var hashCode = skill.GetHashCode();
+			if (SkillModifierGetters.ContainsKey(hashCode))
+				return true;
+
+			var id = ResolveWarSailsSkillId(skill);
+			if (string.IsNullOrWhiteSpace(id))
+				return false;
+
+			EnsureSkillModifierDefaults(id);
+			RegisterSkillModifierGetter(id, skill, runtimeRegistration: true);
+			return true;
+		}
+
+		private void AddOptionalDefaultSkill(string id, string name, string defaultSkillsPropertyName)
+		{
+			try
+			{
+				AddSkill(id, name, () => ResolveOptionalSkillObject(id, defaultSkillsPropertyName));
+
+				if (IsWarSailsSkillId(id))
+				{
+					var initialSkill = ResolveOptionalSkillObject(id, defaultSkillsPropertyName);
+					if (initialSkill != null)
+						GeneralUtility.TraceOnce($"war-sails-skill-source:{id}", $"[WarSails] Skill '{id}' settings registered and currently resolvable as '{initialSkill.StringId}'.");
+					else
+						GeneralUtility.TraceOnce($"war-sails-skill-source-missing:{id}", $"[WarSails] Skill '{id}' settings registered for MCM; skill object not yet resolvable at init, runtime fallback will be used.");
+				}
 			}
 			catch (Exception exc)
 			{
@@ -712,6 +874,7 @@ namespace AdjustableLeveling.Settings
 
 				WarnMissingSkillGetterOnceList.Clear();
 				WarnMissingSkillModifierOnceList.Clear();
+				WarSailsSkillRuntimeSeenHashCodes.Clear();
 				InitializeSkillModifierGetters();
 				DebugTraceUtility.Enabled = EnableLogging;
 
@@ -766,6 +929,7 @@ namespace AdjustableLeveling.Settings
 		{
 			// clear previous skill modifier getters just in case
 			SkillModifierGetters.Clear();
+			WarSailsSkillRuntimeSeenHashCodes.Clear();
 
 			// initialize skill modifier getters from skill object getters
 			foreach (var item in SkillObjectGetters)
@@ -774,47 +938,18 @@ namespace AdjustableLeveling.Settings
 				try
 				{
 					var skill = item.Value();
-					var hashCode = skill.GetHashCode();
-					SkillModifierGetters[hashCode] = skillUser =>
+					if (skill == null)
 					{
-						var found = false;
-						var modifier = 1f;
-						switch (skillUser)
-						{
-							// Player skill modifier
-							case SkillUserEnum.Player:
-								if (SkillXPModifiers.TryGetValue(PlayerTag + id, out modifier))
-									found = true;
-								break;
-							// NPC skill modifier
-							default:
-							case SkillUserEnum.NPC:
-								if (SkillXPModifiers.TryGetValue(NPCTag + id, out modifier))
-									found = true;
-								break;
-							// Clan skill modifier
-							case SkillUserEnum.Clan:
-								if (SkillXPModifiers.TryGetValue(ClanTag + id, out modifier))
-									found = true;
-								break;
-							// Companion skill modifier
-							case SkillUserEnum.Companion:
-								if (SkillXPModifiers.TryGetValue(CompanionTag + id, out modifier))
-									found = true;
-								break;
-						}
+						if (IsWarSailsSkillId(id))
+							GeneralUtility.TraceOnce($"war-sails-skill-null:{id}", $"[WarSails] Skill '{id}' getter returned null while building skill modifier getters.");
 
-						// check if skill was found, show warning and return 1
-						if (!found && !WarnMissingSkillModifierOnceList.Contains(hashCode))
-						{
-							GeneralUtility.Message($"WARNING: Adjustable Leveling could not find skill xp modifier '{id}' ({skill.Name}) for '{skillUser}' in {nameof(SkillXPModifiers)}, defaulting 1x [will only warn once]", false, Colors.Yellow);
-							WarnMissingSkillModifierOnceList.Add(hashCode);
-						}
-#if DEBUG_PRINT
-						GeneralUtility.Message($"{nameof(SkillModifierGetters)}: {skillUser} {skill.Name} -> {modifier}", false);
-#endif
-						return modifier;
-					};
+						continue;
+					}
+
+					var hashCode = skill.GetHashCode();
+					if (IsWarSailsSkillId(id) || IsWarSailsSkill(skill))
+						GeneralUtility.TraceOnce($"war-sails-getter-registered:{id}", $"[WarSails] Registered skill modifier getter for '{id}' (resolved as '{skill.StringId}', hash: {hashCode}).");
+					RegisterSkillModifierGetter(id, skill);
 				}
 				catch (Exception exception)
 				{
