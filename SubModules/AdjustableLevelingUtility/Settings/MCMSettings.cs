@@ -110,8 +110,6 @@ namespace AdjustableLeveling.Settings
 		#region OTHER STUFF
 		public float TroopXPModifier { get; set; } = 1f;
 		public bool EnableLogging { get; set; } = false;
-
-		public bool WarningShown_1_13_2 { get; set; } = false;
 		public Action OpenLogFolderAction { get; set; }
 		public Action ResetAllValuesAction { get; set; }
 		#endregion
@@ -361,13 +359,6 @@ namespace AdjustableLeveling.Settings
 						.SetHintText("WARNING: This can generate a lot of logs very quickly and grow to large file sizes. Logs are written to %USERPROFILE%\\Documents\\Mount and Blade II Bannerlord\\Configs\\ModLogs\\AdjustableLeveling*.log. Enable only for troubleshooting and disable when done. [Default: Off]")
 						.SetOrder(_otherPropertyOrder++))
 
-					.AddBool(
-						nameof(WarningShown_1_13_2),
-						"{=adjlvl_name_DisableStartUpWarning}Uncheck to show version warning on startup again",
-						new ProxyRef<bool>(() => WarningShown_1_13_2, v => WarningShown_1_13_2 = v), b => b
-						.SetHintText("{=adjlvl_hint_DisableStartUpWarning}Show the version warning again on starting the game")
-						.SetOrder(_otherPropertyOrder++))
-
 					.AddButton(
 						nameof(OpenLogFolderAction),
 						"Open Log Folder",
@@ -457,37 +448,6 @@ namespace AdjustableLeveling.Settings
 			// register global settings
 			GlobalSettings.Register();
 			DebugTraceUtility.Enabled = EnableLogging;
-		}
-
-		public void AttentionWindow(bool isContinuedGame)
-		{
-			if (WarningShown_1_13_2)
-				return;
-
-			// Version warning popup
-			InformationManager.ShowInquiry(new InquiryData(
-				LocalizationUtils.Localize("{=adjlvl_title_ChangesPopup}ADJUSTABLE LEVELING CHANGES"),
-				LocalizationUtils.Localize("{=adjlvl_title_ChangesPopupText_1_13_2}>> ATTENTION !!" +
-				"\nAdjustable Leveling v1.13.2 update notes:" +
-				"\n" +
-				"\n- Added complete localization fallback keys for all referenced native skill IDs and TOR skill IDs." +
-				"\n- Improved localization consistency between English and German language files." +
-				"\n- Includes recent War Sails naval skill integration and diagnostics improvements." +
-				"\n" +
-				"\nTotal skill gain = (gain * user modifier * specific modifier)" +
-				"\nWARNING: modifiers set to 0 will stop skill progress!" +
-				"\n" +
-				"\n>> Please review localization and naval skill multipliers in MCM."),
-				true,
-				false,
-				LocalizationUtils.Localize("{=adjlvl_title_PopupAttention}ATTENTION"),
-				"",
-				() =>
-				{
-					WarningShown_1_13_2 = true;
-					BaseSettingsProvider.Instance?.SaveSettings(isContinuedGame ? PerCampaignSettings : GlobalSettings);
-				},
-				() => { }));
 		}
 
 		public void OnGameStart()

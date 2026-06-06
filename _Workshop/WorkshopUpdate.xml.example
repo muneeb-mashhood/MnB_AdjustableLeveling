@@ -6,7 +6,7 @@
     <UpdateItem>
         <ModuleFolder Value="__MODULE_FOLDER__"/>
         <!-- A direct path of your module -->
-        <ChangeNotes Value="v1.13.2&#10;- localization and release notes update" />
+        <ChangeNotes Value="v1.13.3&#10;- Removed the startup version alert popup and its MCM toggle.&#10;- Cleaned up related localization keys and persisted settings data.&#10;- Updated release metadata for the current build." />
         <!-- Insert patch notes -->
         <Tags> 
             <!-- You can use the following tags: -->

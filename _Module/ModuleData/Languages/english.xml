@@ -199,13 +199,6 @@
 			id="adjlvl_hint_TroopXPModifier" 
 			text="Modifies XP gained for upgrading troops. (Required XP numbers in roster will show unmodified values, but dropping equipment is limited to modified value.) [Default 1.00]" />
 		
-		<string 
-			id="adjlvl_name_DisableStartUpWarning" 
-			text="Uncheck to show version warning on startup again" />
-		<string 
-			id="adjlvl_hint_DisableStartUpWarning" 
-			text="Show the version warning again on starting the game" />
-		
 		<!-- SMITHING RESEARCH -->
 		
 		<string 
@@ -227,28 +220,6 @@
 			text="Adjust smithing part research gain rate when in free build mode. With the default setting, unlocking parts is slow in free build mode. [Default: 10%]" />
 			
 			
-		<!-- OTHER TEXTS -->
-		
-		<string 
-			id="adjlvl_title_ChangesPopup" 
-			text="ADJUSTABLE LEVELING CHANGES" />
-		<string 
-			id="adjlvl_title_ChangesPopupText_1_13_2" 
-			text=">> ATTENTION !!
-			Adjustable Leveling v1.13.2 update notes:
-			
-			- Added complete localization fallback keys for all referenced native skill IDs and TOR skill IDs.
-			- Improved localization consistency between English and German language files.
-			- Includes recent War Sails naval skill integration and diagnostics improvements.
-			
-			Total skill gain = (gain * user modifier * specific modifier)
-			WARNING: modifiers set to 0 will stop skill progress!
-			
-			>> Please review localization and naval skill multipliers in MCM." />
-		<string 
-			id="adjlvl_title_PopupAttention" 
-			text="ATTENTION" />
-
 		<!-- FALLBACK SKILL/TOR KEYS USED IN CODE -->
 		<string id="PiHpR4QL" text="One Handed" />
 		<string id="t78atYqH" text="Two Handed" />

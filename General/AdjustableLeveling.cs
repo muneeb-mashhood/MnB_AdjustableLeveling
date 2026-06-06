@@ -68,9 +68,6 @@ public class AdjustableLeveling : MBSubModuleBase
 
 			MCMSettings.Settings.Build();
 			GeneralUtility.Trace($"{nameof(AdjustableLeveling)}.{nameof(OnBeforeInitialModuleScreenSetAsRoot)}: settings built");
-
-			if (!TaleWorlds.MountAndBlade.Module.CurrentModule.StartupInfo.IsContinueGame)
-				MCMSettings.Settings.AttentionWindow(false);
 		}
 		catch (Exception exc)
 		{
@@ -135,9 +132,6 @@ public class AdjustableLeveling : MBSubModuleBase
 				//GeneralUtility.Message("OnGameLoaded", false, Colors.Magenta);
 				MCMSettings.Settings.OnGameLoaded();
 				GameCreatedOrLoaded(game);
-
-				if (TaleWorlds.MountAndBlade.Module.CurrentModule.StartupInfo.IsContinueGame)
-					MCMSettings.Settings.AttentionWindow(true);
 			}
 		}
 		catch (Exception exc)

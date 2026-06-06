@@ -200,13 +200,6 @@
 			id="adjlvl_hint_TroopXPModifier" 
 			text="Passt erhaltene EP zum Aufwerten von Truppen an. (Benötigte EP in der Truppenübersicht zeigen unmodifzierte Werte, Spenden sind auf modifizierten Wert begrenzt.) [Standard: 0.00]" />
 		
-		<string 
-			id="adjlvl_name_DisableStartUpWarning" 
-			text="Zeige Versionswarnung bei Spielstart erneut" />
-		<string 
-			id="adjlvl_hint_DisableStartUpWarning" 
-			text="Zeigt die Versionswarnung beim Spielstart" />
-		
 		<!-- SMITHING RESEARCH -->
 		
 		<string 
@@ -228,28 +221,6 @@
 			text="Passt den erhaltenen Forschungsfortschritt für Waffenteile im freien Bauen an. Mit der Standard-Einstellung ist das Freischalten von Teilen in diesem Modus sehr langsam. [Standard: 10%]" />
 			
 			
-		<!-- OTHER TEXTS -->
-		
-		<string 
-			id="adjlvl_title_ChangesPopup" 
-			text="ADJUSTABLE LEVELING ÄNDERUNGEN" />
-		<string 
-			id="adjlvl_title_ChangesPopupText_1_13_2" 
-			text=">> ACHTUNG !!
-			Adjustable Leveling v1.13.2 Änderungsnotizen:
-			
-			- Vollständige Lokalisierungs-Fallback-Schlüssel für alle verwendeten nativen Fertigkeits-IDs und TOR-Fertigkeits-IDs hinzugefügt.
-			- Lokalisierungskonsistenz zwischen Englisch und Deutsch verbessert.
-			- Enthält die aktuellen Verbesserungen zur War-Sails-Seefahrer-Integration und Diagnoseprotokollierung.
-			
-			Gesamte Fertigkeitspunkte = (Erhaltene * genereller Multi. * spezieller Multi.)
-			WARNUNG: Multiplikatoren mit Wert 0 stoppen den Fertigkeitsfortschritt!
-			
-			>> Bitte überprüfe Lokalisierung und Seefahrer-Fertigkeitsmultiplikatoren im MCM." />
-		<string 
-			id="adjlvl_title_PopupAttention" 
-			text="ACHTUNG" />
-
 		<!-- FALLBACK SCHLUESSEL FUER FERTIGKEITEN/TOR -->
 		<string id="PiHpR4QL" text="Einhand" />
 		<string id="t78atYqH" text="Zweihand" />
