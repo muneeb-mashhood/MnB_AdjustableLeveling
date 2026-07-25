@@ -2,6 +2,7 @@
 
 using AdjustableLeveling.Utility;
 using MCM.Abstractions;
+using MCM.Abstractions.Base;
 using MCM.Abstractions.Base.Global;
 using MCM.Abstractions.Base.PerCampaign;
 using MCM.Abstractions.FluentBuilder;
@@ -89,9 +90,9 @@ namespace AdjustableLeveling.Settings
 
 		#region SKILL LEVELING MODIFIERS
 		#region GENERAL
-		public int LearningLimitIncreasePerAttributePoint { get; set; } = 3;
-		public int LearningLimitIncreasePerFocusPoint { get; set; } = 50;
-		public int BaseLearningLimit { get; set; } = 50;
+		public int LearningLimitIncreasePerAttributePoint { get; set; } = 10;
+		public int LearningLimitIncreasePerFocusPoint { get; set; } = 30;
+		public int BaseLearningLimit { get; set; } = 0;
 
 		public float MinLearningRate { get; set; } = 0f;
 		public float MaxLearningRate { get; set; } = 0f;
@@ -249,7 +250,7 @@ namespace AdjustableLeveling.Settings
 						0,
 						50,
 						new ProxyRef<int>(() => LearningLimitIncreasePerAttributePoint, v => LearningLimitIncreasePerAttributePoint = v), b => b
-						.SetHintText("{=adjlvl_hint_LearningLimitAttributePoint}E.g. at 3 and with 10 AP an additional 30 skill points can be gained at reducing learning rate; at 5 an additional 50 can be gained. [Default: 3]")
+						.SetHintText("{=adjlvl_hint_LearningLimitAttributePoint}E.g. at 10 and with 10 AP an additional 100 skill points can be gained at reducing learning rate. [Default: 10]")
 						.SetOrder(_skillLevelingPropertyOrder++)
 						.AddValueFormat("0"))
 					.AddInteger(
@@ -258,7 +259,7 @@ namespace AdjustableLeveling.Settings
 						0,
 						100,
 						new ProxyRef<int>(() => LearningLimitIncreasePerFocusPoint, v => LearningLimitIncreasePerFocusPoint = v), b => b
-						.SetHintText("{=adjlvl_hint_LearningLimitFocusPoint}Adjust the learning limit increase per focus point. [Default: 50]")
+						.SetHintText("{=adjlvl_hint_LearningLimitFocusPoint}Adjust the learning limit increase per focus point. [Default: 30]")
 						.SetOrder(_skillLevelingPropertyOrder++)
 						.AddValueFormat("0"))
 					.AddInteger(
@@ -267,7 +268,7 @@ namespace AdjustableLeveling.Settings
 						0,
 						100,
 						new ProxyRef<int>(() => BaseLearningLimit, v => BaseLearningLimit = v), b => b
-						.SetHintText("{=adjlvl_hint_BaseLearningLimit}The base learning limit achievable without focus points. [Default: 50]")
+						.SetHintText("{=adjlvl_hint_BaseLearningLimit}The base learning limit achievable without focus points. [Default: 0]")
 						.SetOrder(_skillLevelingPropertyOrder++)
 						.AddValueFormat("0"))
 
@@ -370,11 +371,11 @@ namespace AdjustableLeveling.Settings
 
 					.AddButton(
 						nameof(ResetAllValuesAction),
-						"Reset All Settings",
+						"Reset settings from defaults JSON",
 						new ProxyRef<Action>(() => ResetAllValuesAction, v => ResetAllValuesAction = v),
-						"Reset All",
+						"Reset from JSON",
 						b => b
-						.SetHintText("Resets all Adjustable Leveling values to their defaults for this settings scope.")
+						.SetHintText("Loads values from ModuleData/adjustableleveling.defaults.json and applies them. Reopen MCM to view refreshed values.")
 						.SetOrder(_otherPropertyOrder++))
 					)
 			#endregion
@@ -447,6 +448,7 @@ namespace AdjustableLeveling.Settings
 
 			// register global settings
 			GlobalSettings.Register();
+			EnsureSettingsFileExists(GlobalSettings);
 			DebugTraceUtility.Enabled = EnableLogging;
 		}
 
@@ -454,6 +456,7 @@ namespace AdjustableLeveling.Settings
 		{
 			GlobalSettings.Unregister();
 			PerCampaignSettings.Register();
+			EnsureSettingsFileExists(PerCampaignSettings);
 			DebugTraceUtility.Enabled = EnableLogging;
 		}
 		public void OnNewGameCreated()
@@ -462,6 +465,7 @@ namespace AdjustableLeveling.Settings
 
 			// For some reason MCM removes the settings between OnGameStart and here, so register it *AGAIN*
 			PerCampaignSettings.Register();
+			EnsureSettingsFileExists(PerCampaignSettings);
 			DebugTraceUtility.Enabled = EnableLogging;
 		}
 		public void OnGameLoaded()
@@ -480,6 +484,12 @@ namespace AdjustableLeveling.Settings
 
 		public void AddSkill(string id, string name, Func<SkillObject> getSkillObject)
 		{
+			if (ContainsSkillId(id))
+			{
+				GeneralUtility.TraceOnce($"skill-duplicate:{id}", $"{nameof(MCMSettings)}.{nameof(AddSkill)}: skill '{id}' was already registered, skipping duplicate registration.");
+				return;
+			}
+
 			try
 			{
 				// Player settings
@@ -542,6 +552,15 @@ namespace AdjustableLeveling.Settings
 				new(() => SkillXPModifiers[name], v => SkillXPModifiers[name] = v);
 		}
 
+		public bool AddSkillIfMissing(string id, string name, Func<SkillObject> getSkillObject)
+		{
+			if (ContainsSkillId(id))
+				return false;
+
+			AddSkill(id, name, getSkillObject);
+			return true;
+		}
+
 		public float GetSkillModifier(SkillObject skill, Hero hero)
 		{
 			// get skill user
@@ -553,7 +572,7 @@ namespace AdjustableLeveling.Settings
 			{
 				var hashCode = skill.GetHashCode();
 				if (!SkillModifierGetters.ContainsKey(hashCode))
-					TryRegisterRuntimeOptionalSkillGetter(skill);
+					TryRegisterRuntimeSkillGetter(skill);
 
 				if (SkillModifierGetters.TryGetValue(hashCode, out var func))
 				{
@@ -732,21 +751,78 @@ namespace AdjustableLeveling.Settings
 				GeneralUtility.TraceOnce($"war-sails-runtime-register:{id}:{hashCode}", $"[WarSails] Runtime auto-registered getter for '{id}' (resolved as '{skill.StringId}', hash: {hashCode}).");
 		}
 
-		private bool TryRegisterRuntimeOptionalSkillGetter(SkillObject skill)
+		private bool ContainsSkillId(string id)
 		{
-			if (!IsWarSailsSkill(skill))
+			if (string.IsNullOrWhiteSpace(id))
+				return false;
+
+			foreach (var key in SkillObjectGetters.Keys)
+			{
+				if (key.Equals(id, StringComparison.InvariantCultureIgnoreCase))
+					return true;
+			}
+
+			return false;
+		}
+
+		private string ResolveRegisteredSkillId(string id)
+		{
+			if (string.IsNullOrWhiteSpace(id))
+				return null;
+
+			foreach (var key in SkillObjectGetters.Keys)
+			{
+				if (key.Equals(id, StringComparison.InvariantCultureIgnoreCase))
+					return key;
+			}
+
+			return null;
+		}
+
+		private bool TryRegisterRuntimeSkillGetter(SkillObject skill)
+		{
+			if (skill == null)
 				return false;
 
 			var hashCode = skill.GetHashCode();
 			if (SkillModifierGetters.ContainsKey(hashCode))
 				return true;
 
-			var id = ResolveWarSailsSkillId(skill);
+			var candidateIds = new List<string>();
+			if (!string.IsNullOrWhiteSpace(skill.StringId))
+				candidateIds.Add(skill.StringId);
+			if (!string.IsNullOrWhiteSpace(skill.Name?.ToString()))
+				candidateIds.Add(skill.Name.ToString());
+
+			// Known aliases for TOR naming differences between property names and XML skill IDs.
+			if (candidateIds.Exists(v => v.Equals("Spellcraft", StringComparison.InvariantCultureIgnoreCase)))
+				candidateIds.Add("SpellCraft");
+			if (candidateIds.Exists(v => v.Equals("SpellCraft", StringComparison.InvariantCultureIgnoreCase)))
+				candidateIds.Add("Spellcraft");
+			if (candidateIds.Exists(v => v.Equals("Gunpowder", StringComparison.InvariantCultureIgnoreCase)))
+				candidateIds.Add("GunPowder");
+			if (candidateIds.Exists(v => v.Equals("GunPowder", StringComparison.InvariantCultureIgnoreCase)))
+				candidateIds.Add("Gunpowder");
+
+			string id = null;
+			foreach (var candidate in candidateIds)
+			{
+				id = ResolveRegisteredSkillId(candidate);
+				if (!string.IsNullOrWhiteSpace(id))
+					break;
+			}
+
 			if (string.IsNullOrWhiteSpace(id))
 				return false;
 
 			EnsureSkillModifierDefaults(id);
 			RegisterSkillModifierGetter(id, skill, runtimeRegistration: true);
+
+			if (IsWarSailsSkill(skill))
+				GeneralUtility.TraceOnce($"war-sails-runtime-register:{id}:{hashCode}", $"[WarSails] Runtime auto-registered getter for '{id}' (resolved as '{skill.StringId}', hash: {hashCode}).");
+			else
+				GeneralUtility.TraceOnce($"runtime-skill-register:{id}:{hashCode}", $"Runtime auto-registered getter for '{id}' (resolved as '{skill.StringId}', hash: {hashCode}).");
+
 			return true;
 		}
 
@@ -813,24 +889,50 @@ namespace AdjustableLeveling.Settings
 		{
 			try
 			{
+				var appliedFromJson = false;
+				string defaultsPath = null;
+				if (SettingsDefaultsJson.TryLoad(out var loadedPath, out var error, out var applyAction))
+				{
+					applyAction(this);
+					appliedFromJson = true;
+					defaultsPath = loadedPath;
+				}
+				else if (!string.IsNullOrWhiteSpace(error))
+				{
+					GeneralUtility.TraceOnce("mcm-defaults-json-missing", $"{nameof(MCMSettings)}.{nameof(ResetAllValuesToDefaults)}: {error}");
+				}
+
 				var provider = BaseSettingsProvider.Instance;
 				if (provider != null)
 				{
 					if (PerCampaignSettings != null)
 					{
-						provider.ResetSettings(PerCampaignSettings);
-						provider.OverrideSettings(PerCampaignSettings);
-						provider.SaveSettings(PerCampaignSettings);
+						if (appliedFromJson)
+						{
+							provider.OverrideSettings(PerCampaignSettings);
+							provider.SaveSettings(PerCampaignSettings);
+						}
+						else
+						{
+							ResetOrPersistSettings(provider, PerCampaignSettings);
+						}
 					}
 					if (GlobalSettings != null)
 					{
-						provider.ResetSettings(GlobalSettings);
-						provider.OverrideSettings(GlobalSettings);
-						provider.SaveSettings(GlobalSettings);
+						if (appliedFromJson)
+						{
+							provider.OverrideSettings(GlobalSettings);
+							provider.SaveSettings(GlobalSettings);
+						}
+						else
+						{
+							ResetOrPersistSettings(provider, GlobalSettings);
+						}
 					}
 				}
 
-				ApplyInMemoryDefaultsFallback();
+				if (!appliedFromJson)
+					ApplyInMemoryDefaultsFallback();
 
 				WarnMissingSkillGetterOnceList.Clear();
 				WarnMissingSkillModifierOnceList.Clear();
@@ -838,11 +940,46 @@ namespace AdjustableLeveling.Settings
 				InitializeSkillModifierGetters();
 				DebugTraceUtility.Enabled = EnableLogging;
 
-				InformationManager.DisplayMessage(new InformationMessage("Adjustable Leveling: all settings reset to defaults."));
+				if (appliedFromJson)
+					InformationManager.DisplayMessage(new InformationMessage($"Adjustable Leveling: defaults loaded from JSON ({defaultsPath}). Reopen MCM to view refreshed values."));
+				else
+					InformationManager.DisplayMessage(new InformationMessage("Adjustable Leveling: all settings reset to defaults."));
 			}
 			catch (Exception exc)
 			{
 				GeneralUtility.Message($"ERROR: Adjustable Leveling failed at ({nameof(ResetAllValuesToDefaults)}): {exc.GetType()}: {exc.Message}\n{exc.StackTrace}");
+			}
+		}
+
+		private void EnsureSettingsFileExists(BaseSettings settings)
+		{
+			try
+			{
+				var provider = BaseSettingsProvider.Instance;
+				if (provider == null || settings == null)
+					return;
+
+				provider.SaveSettings(settings);
+			}
+			catch (Exception exc)
+			{
+				GeneralUtility.TraceOnce($"mcm-settings-create-failed:{settings?.GetType().Name}", $"{nameof(MCMSettings)}.{nameof(EnsureSettingsFileExists)}: unable to create settings file for '{settings?.GetType().Name}': {exc.GetType()}: {exc.Message}");
+			}
+		}
+
+		private void ResetOrPersistSettings(BaseSettingsProvider provider, BaseSettings settings)
+		{
+			try
+			{
+				provider.ResetSettings(settings);
+				provider.OverrideSettings(settings);
+				provider.SaveSettings(settings);
+			}
+			catch (Exception resetExc)
+			{
+				GeneralUtility.TraceOnce($"mcm-reset-fallback:{settings?.GetType().Name}", $"{nameof(MCMSettings)}.{nameof(ResetOrPersistSettings)}: reset failed for '{settings?.GetType().Name}', falling back to defaults save: {resetExc.GetType()}: {resetExc.Message}");
+				ApplyInMemoryDefaultsFallback();
+				provider.SaveSettings(settings);
 			}
 		}
 
