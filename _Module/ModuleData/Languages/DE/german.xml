@@ -4,245 +4,85 @@
 		<tag language="Deutsch" />
 	</tags>
 	<strings>
-		
-		<!-- CHARACTER LEVELING -->
-		
-		<string 
-			id="adjlvl_group_CharacterLeveling" 
-			text="Charakter Level" />
-		
-		<string 
-			id="adjlvl_name_FasterLevelingCurve" 
-			text="Schnellere Level-Kurve" />
-		<string 
-			id="adjlvl_hint_FasterLevelingCurve" 
-			text="Langsamere niedrige Level, aber schnellere höher Level. Level 62 benötigt z.B. insgesamt 40.7mio [AN] vs. 95.4mio [AUS]. [Standard: AUS]
-			ACHTUNG: Backup-Spielstand ist empfohlen, da bei Änderung im laufenden Spiel die Punkte auf Hälfte des nächsten Levels zurückgesetzt werden (sofern gesamte Punkte nach der Konvertierung die des momentanen Levels überschreiten)!" />
-		
-		<string 
-			id="adjlvl_name_MaxCharacterLevel" 
-			text="Maximales Charakter Level" />
-		<string 
-			id="adjlvl_hint_MaxCharacterLevel" 
-			text="Legt die Obergrenze für das Charakter-Level fest. Höhere Level erfordern deutlich mehr Fertigkeitspunkte! [Standard: 62]" />
-		
-		<string 
-			id="adjlvl_name_CharacterLevelXPModifier" 
-			text="Charakter-Level-EP Multiplikator" />
-		<string 
-			id="adjlvl_hint_CharacterLevelXPModifier" 
-			text="Passt die Konvertierungsrate der Fertigkeitspunkte zu Charakter-Level-Punkten an, standard ist 1-zu-1 beim Wert 1.00. [Standard: 1.00]" />
-		
-		<string 
-			id="adjlvl_name_LevelsPerAttributePoint" 
-			text="Level pro Attributpunkt" />
-		<string 
-			id="adjlvl_hint_LevelsPerAttributePoint" 
-			text="Anzahl der benötigten Level-Aufstiege um einen weiteren Attributpunkt zu erhalten. Beeinflusst nur folgende Level-Aufstiege, sollte daher für vollen Effekt zu Beginn einer neuen Kampagne geändert werden! [Standard: 4]" />
-		
-		<string 
-			id="adjlvl_name_FocusPointsPerLevel" 
-			text="Fokuspunkte pro Level" />
-		<string 
-			id="adjlvl_hint_FocusPointsPerLevel" 
-			text="Erhaltene Fokuspunkte pro Level. [Standard: 1]" />
-		
-		<string 
-			id="adjlvl_name_MaxAttributePointsForAttribute" 
-			text="Maximale Attributpunkte je Attribut" />
-		<string 
-			id="adjlvl_hint_MaxAttributePointsForAttribute" 
-			text="Anzahl an Attributpunkten, welche an ein Attribut vergebene werden können. [Standard: 10]" />
-		
-		<string 
-			id="adjlvl_name_MaxFocusPointsForSkill" 
-			text="Maximale Fokuspunkte je Fertigkeit" />
-		<string 
-			id="adjlvl_hint_MaxFocusPointsForSkill" 
-			text="Anzahl an Fokuspunkten, welche an eine Fertigkeit vergeben werden können. (Die graphische Oberfläche zeigt maximal 5 Punkte) [Standard: 5]" />
-		
-		<string 
-			id="adjlvl_name_AttributePointsAtStart" 
-			text="Attributpunkte am Anfang einer Kampagne" />
-		<string 
-			id="adjlvl_hint_AttributePointsAtStart" 
-			text="Beeinflusst scheinbar die Anzahl an Attributpunkten, mit welcher NSCs beginnen, nicht aber den Spieler-Charakter. [Standard: 15]" />
-		
-		<string 
-			id="adjlvl_name_FocusPointsAtStart" 
-			text="Fokuspunkte am Anfang einer Kampagne" />
-		<string 
-			id="adjlvl_hint_FocusPointsAtStart" 
-			text="Beeinflusst scheinbar die Anzahl an Fokuspunkten, mit welcher NSCs beginnen, nicht aber den Spieler-Charakter. [Standard: 5]" />
-		
-		<!-- SKILL LEVELING -->
-		
-		<string 
-			id="adjlvl_group_SkillLeveling" 
-			text="Fertigkeiten Level" />
-			
-		<!-- GENERAL -->
-		
-		<string 
-			id="adjlvl_name_LearningLimitAttributePoint" 
-			text="Erhöhung des Lernlimits pro Attributpunkt" />
-		<string 
-			id="adjlvl_hint_LearningLimitAttributePoint" 
-			text="Z.B. erhöht sich das Lernlimit beim Wert 3 und 10 Attributpunkten um 30 Fertigkeitspunkte, jedoch mit reduzierter Lernrate; beim Wert 5 sind es 50 Fertigkeitspunkte. [Standard: 3]" />
-		
-		<string 
-			id="adjlvl_name_LearningLimitFocusPoint" 
-			text="Erhöhung des Lernlimits pro Fokuspunkt" />
-		<string 
-			id="adjlvl_hint_LearningLimitFocusPoint" 
-			text="Passt an, um wieviel ein Fokuspunkt das Lernlimit erhöht. [Standard: 50]" />
-		
-		<string 
-			id="adjlvl_name_BaseLearningLimit" 
-			text="Basis-Lernlimit" />
-		<string 
-			id="adjlvl_hint_BaseLearningLimit" 
-			text="Der Basis-Wert des Lernlimits, welcher auch ohne Fokuspunkte erreicht werden kann. [Standard: 50]" />
-		
-		<string 
-			id="adjlvl_name_MinLearningRate" 
-			text="Minimale Lernrate" />
-		<string 
-			id="adjlvl_hint_MinLearningRate" 
-			text="Erlaubt das Setzen einer minimalen Lernrate, so dass kein absolutes Lernlimit exisitiert. [Standard: 0.00]" />
-		
-		<string 
-			id="adjlvl_name_MaxLearningRate" 
-			text="Maximale Lernrate" />
-		<string 
-			id="adjlvl_hint_MaxLearningRate" 
-			text="Erlaubt das Setzen einer maximalen Lernrate. Die Lernrate ist unlimitiert beim Wert 0.00. [Standard: 0.00]" />
-		
-		<string 
-			id="adjlvl_name_PlayerSkillXPModifier" 
-			text="Spieler Fertigkeits-EP Multiplikator" />
-		<string 
-			id="adjlvl_hint_PlayerSkillXPModifier" 
-			text="Passt die generelle Lernrate für Fertigkeits-Erfahrungspunkte des Spieler Charakters an. [Standard: 1.00]" />
-		
-		<string 
-			id="adjlvl_name_NPCSkillXPModifier" 
-			text="NSC Fertigkeits-EP Multiplikator" />
-		<string 
-			id="adjlvl_hint_NPCSkillXPModifier" 
-			text="Passt die generelle Lernrate für Fertigkeits-Erfahrungspunkte für NSC, außer Clan Mitglieder und Gefährten, an. [Standard: 1.00]" />
-		
-		<string 
-			id="adjlvl_name_ClanSkillXPModifier" 
-			text="Clan Fertigkeits-EP Multiplikator" />
-		<string 
-			id="adjlvl_hint_ClanSkillXPModifier" 
-			text="Passt die generelle Lernrate für Fertigkeits-Erfahrungspunkte für Clan Mitglieder an. [Standard: 1.00]" />
-		
-		<string 
-			id="adjlvl_name_CompanionSkillXPModifier" 
-			text="Gefährten Fertigkeits-EP Multiplikator" />
-		<string 
-			id="adjlvl_hint_CompanionSkillXPModifier" 
-			text="Passt die generelle Lernrate für Fertigkeits-Erfahrungspunkte für Gefährten an. [Standard: 1.00]" />
-		
-		<!-- SKILLS -->
-		
-		<string 
-			id="adjlvl_group_PlayerSkills" 
-			text="Spieler Fertigkeiten" />
-		
-		<string 
-			id="adjlvl_hint_PlayerSkillSpecific" 
-			text="Zusätzlicher Faktor für diese Spieler Fertigkeit. [Standard: 1.00]" />
-		
-		<!-- NPC SKILLS -->
-		
-		<string 
-			id="adjlvl_group_NPCSkills" 
-			text="NSC Fertigkeiten" />
-		
-		<string 
-			id="adjlvl_hint_NPCSkillSpecific" 
-			text="Zusätzlicher Faktor für diese NSC Fertigkeit. Ausgenommen Clan Mitgliedern und Gefährten, [Standard: 1.00]" />
-		
-		<!-- CLAN MEMBER SKILLS -->
-		
-		<string 
-			id="adjlvl_group_ClanSkills" 
-			text="Clan Fertigkeiten" />
-		
-		<string 
-			id="adjlvl_hint_ClanSkillSpecific" 
-			text="Zusätzlicher Faktor für diese Clan Mitglied Fertigkeit. [Standard: 1.00]" />
-		
-		<!-- COMPANION MEMBER SKILLS -->
-		
-		<string 
-			id="adjlvl_group_CompanionSkills" 
-			text="Gefährten Fertigkeiten" />
-		
-		<string 
-			id="adjlvl_hint_CompanionSkillSpecific" 
-			text="Zusätzlicher Faktor für diese Gefährten Fertigkeit. [Standard: 1.00]" />
-		
-		<!-- OTHER -->
-		
-		<string 
-			id="adjlvl_group_Other" 
-			text="Andere" />
-		
-		<string 
-			id="adjlvl_name_TroopXPModifier" 
-			text="Truppen EP Multiplikator" />
-		
-		<string 
-			id="adjlvl_hint_TroopXPModifier" 
-			text="Passt erhaltene EP zum Aufwerten von Truppen an. (Benötigte EP in der Truppenübersicht zeigen unmodifzierte Werte, Spenden sind auf modifizierten Wert begrenzt.) [Standard: 0.00]" />
-		
-		<!-- SMITHING RESEARCH -->
-		
-		<string 
-			id="adjlvl_group_SmithingResearch" 
-			text="Schmiede Forschung" />
-		
-		<string 
-			id="adjlvl_name_PartResearch" 
-			text="Teil-Fortschritts Multiplikator" />
-		<string 
-			id="adjlvl_hint_PartResearch" 
-			text="Passt den durch Schmieden und Einschmelzen erhaltenen Forschungsfortschritt für Waffenteile an. [Standard: 100%]" />
-		
-		<string 
-			id="adjlvl_name_FreeBuildPartResearch" 
-			text="Freies Bauen Teil-Fortschritt Multiplikator" />
-		<string 
-			id="adjlvl_hint_FreeBuildPartResearch" 
-			text="Passt den erhaltenen Forschungsfortschritt für Waffenteile im freien Bauen an. Mit der Standard-Einstellung ist das Freischalten von Teilen in diesem Modus sehr langsam. [Standard: 10%]" />
-			
-			
-		<!-- FALLBACK SCHLUESSEL FUER FERTIGKEITEN/TOR -->
-		<string id="PiHpR4QL" text="Einhand" />
-		<string id="t78atYqH" text="Zweihand" />
-		<string id="haax8kMa" text="Stangenwaffen" />
-		<string id="5rj7xQE4" text="Bogen" />
-		<string id="TTWL7RLe" text="Armbrust" />
-		<string id="2wclahIJ" text="Wurfwaffen" />
-		<string id="p9i3zRm9" text="Reiten" />
-		<string id="skZS2UlW" text="Athletik" />
-		<string id="smithingskill" text="Schmieden" />
-		<string id="LJ6Krlbr" text="Spaehen" />
-		<string id="m8o51fc7" text="Taktik" />
-		<string id="V0ZMJ0PX" text="Gaunerei" />
-		<string id="EGeY1gfs" text="Charme" />
-		<string id="HsLfmEmb" text="Fuehrung" />
-		<string id="GmcgoiGy" text="Handel" />
-		<string id="stewardskill" text="Verwalter" />
-		<string id="JKH59XNp" text="Heilkunde" />
-		<string id="engineeringskill" text="Ingenieurskunst" />
-		<string id="tor_skill_faith_str" text="Glaube" />
-		<string id="tor_skill_gunpowder_str" text="Schwarzpulver" />
-		<string id="tor_skill_spellcraft_str" text="Zauberkunst" />
-			
+		<string id="adjlvl_text_ModelNotActive" text="Adjustable Leveling: '{MODEL}' wird nach dieser Mod geladen, daher haben die Einstellungen für Stufen, Attribute, Fokus und Lernen keine Wirkung. Verschiebe Adjustable Leveling in der Ladereihenfolge unter diese Mod." />
+		<string id="adjlvl_text_NewSkills" text="Adjustable Leveling: {COUNT} Fertigkeit(en) ohne eigene EP-Regler gefunden ({SKILLS}). Sie erhalten ihre Regler nach einem Neustart des Spiels." />
+		<string id="adjlvl_inquiryText_LargeLog" text="Das Protokoll von Adjustable Leveling ist auf {SIZE} MB angewachsen.&#10;&#10;Speicherort: {PATH}&#10;&#10;Schalte die Protokollierung in den Mod-Optionen aus, wenn du gerade kein Problem untersuchst, und lösche die alte Protokolldatei." />
+		<string id="adjlvl_inquiryTitle_LargeLog" text="Adjustable Leveling: Große Protokolldatei" />
+		<string id="adjlvl_ok" text="OK" />
+		<string id="adjlvl_text_BaseLearningLimit" text="Basis-Lerngrenze" />
+		<string id="adjlvl_group_CharacterLeveling" text="Charakterstufen" />
+		<string id="adjlvl_group_SkillLeveling" text="Fertigkeiten" />
+		<string id="adjlvl_group_PlayerSkills" text="Fertigkeiten des Spielers" />
+		<string id="adjlvl_group_NPCSkills" text="Fertigkeiten der NPCs" />
+		<string id="adjlvl_group_ClanSkills" text="Fertigkeiten der Clanmitglieder" />
+		<string id="adjlvl_group_CompanionSkills" text="Fertigkeiten der Gefährten" />
+		<string id="adjlvl_group_Troops" text="Truppen" />
+		<string id="adjlvl_group_SmithingResearch" text="Schmiedeforschung" />
+		<string id="adjlvl_group_Other" text="Protokoll und Zurücksetzen" />
+		<string id="adjlvl_hint_PlayerSkillSpecific" text="Multipliziert die EP, die der Spieler in dieser Fertigkeit erhält, zusätzlich zum EP-Multiplikator für Spielerfertigkeiten. [Standard: 1,00]" />
+		<string id="adjlvl_hint_NPCSkillSpecific" text="Multipliziert die EP, die NPCs in dieser Fertigkeit erhalten, zusätzlich zum EP-Multiplikator für NPC-Fertigkeiten. Clanmitglieder und Gefährten haben eigene Regler. [Standard: 1,00]" />
+		<string id="adjlvl_hint_ClanSkillSpecific" text="Multipliziert die EP, die Clanmitglieder in dieser Fertigkeit erhalten, zusätzlich zum EP-Multiplikator für Clanfertigkeiten. [Standard: 1,00]" />
+		<string id="adjlvl_hint_CompanionSkillSpecific" text="Multipliziert die EP, die Gefährten in dieser Fertigkeit erhalten, zusätzlich zum EP-Multiplikator für Gefährtenfertigkeiten. [Standard: 1,00]" />
+		<string id="adjlvl_name_MaxCharacterLevel" text="Maximale Charakterstufe" />
+		<string id="adjlvl_hint_MaxCharacterLevel" text="Höchste Stufe, die ein Charakter erreichen kann. 0 verwendet den Wert des Spiels (62 im Grundspiel). Das Spiel speichert EP als ganze Zahl bis etwa 2,1 Milliarden, und die Kurve des Grundspiels braucht den größten Teil davon schon für Stufe 62. Höhere Stufen sind daher nur mit der eigenen Stufenkurve unten erreichbar. [Standard: 0]" />
+		<string id="adjlvl_name_CharacterLevelXPModifier" text="EP-Multiplikator für Charakterstufen" />
+		<string id="adjlvl_hint_CharacterLevelXPModifier" text="Multipliziert die EP, die für Charakterstufen zählen. Fertigkeits-EP werden dadurch nicht verändert. [Standard: 1,00]" />
+		<string id="adjlvl_name_CustomLevelCurve" text="Eigene Stufenkurve verwenden" />
+		<string id="adjlvl_hint_CustomLevelCurve" text="AUS: Stufen brauchen die EP, die das Spiel (oder die geladene Overhaul-Mod) verlangt. AN: Die EP für jede nächste Stufe sind Basis x Stufe ^ Exponent, siehe unten. WARNUNG: Lege vorher eine Sicherung des Spielstands an. Wird dies in einer laufenden Kampagne geändert, behalten Helden ihre Stufe, und ein Held, dessen EP nicht mehr zu dieser Stufe passen, beginnt auf halbem Weg zur nächsten Stufe. [Standard: AUS]" />
+		<string id="adjlvl_name_CustomCurveBase" text="Eigene Kurve: Basis" />
+		<string id="adjlvl_hint_CustomCurveBase" text="Nur mit der eigenen Stufenkurve. Die EP von Stufe N-1 auf Stufe N sind Basis x N ^ Exponent. 25 mit Exponent 3 braucht insgesamt 95 Millionen EP für Stufe 62; 500 mit Exponent 2 braucht 41 Millionen. [Standard: 25]" />
+		<string id="adjlvl_name_CustomCurveExponent" text="Eigene Kurve: Exponent" />
+		<string id="adjlvl_hint_CustomCurveExponent" text="Nur mit der eigenen Stufenkurve. Höhere Werte machen späte Stufen viel teurer als frühe; bei 0 kostet jede Stufe gleich viel. Stufen, deren Gesamt-EP etwa 2,1 Milliarden überschreiten würden, sind nicht erreichbar. [Standard: 3,00]" />
+		<string id="adjlvl_name_LevelsPerAttributePoint" text="Stufen pro Attributspunkt" />
+		<string id="adjlvl_hint_LevelsPerAttributePoint" text="Anzahl der Stufenaufstiege für einen Attributspunkt. 0 verwendet den Wert des Spiels (4 im Grundspiel). Wirkt nur auf künftige Stufenaufstiege. [Standard: 0]" />
+		<string id="adjlvl_name_FocusPointsPerLevel" text="Fokuspunkte pro Stufe" />
+		<string id="adjlvl_hint_FocusPointsPerLevel" text="Fokuspunkte, die man mit jeder Stufe erhält. 0 verwendet den Wert des Spiels (1 im Grundspiel). [Standard: 0]" />
+		<string id="adjlvl_name_MaxAttributePointsForAttribute" text="Max. Attributspunkte pro Attribut" />
+		<string id="adjlvl_hint_MaxAttributePointsForAttribute" text="Höchster Wert, den ein einzelnes Attribut haben kann. 0 verwendet den Wert des Spiels (10 im Grundspiel). [Standard: 0]" />
+		<string id="adjlvl_name_MaxFocusPointsForSkill" text="Max. Fokuspunkte pro Fertigkeit" />
+		<string id="adjlvl_hint_MaxFocusPointsForSkill" text="Höchste Anzahl an Fokuspunkten in einer einzelnen Fertigkeit. 0 verwendet den Wert des Spiels (5 im Grundspiel). Der Charakterbildschirm zeichnet höchstens 5 Punkte. [Standard: 0]" />
+		<string id="adjlvl_name_AttributePointsAtStart" text="Attributspunkte zu Beginn" />
+		<string id="adjlvl_hint_AttributePointsAtStart" text="Attributspunkte, mit denen ein neu erstellter Held beginnt. Gilt für NPCs, nicht für die Charaktererstellung des Spielers. 0 verwendet den Wert des Spiels (15 im Grundspiel). [Standard: 0]" />
+		<string id="adjlvl_name_FocusPointsAtStart" text="Fokuspunkte zu Beginn" />
+		<string id="adjlvl_hint_FocusPointsAtStart" text="Fokuspunkte, mit denen ein neu erstellter Held beginnt. Gilt für NPCs, nicht für die Charaktererstellung des Spielers. 0 verwendet den Wert des Spiels (5 im Grundspiel, 11 mit War Sails). [Standard: 0]" />
+		<string id="adjlvl_name_LearningLimitAttribute" text="Multiplikator: Lerngrenze aus Attributen" />
+		<string id="adjlvl_hint_LearningLimitAttribute" text="Multipliziert den Teil der Lerngrenze einer Fertigkeit, der aus Attributspunkten stammt (im Grundspiel 10 pro Punkt über dem ersten). [Standard: 1,00]" />
+		<string id="adjlvl_name_LearningLimitFocus" text="Multiplikator: Lerngrenze aus Fokus" />
+		<string id="adjlvl_hint_LearningLimitFocus" text="Multipliziert den Teil der Lerngrenze einer Fertigkeit, der aus Fokuspunkten stammt (im Grundspiel 30 pro Punkt). [Standard: 1,00]" />
+		<string id="adjlvl_name_BaseLearningLimit" text="Basis-Lerngrenze" />
+		<string id="adjlvl_hint_BaseLearningLimit" text="Wird zur Lerngrenze jeder Fertigkeit addiert, sodass Fertigkeiten ohne Fokus- oder Attributspunkte bis zu diesem Wert gelernt werden können. [Standard: 0]" />
+		<string id="adjlvl_name_SmoothLearningRate" text="Gleichmäßige Lernrate verwenden" />
+		<string id="adjlvl_hint_SmoothLearningRate" text="AUS: Es gilt die Lernrate des Spiels (oder der geladenen Overhaul-Mod). AN: Es gilt stattdessen die Lernrate von Adjustable Leveling 1.x. Sie beginnt hoch und sinkt stetig, je näher die Fertigkeit ihrer Lerngrenze kommt, statt gleich zu bleiben und dann auf null zu fallen. [Standard: AUS]" />
+		<string id="adjlvl_name_MinLearningRate" text="Minimale Lernrate" />
+		<string id="adjlvl_hint_MinLearningRate" text="Die Lernrate fällt nie unter diesen Wert. Mit einem Wert über 0 wachsen Fertigkeiten also auch über ihre Lerngrenze hinaus. [Standard: 0,00]" />
+		<string id="adjlvl_name_MaxLearningRate" text="Maximale Lernrate" />
+		<string id="adjlvl_hint_MaxLearningRate" text="Die Lernrate steigt nie über diesen Wert. 0 bedeutet kein Maximum. [Standard: 0,00]" />
+		<string id="adjlvl_name_PlayerSkillXPModifier" text="EP-Multiplikator für Spielerfertigkeiten" />
+		<string id="adjlvl_hint_PlayerSkillXPModifier" text="Multipliziert alle Fertigkeits-EP, die der Spielercharakter erhält. [Standard: 1,00]" />
+		<string id="adjlvl_name_NPCSkillXPModifier" text="EP-Multiplikator für NPC-Fertigkeiten" />
+		<string id="adjlvl_hint_NPCSkillXPModifier" text="Multipliziert alle Fertigkeits-EP, die NPCs erhalten, außer Clanmitgliedern und Gefährten. [Standard: 1,00]" />
+		<string id="adjlvl_name_ClanSkillXPModifier" text="EP-Multiplikator für Clanfertigkeiten" />
+		<string id="adjlvl_hint_ClanSkillXPModifier" text="Multipliziert alle Fertigkeits-EP, die die Mitglieder des Spielerclans erhalten. [Standard: 1,00]" />
+		<string id="adjlvl_name_CompanionSkillXPModifier" text="EP-Multiplikator für Gefährtenfertigkeiten" />
+		<string id="adjlvl_hint_CompanionSkillXPModifier" text="Multipliziert alle Fertigkeits-EP, die Gefährten erhalten. [Standard: 1,00]" />
+		<string id="adjlvl_name_TroopXPModifier" text="EP-Multiplikator für Truppen" />
+		<string id="adjlvl_hint_TroopXPModifier" text="Multipliziert die EP, die normale Truppen für ihre nächste Aufwertung erhalten. Die EP-Zahlen im Truppenbildschirm zeigen weiterhin den unveränderten Bedarf. [Standard: 1,00]" />
+		<string id="adjlvl_name_PartResearch" text="Multiplikator für Teileforschung" />
+		<string id="adjlvl_hint_PartResearch" text="Multipliziert die Forschungspunkte zum Freischalten von Schmiedeteilen, beim Schmieden und beim Einschmelzen. [Standard: 1,00]" />
+		<string id="adjlvl_name_FreeBuildPartResearch" text="Multiplikator für Teileforschung im freien Bau" />
+		<string id="adjlvl_hint_FreeBuildPartResearch" text="Zusätzlicher Multiplikator für die Forschungspunkte, wenn eine Waffe im freien Baumodus geschmiedet wird. [Standard: 1,00]" />
+		<string id="adjlvl_name_EnableLogging" text="Protokollierung aktivieren" />
+		<string id="adjlvl_hint_EnableLogging" text="Schreibt Details zu jeder EP-Änderung nach Dokumente\Mount and Blade II Bannerlord\Configs\ModLogs\AdjustableLeveling.log. Die Datei wächst schnell, also nur einschalten, solange du ein Problem untersuchst. Fehler werden immer protokolliert. [Standard: AUS]" />
+		<string id="adjlvl_name_OpenLogFolder" text="Protokollordner öffnen" />
+		<string id="adjlvl_button_OpenLogFolder" text="Öffnen" />
+		<string id="adjlvl_hint_OpenLogFolder" text="Öffnet den Ordner mit der Protokolldatei von Adjustable Leveling im Explorer." />
+		<string id="adjlvl_name_ResetAll" text="Alle Einstellungen auf Standard zurücksetzen" />
+		<string id="adjlvl_button_ResetAll" text="Zurücksetzen" />
+		<string id="adjlvl_hint_ResetAll" text="Setzt jede Einstellung von Adjustable Leveling auf ihren Standard zurück, also auf den Wert des Spiels oder der geladenen Overhaul-Mod. Öffne die Mod-Optionen erneut, um die aktualisierten Werte zu sehen." />
+		<string id="adjlvl_inquiryTitle_ResetAll" text="Einstellungen zurücksetzen" />
+		<string id="adjlvl_inquiryText_ResetAll" text="Alle Einstellungen von Adjustable Leveling auf ihre Standardwerte zurücksetzen?" />
+		<string id="adjlvl_yes" text="Ja" />
+		<string id="adjlvl_no" text="Nein" />
+		<string id="adjlvl_text_ResetDone" text="Adjustable Leveling: Einstellungen auf Standard zurückgesetzt. Öffne die Mod-Optionen erneut, um sie zu sehen." />
 	</strings>
 </base>

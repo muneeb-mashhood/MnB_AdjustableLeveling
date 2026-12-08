@@ -5,8 +5,6 @@ VisualStudioVersion = 17.1.32407.343
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AdjustableLeveling", "AdjustableLeveling.csproj", "{52BCBD13-349B-4BE9-8A9D-F8ED15FA4936}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdjustableLevelingUtility", "SubModules\AdjustableLevelingUtility\AdjustableLevelingUtility.csproj", "{338C1624-347E-C7FF-904F-A7974E10FCC9}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,14 +21,6 @@ Global
 		{52BCBD13-349B-4BE9-8A9D-F8ED15FA4936}.Release|Any CPU.Build.0 = Release|Any CPU
 		{52BCBD13-349B-4BE9-8A9D-F8ED15FA4936}.Release|x64.ActiveCfg = Release|x64
 		{52BCBD13-349B-4BE9-8A9D-F8ED15FA4936}.Release|x64.Build.0 = Release|x64
-		{338C1624-347E-C7FF-904F-A7974E10FCC9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{338C1624-347E-C7FF-904F-A7974E10FCC9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{338C1624-347E-C7FF-904F-A7974E10FCC9}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{338C1624-347E-C7FF-904F-A7974E10FCC9}.Debug|x64.Build.0 = Debug|Any CPU
-		{338C1624-347E-C7FF-904F-A7974E10FCC9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{338C1624-347E-C7FF-904F-A7974E10FCC9}.Release|Any CPU.Build.0 = Release|Any CPU
-		{338C1624-347E-C7FF-904F-A7974E10FCC9}.Release|x64.ActiveCfg = Release|x64
-		{338C1624-347E-C7FF-904F-A7974E10FCC9}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

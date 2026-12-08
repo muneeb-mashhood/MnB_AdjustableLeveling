@@ -2,10 +2,14 @@
 <Module>
 	<Name value="Adjustable Leveling"/>
 	<Id value="sy.AdjustableLeveling"/>
-	<Version value="v1.13.4"/>
+	<Version value="v2.0.0.0"/>
+	<DefaultModule value="false"/>
 	<SingleplayerModule value="true"/>
 	<MultiplayerModule value="false"/>
 	<Official value="false"/>
+	<!-- This block is what the game and its own launcher read. Adjustable Leveling builds on the leveling
+	     rules loaded before it, so War Sails and the supported overhauls are listed as optional: when
+	     one of them is active it is loaded first, and the mod works without any of them. -->
 	<DependedModules>
 		<DependedModule Id="Native"/>
 		<DependedModule Id="SandBoxCore"/>
@@ -13,15 +17,23 @@
 		<DependedModule Id="StoryMode"/>
 		<DependedModule Id="Bannerlord.Harmony"/>
 		<DependedModule Id="Bannerlord.MBOptionScreen"/>
+		<DependedModule Id="NavalDLC" Optional="true"/>
+		<DependedModule Id="TAOM" Optional="true"/>
+		<DependedModule Id="TOR_Core" Optional="true"/>
 	</DependedModules>
-	<DependedModuleMetadata>
-		<DependedModuleMetadata id="Native" order="LoadBeforeThis"/>
-		<DependedModuleMetadata id="SandBoxCore" order="LoadBeforeThis"/>
-		<DependedModuleMetadata id="Sandbox" order="LoadBeforeThis"/>
-		<DependedModuleMetadata id="StoryMode" order="LoadBeforeThis"/>
-		<DependedModuleMetadata id="Bannerlord.Harmony" order="LoadBeforeThis"/>
-		<DependedModuleMetadata id="Bannerlord.MBOptionScreen" order="LoadBeforeThis"/>
-	</DependedModuleMetadata>
+	<!-- Mirror of the block above for the BUTR launcher and BLSE, which read this one instead.
+	     Versions are the minimum the mod was built and checked against. -->
+	<DependedModuleMetadatas>
+		<DependedModuleMetadata id="Bannerlord.Harmony" order="LoadBeforeThis" version="v2.2.2"/>
+		<DependedModuleMetadata id="Bannerlord.MBOptionScreen" order="LoadBeforeThis" version="v5.11.3"/>
+		<DependedModuleMetadata id="Native" order="LoadBeforeThis" version="v1.5.7.*"/>
+		<DependedModuleMetadata id="SandBoxCore" order="LoadBeforeThis" version="v1.5.7.*"/>
+		<DependedModuleMetadata id="Sandbox" order="LoadBeforeThis" version="v1.5.7.*"/>
+		<DependedModuleMetadata id="StoryMode" order="LoadBeforeThis" version="v1.5.7.*"/>
+		<DependedModuleMetadata id="NavalDLC" order="LoadBeforeThis" optional="true"/>
+		<DependedModuleMetadata id="TAOM" order="LoadBeforeThis" optional="true"/>
+		<DependedModuleMetadata id="TOR_Core" order="LoadBeforeThis" optional="true"/>
+	</DependedModuleMetadatas>
 	<SubModules>
 		<SubModule>
 			<Name value="AdjustableLeveling"/>

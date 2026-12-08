@@ -1,96 +1,48 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SDK-style so it builds with both Visual Studio's MSBuild and the plain .NET SDK ("dotnet build"). -->
   <PropertyGroup>
-    <AssemblyName>AdjustableLeveling</AssemblyName>
-    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <TargetFramework>net48</TargetFramework>
-    <PlatformTarget>x64</PlatformTarget>
-    <Platforms>AnyCPU;x64</Platforms>
-  </PropertyGroup>
-  <PropertyGroup>
-    <LangVersion>Preview</LangVersion>
-    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
-  </PropertyGroup>
-  <PropertyGroup>
-    <BaseOutputPath></BaseOutputPath>
-    <RunPostBuildEvent>Always</RunPostBuildEvent>
-    <DebugType>none</DebugType>
-    <AssemblyVersion>1.13.4.0</AssemblyVersion>
-    <FileVersion>1.13.4.0</FileVersion>
+    <OutputType>Library</OutputType>
     <RootNamespace>AdjustableLeveling</RootNamespace>
+    <AssemblyName>AdjustableLeveling</AssemblyName>
+    <Configurations>Debug;Release</Configurations>
+    <Platforms>x64;AnyCPU</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- Sources are listed explicitly so the reference-only _analysis folder is never compiled. -->
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="SubModules\**" />
-    <Compile Remove="_analysis\**" />
-    <EmbeddedResource Remove="SubModules\**" />
-    <EmbeddedResource Remove="_analysis\**" />
-    <None Remove="SubModules\**" />
-    <None Remove="_analysis\**" />
+    <Compile Include="General\AdjustableLeveling.cs" />
+    <Compile Include="General\Patches.cs" />
+    <Compile Include="Leveling\AdjustableCharacterDevelopmentModel.cs" />
+    <Compile Include="Leveling\LevelTable.cs" />
+    <Compile Include="Settings\MCMSettings.cs" />
+    <Compile Include="Settings\SkillCatalog.cs" />
+    <Compile Include="Utility\DebugTraceUtility.cs" />
+    <Compile Include="Utility\GeneralUtility.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Bannerlord.ReferenceAssemblies" Version="1.3.14.107738" />
-    <PackageReference Include="Bannerlord.MCM" Version="5.11.3" />
-    <PackageReference Include="Lib.Harmony" Version="2.3.6" />
+    <!-- Harmony, MCM and Newtonsoft.Json are provided at runtime by their own modules and the game:
+         compile against them, never copy them next to the mod. -->
+    <PackageReference Include="Bannerlord.MCM" Version="5.11.3" ExcludeAssets="runtime" />
+    <PackageReference Include="Bannerlord.ReferenceAssemblies" Version="1.5.7.125802" />
+    <PackageReference Include="Lib.Harmony" Version="2.2.2" ExcludeAssets="runtime" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" ExcludeAssets="runtime" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="SubModules\AdjustableLevelingUtility\AdjustableLevelingUtility.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="System.Core">
-      <CopyLocal>False</CopyLocal>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Publicize Include="TaleWorlds.MountAndBlade" />
-    <Publicize Include="TaleWorlds.Core" />
-    <Publicize Include="TaleWorlds.CampaignSystem" />
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Update="System">
-      <CopyLocal>False</CopyLocal>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Update="System.Data">
-      <CopyLocal>False</CopyLocal>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Update="System.Drawing">
-      <CopyLocal>False</CopyLocal>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Update="System.IO.Compression.FileSystem">
-      <CopyLocal>False</CopyLocal>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Update="System.Numerics">
-      <CopyLocal>False</CopyLocal>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Update="System.Runtime.Serialization">
-      <CopyLocal>False</CopyLocal>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Update="System.Xml">
-      <CopyLocal>False</CopyLocal>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Update="System.Xml.Linq">
-      <CopyLocal>False</CopyLocal>
-      <Private>False</Private>
-    </Reference>
+    <Content Include="_Module\ModuleData\Languages\CNs\chinese.xml" />
+    <Content Include="_Module\ModuleData\Languages\CNs\language_data.xml" />
+    <Content Include="_Module\ModuleData\Languages\DE\german.xml" />
+    <Content Include="_Module\ModuleData\Languages\DE\language_data.xml" />
+    <Content Include="_Module\ModuleData\Languages\english.xml" />
+    <Content Include="_Module\SubModule.xml" />
   </ItemGroup>
 </Project>

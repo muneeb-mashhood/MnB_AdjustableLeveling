@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 . "$PSScriptRoot\load-env.ps1"
 Load-EnvFile (Join-Path $PSScriptRoot "..\.env")
@@ -61,9 +61,9 @@ if (-not $sourceRoot) {
 
 Write-Host "Deploy source: $sourceRoot"
 
-$sourceDlls = Get-ChildItem $sourceRoot -Recurse -File -Filter "*.dll"
-$sourcePdbs = Get-ChildItem $sourceRoot -Recurse -File -Filter "*.pdb"
-$sourceFiles = @($sourceDlls + $sourcePdbs | Sort-Object -Property FullName -Unique)
+$sourceDlls = Get-ChildItem $sourceRoot -File -Filter "AdjustableLeveling.dll"
+$sourcePdbs = Get-ChildItem $sourceRoot -File -Filter "AdjustableLeveling.pdb"
+$sourceFiles = @(@($sourceDlls) + @($sourcePdbs) | Sort-Object -Property FullName -Unique)
 
 if ($sourceFiles.Count -eq 0) {
   Write-Warning "No DLL/PDB files found under $sourceRoot"

@@ -38,3 +38,4 @@ packages/
 .env
 /_Workshop/WorkshopUpdate.xml
 /_analysis/
+/_Workshop/*.zip

@@ -4,244 +4,85 @@
 		<tag language="English" />
 	</tags>
 	<strings>
-		
-		<!-- CHARACTER LEVELING -->
-		
-		<string 
-			id="adjlvl_group_CharacterLeveling" 
-			text="Character Leveling" />
-		
-		<string 
-			id="adjlvl_name_FasterLevelingCurve" 
-			text="Faster Leveling Curve" />
-		<string 
-			id="adjlvl_hint_FasterLevelingCurve" 
-			text="Slower earlier but faster later levels, level 62 total: 40.7m [ON] vs 95.4m [OFF]. [Default: OFF]
-			WARNING: Backup save recommended, changing this in an ongoing save will reset the level xp to half-way to the next level (if total xp is out of bounds for the current level after conversion)!" />
-		
-		<string 
-			id="adjlvl_name_MaxCharacterLevel" 
-			text="Maximum Character Level" />
-		<string 
-			id="adjlvl_hint_MaxCharacterLevel" 
-			text="Adjust the maximum achievable character level. Higher levels require much more xp! [Default: 62]" />
-		
-		<string 
-			id="adjlvl_name_CharacterLevelXPModifier" 
-			text="Character Level XP Modifier" />
-		<string 
-			id="adjlvl_hint_CharacterLevelXPModifier" 
-			text="Adjust how skill xp is converted into level xp, default is 1-to-1 at 1.00. [Default: 1.00]" />
-		
-		<string 
-			id="adjlvl_name_LevelsPerAttributePoint" 
-			text="Levels per Attribute Point" />
-		<string 
-			id="adjlvl_hint_LevelsPerAttributePoint" 
-			text="Number of level ups required to gain an attribute point. Only affects future level ups, so it should be changed before starting a new campaign to take full effect! [Default: 4]" />
-		
-		<string 
-			id="adjlvl_name_FocusPointsPerLevel" 
-			text="Focus Points per Level" />
-		<string 
-			id="adjlvl_hint_FocusPointsPerLevel" 
-			text="Focus points gained per level. [Default: 1]" />
-		
-		<string 
-			id="adjlvl_name_MaxAttributePointsForAttribute" 
-			text="Max Attribute Points for Attribute" />
-		<string 
-			id="adjlvl_hint_MaxAttributePointsForAttribute" 
-			text="Attribute point limit per attribute. [Default: 10]" />
-		
-		<string 
-			id="adjlvl_name_MaxFocusPointsForSkill" 
-			text="Max Focus Points for Skill" />
-		<string 
-			id="adjlvl_hint_MaxFocusPointsForSkill" 
-			text="Focus point limit per skill. (UI will at most show 5 points) [Default: 5]" />
-		
-		<string 
-			id="adjlvl_name_AttributePointsAtStart" 
-			text="Attribute Points at Start" />
-		<string 
-			id="adjlvl_hint_AttributePointsAtStart" 
-			text="Apparently affects the attribute points with which NPCs start, but not the player. [Default: 15]" />
-		
-		<string 
-			id="adjlvl_name_FocusPointsAtStart" 
-			text="Focus Points at Start" />
-		<string 
-			id="adjlvl_hint_FocusPointsAtStart" 
-			text="Apparently affects the focus points with which NPCs start, but not the player. [Default: 5]" />
-		
-		<!-- SKILL LEVELING -->
-		
-		<string 
-			id="adjlvl_group_SkillLeveling" 
-			text="Skill Leveling" />
-			
-		<!-- GENERAL -->
-		
-		<string 
-			id="adjlvl_name_LearningLimitAttributePoint" 
-			text="Learning Limit Increase per Attribute Point" />
-		<string 
-			id="adjlvl_hint_LearningLimitAttributePoint" 
-			text="E.g. at 3 and with 10 AP an additional 30 skill points can be gained at reducing learning rate; at 5 an additional 50 can be gained. [Default: 3]" />
-		
-		<string 
-			id="adjlvl_name_LearningLimitFocusPoint" 
-			text="Learning Limit Increase per Focus Point" />
-		<string 
-			id="adjlvl_hint_LearningLimitFocusPoint" 
-			text="Adjust the learning limit increase per focus point. [Default: 50]" />
-		
-		<string 
-			id="adjlvl_name_BaseLearningLimit" 
-			text="Base Learning Limit" />
-		<string 
-			id="adjlvl_hint_BaseLearningLimit" 
-			text="The base learning limit achievable without focus points. [Default: 50]" />
-		
-		<string 
-			id="adjlvl_name_MinLearningRate" 
-			text="Minimum Learning Rate" />
-		<string 
-			id="adjlvl_hint_MinLearningRate" 
-			text="Set a minimum learning rate, so that no learning limit exists. [Default: 0.00]" />
-		
-		<string 
-			id="adjlvl_name_MaxLearningRate" 
-			text="Maximum Learning Rate" />
-		<string 
-			id="adjlvl_hint_MaxLearningRate" 
-			text="Set a maximum learning rate, zero disables it. [Default: 0.00]" />
-		
-		<string 
-			id="adjlvl_name_PlayerSkillXPModifier" 
-			text="Player Skill XP Modifier" />
-		<string 
-			id="adjlvl_hint_PlayerSkillXPModifier" 
-			text="Sets the skill learning rate for the player character. [Default: 1.00]" />
-		
-		<string 
-			id="adjlvl_name_NPCSkillXPModifier" 
-			text="NPC Skill XP Modifier" />
-		<string 
-			id="adjlvl_hint_NPCSkillXPModifier" 
-			text="Sets the skill learning rate for all NPCs, except clan members and companions. [Default: 1.00]" />
-		
-		<string 
-			id="adjlvl_name_ClanSkillXPModifier" 
-			text="Clan Skill XP Modifier" />
-		<string 
-			id="adjlvl_hint_ClanSkillXPModifier" 
-			text="Sets the skill learning rate for clan members. [Default: 1.00]" />
-		
-		<string 
-			id="adjlvl_name_CompanionSkillXPModifier" 
-			text="Companion Skill XP Modifier" />
-		<string 
-			id="adjlvl_hint_CompanionSkillXPModifier" 
-			text="Sets the skill learning rate for companions. [Default: 1.00]" />
-		
-		<!-- SKILLS -->
-		
-		<string 
-			id="adjlvl_group_PlayerSkills" 
-			text="Player Skills" />
-		
-		<string 
-			id="adjlvl_hint_PlayerSkillSpecific" 
-			text="Further modifies Player skills with a factor. [Default: 1.00]" />
-		
-		<!-- NPC SKILLS -->
-		
-		<string 
-			id="adjlvl_group_NPCSkills" 
-			text="NPC Skills" />
-		
-		<string 
-			id="adjlvl_hint_NPCSkillSpecific" 
-			text="Further modifies NPC skills with a factor. Does not modify Clan Member or Companion skills. [Default: 1.00]" />
-		
-		<!-- CLAN MEMBER SKILLS -->
-		
-		<string 
-			id="adjlvl_group_ClanSkills" 
-			text="Clan Member Skills" />
-		
-		<string 
-			id="adjlvl_hint_ClanSkillSpecific" 
-			text="Further modifies Clan Member skills with a factor. [Default: 1.00]" />
-		
-		<!-- COMPANION MEMBER SKILLS -->
-		
-		<string 
-			id="adjlvl_group_CompanionSkills" 
-			text="Companion Skills" />
-		
-		<string 
-			id="adjlvl_hint_CompanionSkillSpecific" 
-			text="Further modifies Companion skills with a factor. [Default: 1.00]" />
-		
-		<!-- OTHER -->
-		
-		<string 
-			id="adjlvl_group_Other" 
-			text="Other" />
-		
-		<string 
-			id="adjlvl_name_TroopXPModifier" 
-			text="Troop XP Modifier" />
-		<string 
-			id="adjlvl_hint_TroopXPModifier" 
-			text="Modifies XP gained for upgrading troops. (Required XP numbers in roster will show unmodified values, but dropping equipment is limited to modified value.) [Default 1.00]" />
-		
-		<!-- SMITHING RESEARCH -->
-		
-		<string 
-			id="adjlvl_group_SmithingResearch" 
-			text="Smithing Research" />
-		
-		<string 
-			id="adjlvl_name_PartResearch" 
-			text="Part Research Modifier" />
-		<string 
-			id="adjlvl_hint_PartResearch" 
-			text="Adjust smithing part research gain rate for smithing and smelting weapons. [Default: 100%]" />
-		
-		<string 
-			id="adjlvl_name_FreeBuildPartResearch" 
-			text="Free Build Part Research Modifier" />
-		<string 
-			id="adjlvl_hint_FreeBuildPartResearch" 
-			text="Adjust smithing part research gain rate when in free build mode. With the default setting, unlocking parts is slow in free build mode. [Default: 10%]" />
-			
-			
-		<!-- FALLBACK SKILL/TOR KEYS USED IN CODE -->
-		<string id="PiHpR4QL" text="One Handed" />
-		<string id="t78atYqH" text="Two Handed" />
-		<string id="haax8kMa" text="Polearm" />
-		<string id="5rj7xQE4" text="Bow" />
-		<string id="TTWL7RLe" text="Crossbow" />
-		<string id="2wclahIJ" text="Throwing" />
-		<string id="p9i3zRm9" text="Riding" />
-		<string id="skZS2UlW" text="Athletics" />
-		<string id="smithingskill" text="Smithing" />
-		<string id="LJ6Krlbr" text="Scouting" />
-		<string id="m8o51fc7" text="Tactics" />
-		<string id="V0ZMJ0PX" text="Roguery" />
-		<string id="EGeY1gfs" text="Charm" />
-		<string id="HsLfmEmb" text="Leadership" />
-		<string id="GmcgoiGy" text="Trade" />
-		<string id="stewardskill" text="Steward" />
-		<string id="JKH59XNp" text="Medicine" />
-		<string id="engineeringskill" text="Engineering" />
-		<string id="tor_skill_faith_str" text="Faith" />
-		<string id="tor_skill_gunpowder_str" text="Gunpowder" />
-		<string id="tor_skill_spellcraft_str" text="Spellcraft" />
-			
+		<string id="adjlvl_text_ModelNotActive" text="Adjustable Leveling: &apos;{MODEL}&apos; is loaded after this mod, so the level, attribute, focus and learning settings have no effect. Move Adjustable Leveling below that mod in the load order." />
+		<string id="adjlvl_text_NewSkills" text="Adjustable Leveling: found {COUNT} skill(s) without their own XP sliders ({SKILLS}). They get sliders after the game is restarted." />
+		<string id="adjlvl_inquiryText_LargeLog" text="The Adjustable Leveling log has grown to {SIZE} MB.&#10;&#10;Location: {PATH}&#10;&#10;Switch logging off in the mod options when you are not looking into a problem, and delete the old log file." />
+		<string id="adjlvl_inquiryTitle_LargeLog" text="Adjustable Leveling: Large Log File" />
+		<string id="adjlvl_ok" text="OK" />
+		<string id="adjlvl_text_BaseLearningLimit" text="Base Learning Limit" />
+		<string id="adjlvl_group_CharacterLeveling" text="Character Leveling" />
+		<string id="adjlvl_group_SkillLeveling" text="Skill Leveling" />
+		<string id="adjlvl_group_PlayerSkills" text="Player Skills" />
+		<string id="adjlvl_group_NPCSkills" text="NPC Skills" />
+		<string id="adjlvl_group_ClanSkills" text="Clan Member Skills" />
+		<string id="adjlvl_group_CompanionSkills" text="Companion Skills" />
+		<string id="adjlvl_group_Troops" text="Troops" />
+		<string id="adjlvl_group_SmithingResearch" text="Smithing Research" />
+		<string id="adjlvl_group_Other" text="Logs and Reset" />
+		<string id="adjlvl_hint_PlayerSkillSpecific" text="Multiplies the XP the player gains in this skill, on top of the Player Skill XP Multiplier. [Default: 1.00]" />
+		<string id="adjlvl_hint_NPCSkillSpecific" text="Multiplies the XP NPCs gain in this skill, on top of the NPC Skill XP Multiplier. Clan members and companions have their own. [Default: 1.00]" />
+		<string id="adjlvl_hint_ClanSkillSpecific" text="Multiplies the XP clan members gain in this skill, on top of the Clan Skill XP Multiplier. [Default: 1.00]" />
+		<string id="adjlvl_hint_CompanionSkillSpecific" text="Multiplies the XP companions gain in this skill, on top of the Companion Skill XP Multiplier. [Default: 1.00]" />
+		<string id="adjlvl_name_MaxCharacterLevel" text="Maximum Character Level" />
+		<string id="adjlvl_hint_MaxCharacterLevel" text="Highest level a character can reach. 0 uses the game&apos;s value (62 in the base game). The game stores XP as a whole number of at most about 2.1 billion, and the base game&apos;s curve already needs most of that for level 62, so higher levels are only reachable with the custom level curve below. [Default: 0]" />
+		<string id="adjlvl_name_CharacterLevelXPModifier" text="Character Level XP Multiplier" />
+		<string id="adjlvl_hint_CharacterLevelXPModifier" text="Multiplies the XP that counts toward character levels. Skill XP is not changed by this. [Default: 1.00]" />
+		<string id="adjlvl_name_CustomLevelCurve" text="Use Custom Level Curve" />
+		<string id="adjlvl_hint_CustomLevelCurve" text="OFF: levels need the XP the game (or the loaded overhaul) asks for. ON: the XP for each next level is Base x Level ^ Exponent, set below. WARNING: make a backup save first. When this is changed in a running campaign, heroes keep their level, and a hero whose XP does not fit that level any more restarts halfway to the next level. [Default: OFF]" />
+		<string id="adjlvl_name_CustomCurveBase" text="Custom Curve: Base" />
+		<string id="adjlvl_hint_CustomCurveBase" text="Only used with the custom level curve. XP needed to go from level N-1 to level N is Base x N ^ Exponent. 25 with exponent 3 needs 95 million XP in total for level 62; 500 with exponent 2 needs 41 million. [Default: 25]" />
+		<string id="adjlvl_name_CustomCurveExponent" text="Custom Curve: Exponent" />
+		<string id="adjlvl_hint_CustomCurveExponent" text="Only used with the custom level curve. Higher values make late levels much more expensive than early ones; 0 makes every level cost the same. Levels whose total XP would pass about 2.1 billion cannot be reached. [Default: 3.00]" />
+		<string id="adjlvl_name_LevelsPerAttributePoint" text="Levels per Attribute Point" />
+		<string id="adjlvl_hint_LevelsPerAttributePoint" text="Number of level ups needed for one attribute point. 0 uses the game&apos;s value (4 in the base game). Only affects future level ups. [Default: 0]" />
+		<string id="adjlvl_name_FocusPointsPerLevel" text="Focus Points per Level" />
+		<string id="adjlvl_hint_FocusPointsPerLevel" text="Focus points gained with each level. 0 uses the game&apos;s value (1 in the base game). [Default: 0]" />
+		<string id="adjlvl_name_MaxAttributePointsForAttribute" text="Max Attribute Points per Attribute" />
+		<string id="adjlvl_hint_MaxAttributePointsForAttribute" text="Highest value a single attribute can have. 0 uses the game&apos;s value (10 in the base game). [Default: 0]" />
+		<string id="adjlvl_name_MaxFocusPointsForSkill" text="Max Focus Points per Skill" />
+		<string id="adjlvl_hint_MaxFocusPointsForSkill" text="Highest number of focus points in a single skill. 0 uses the game&apos;s value (5 in the base game). The character screen draws at most 5 points. [Default: 0]" />
+		<string id="adjlvl_name_AttributePointsAtStart" text="Attribute Points at Start" />
+		<string id="adjlvl_hint_AttributePointsAtStart" text="Attribute points a newly created hero starts with. This applies to NPCs, not to the player&apos;s character creation. 0 uses the game&apos;s value (15 in the base game). [Default: 0]" />
+		<string id="adjlvl_name_FocusPointsAtStart" text="Focus Points at Start" />
+		<string id="adjlvl_hint_FocusPointsAtStart" text="Focus points a newly created hero starts with. This applies to NPCs, not to the player&apos;s character creation. 0 uses the game&apos;s value (5 in the base game, 11 with War Sails). [Default: 0]" />
+		<string id="adjlvl_name_LearningLimitAttribute" text="Learning Limit from Attributes Multiplier" />
+		<string id="adjlvl_hint_LearningLimitAttribute" text="Multiplies the part of a skill&apos;s learning limit that comes from attribute points (10 per point above the first in the base game). [Default: 1.00]" />
+		<string id="adjlvl_name_LearningLimitFocus" text="Learning Limit from Focus Multiplier" />
+		<string id="adjlvl_hint_LearningLimitFocus" text="Multiplies the part of a skill&apos;s learning limit that comes from focus points (30 per point in the base game). [Default: 1.00]" />
+		<string id="adjlvl_name_BaseLearningLimit" text="Base Learning Limit" />
+		<string id="adjlvl_hint_BaseLearningLimit" text="Added to every skill&apos;s learning limit, so skills can be learned to this level without any focus or attribute points. [Default: 0]" />
+		<string id="adjlvl_name_SmoothLearningRate" text="Use Smooth Learning Rate" />
+		<string id="adjlvl_hint_SmoothLearningRate" text="OFF: the learning rate of the game (or the loaded overhaul) is used. ON: the learning rate of Adjustable Leveling 1.x is used instead. It starts high and falls steadily as the skill approaches its learning limit, instead of staying constant and then dropping to zero. [Default: OFF]" />
+		<string id="adjlvl_name_MinLearningRate" text="Minimum Learning Rate" />
+		<string id="adjlvl_hint_MinLearningRate" text="The learning rate never falls below this, so with a value above 0 skills keep growing past their learning limit. [Default: 0.00]" />
+		<string id="adjlvl_name_MaxLearningRate" text="Maximum Learning Rate" />
+		<string id="adjlvl_hint_MaxLearningRate" text="The learning rate never rises above this. 0 means no maximum. [Default: 0.00]" />
+		<string id="adjlvl_name_PlayerSkillXPModifier" text="Player Skill XP Multiplier" />
+		<string id="adjlvl_hint_PlayerSkillXPModifier" text="Multiplies all skill XP the player character gains. [Default: 1.00]" />
+		<string id="adjlvl_name_NPCSkillXPModifier" text="NPC Skill XP Multiplier" />
+		<string id="adjlvl_hint_NPCSkillXPModifier" text="Multiplies all skill XP NPCs gain, except clan members and companions. [Default: 1.00]" />
+		<string id="adjlvl_name_ClanSkillXPModifier" text="Clan Skill XP Multiplier" />
+		<string id="adjlvl_hint_ClanSkillXPModifier" text="Multiplies all skill XP the members of the player&apos;s clan gain. [Default: 1.00]" />
+		<string id="adjlvl_name_CompanionSkillXPModifier" text="Companion Skill XP Multiplier" />
+		<string id="adjlvl_hint_CompanionSkillXPModifier" text="Multiplies all skill XP companions gain. [Default: 1.00]" />
+		<string id="adjlvl_name_TroopXPModifier" text="Troop XP Multiplier" />
+		<string id="adjlvl_hint_TroopXPModifier" text="Multiplies the XP regular troops gain toward their next upgrade. The XP numbers in the party screen still show the unmodified requirement. [Default: 1.00]" />
+		<string id="adjlvl_name_PartResearch" text="Part Research Multiplier" />
+		<string id="adjlvl_hint_PartResearch" text="Multiplies the research points gained toward unlocking smithing parts, from smithing and from smelting. [Default: 1.00]" />
+		<string id="adjlvl_name_FreeBuildPartResearch" text="Free Build Part Research Multiplier" />
+		<string id="adjlvl_hint_FreeBuildPartResearch" text="Additional multiplier for the research points gained when a weapon is forged in free build mode. [Default: 1.00]" />
+		<string id="adjlvl_name_EnableLogging" text="Enable Logging" />
+		<string id="adjlvl_hint_EnableLogging" text="Writes detail about every XP change to Documents\Mount and Blade II Bannerlord\Configs\ModLogs\AdjustableLeveling.log. The file grows quickly, so switch this on only while looking into a problem. Errors are always logged. [Default: OFF]" />
+		<string id="adjlvl_name_OpenLogFolder" text="Open Log Folder" />
+		<string id="adjlvl_button_OpenLogFolder" text="Open" />
+		<string id="adjlvl_hint_OpenLogFolder" text="Opens the folder with the Adjustable Leveling log file in Explorer." />
+		<string id="adjlvl_name_ResetAll" text="Reset All Settings to Defaults" />
+		<string id="adjlvl_button_ResetAll" text="Reset" />
+		<string id="adjlvl_hint_ResetAll" text="Sets every Adjustable Leveling setting back to its default, which is the value of the game or the loaded overhaul. Reopen the mod options to see the refreshed values." />
+		<string id="adjlvl_inquiryTitle_ResetAll" text="Reset Settings" />
+		<string id="adjlvl_inquiryText_ResetAll" text="Set all Adjustable Leveling settings back to their defaults?" />
+		<string id="adjlvl_yes" text="Yes" />
+		<string id="adjlvl_no" text="No" />
+		<string id="adjlvl_text_ResetDone" text="Adjustable Leveling: settings reset to defaults. Reopen the mod options to see them." />
 	</strings>
 </base>
