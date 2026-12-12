@@ -43,6 +43,9 @@
   .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
   .seg button:focus-visible { outline: 2px solid var(--series-1); outline-offset: -2px; }
   .ctl-label { font-size: 13px; color: var(--text-secondary); margin-right: 6px; }
+  .fld { font-size: 13px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; }
+  .fld input { font: inherit; font-size: 13px; width: 78px; padding: 4px 6px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+  .fld input:focus-visible { outline: 2px solid var(--series-1); outline-offset: 0; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
   .legend span.key { display: inline-flex; align-items: center; gap: 6px; }
   .swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; flex: none; }
@@ -127,15 +130,21 @@
       </div>
     </div>
     <div class="controls">
-      <div><span class="ctl-label">Attribute points</span><span class="seg" id="seg-attr"></span></div>
-      <div><span class="ctl-label">Focus points</span><span class="seg" id="seg-focus"></span></div>
+      <label class="fld">Attribute points <input type="number" id="in-attr" min="1" max="30" step="1" value="6"></label>
+      <label class="fld">Focus points <input type="number" id="in-focus" min="0" max="20" step="1" value="3"></label>
+    </div>
+    <div class="controls">
       <div><span class="ctl-label">Learning limits</span>
         <span class="seg" id="seg-limits">
           <button type="button" data-v="game" aria-pressed="true">Game values</button>
           <button type="button" data-v="classic" aria-pressed="false">1.x values (50 / 3 / 50)</button>
         </span>
       </div>
+      <label class="fld">Base Learning Limit <input type="number" id="in-base" min="0" max="500" step="1" value="0"></label>
+      <label class="fld">per attribute point <input type="number" id="in-perattr" min="0" max="100" step="1" value="10"></label>
+      <label class="fld">per focus point <input type="number" id="in-perfocus" min="0" max="200" step="1" value="30"></label>
     </div>
+    <p class="note">Type your own values, as you would set them in the mod, and the chart follows.</p>
     <div class="legend">
       <span class="key"><span class="swatch b1"></span>Base game (also the mod at default settings)</span>
       <span class="key"><span class="swatch b2"></span>Mod with Use Smooth Learning Rate on</span>
@@ -182,6 +191,19 @@
         </span>
       </div>
     </div>
+    <div class="controls">
+      <div><span class="ctl-label">Custom curve</span>
+        <span class="seg" id="seg-curve">
+          <button type="button" data-v="25,3" aria-pressed="true">1.x curve (25 / 3)</button>
+          <button type="button" data-v="100,2.5" aria-pressed="false">100 / 2.5</button>
+          <button type="button" data-v="2000,1.5" aria-pressed="false">2000 / 1.5</button>
+        </span>
+      </div>
+      <label class="fld">Base <input type="number" id="in-cbase" min="1" max="1000000" step="1" value="25"></label>
+      <label class="fld">Exponent <input type="number" id="in-cexp" min="0.5" max="5" step="0.1" value="3"></label>
+      <label class="fld">Show up to level <input type="number" id="in-maxlvl" min="10" max="62" step="1" value="62"></label>
+    </div>
+    <p class="note">Type the Base and Exponent you plan to use for Use Custom Level Curve and compare it with the game curve and the Faster Leveling Curve.</p>
     <div class="legend" id="lvl-legend"></div>
     <div class="chart-wrap" id="lvl-wrap">
       <svg id="lvl-chart" viewBox="0 0 940 460" role="img" aria-label="Line chart of XP needed per character level, levels 1 to 62, for the game curve and two curves of the mod"></svg>
@@ -367,6 +389,12 @@
       seg.appendChild(b);
     });
   }
+  // A typed value, held inside the field's own min and max; an empty or invalid field keeps the last value.
+  function readNumber(input, fallback) {
+    var v = parseFloat(input.value);
+    if (isNaN(v)) return fallback;
+    return Math.max(parseFloat(input.min), Math.min(parseFloat(input.max), v));
+  }
   function placeTip(tip, wrap, evt) {
     tip.style.display = 'block';
     var wr = wrap.getBoundingClientRect();
@@ -378,7 +406,7 @@
 
   /* ---------- Learning rate: base game vs smooth ---------- */
   (function () {
-    var state = { attr: 6, focus: 3, limits: 'game' };
+    var state = { attr: 6, focus: 3, base: 0, perAttr: 10, perFocus: 30 };
     var XMAX = 420, YMAX = 16;
     var svg = document.getElementById('rate-chart'), tip = document.getElementById('rate-tip'), wrap = document.getElementById('rate-wrap');
     var W = 940, H = 420, M = { l: 52, r: 24, t: 14, b: 40 };
@@ -387,11 +415,10 @@
     var y = function (v) { return M.t + PH - v / YMAX * PH; };
 
     function parts() {
-      var perAttr = state.limits === 'game' ? 10 : 3, perFocus = state.limits === 'game' ? 30 : 50;
       return {
-        base: state.limits === 'game' ? 0 : 50,
-        attr: Math.max(0, state.attr - 1) * perAttr,
-        focus: state.focus * perFocus
+        base: state.base,
+        attr: Math.max(0, state.attr - 1) * state.perAttr,
+        focus: state.focus * state.perFocus
       };
     }
     function gameRate(skill) {
@@ -416,16 +443,22 @@
       { id: 1, name: 'Base game', fn: gameRate },
       { id: 2, name: 'Mod, smooth', fn: smoothRate }
     ];
-    function zeroAt(fn) { for (var s = 0; s <= 1000; s++) if (fn(s) <= 0) return s; return null; }
+    function zeroAt(fn) { for (var s = 0; s <= 6000; s++) if (fn(s) <= 0) return s; return null; }
     function fmt(v) { return 'x' + v.toFixed(2); }
 
     function draw() {
       clear(svg);
-      for (var t = 0; t <= YMAX; t += 4) {
+      // the axes follow the values typed in
+      var lim = Math.round(parts().base + parts().attr + parts().focus);
+      var xStep = lim <= 380 ? 50 : lim <= 800 ? 100 : lim <= 2000 ? 250 : 500;
+      XMAX = Math.max(300, Math.ceil((lim * 1.12 + 15) / xStep) * xStep) + 20;
+      var yStep = Math.max(gameRate(0), smoothRate(0)) <= 15 ? 4 : Math.max(gameRate(0), smoothRate(0)) <= 38 ? 10 : 20;
+      YMAX = Math.max(8, Math.ceil(Math.max(gameRate(0), smoothRate(0)) * 1.05 / yStep) * yStep);
+      for (var t = 0; t <= YMAX; t += yStep) {
         svg.appendChild(el('line', { x1: M.l, x2: M.l + PW, y1: y(t), y2: y(t), 'class': t === 0 ? 'axisline' : 'gridline' }));
         svg.appendChild(el('text', { x: M.l - 8, y: y(t) + 4, 'text-anchor': 'end' }, 'x' + t));
       }
-      for (var s = 0; s <= 400; s += 50) {
+      for (var s = 0; s <= XMAX; s += xStep) {
         svg.appendChild(el('line', { x1: x(s), x2: x(s), y1: M.t + PH, y2: M.t + PH + 5, 'class': 'axisline' }));
         svg.appendChild(el('text', { x: x(s), y: M.t + PH + 19, 'text-anchor': 'middle' }, String(s)));
       }
@@ -493,15 +526,33 @@
       document.getElementById('rate-caption').textContent = text;
 
       var rows = '<thead><tr><th class="num">Skill</th><th class="num">Base game</th><th class="num">Mod, smooth</th></tr></thead><tbody>';
-      for (var k = 0; k <= XMAX; k += 20) rows += '<tr><td class="num">' + k + '</td><td class="num">' + fmt(gameRate(k)) + '</td><td class="num">' + fmt(smoothRate(k)) + '</td></tr>';
+      for (var k = 0; k <= XMAX; k += xStep / 5 * 2) rows += '<tr><td class="num">' + k + '</td><td class="num">' + fmt(gameRate(k)) + '</td><td class="num">' + fmt(smoothRate(k)) + '</td></tr>';
       document.getElementById('rate-table').innerHTML = rows + '</tbody>';
     }
 
-    fillSeg('seg-attr', ['2', '4', '6', '8', '10'], '6');
-    fillSeg('seg-focus', ['0', '1', '2', '3', '4', '5'], '3');
-    bindSeg('seg-attr', function (v) { state.attr = +v; draw(); });
-    bindSeg('seg-focus', function (v) { state.focus = +v; draw(); });
-    bindSeg('seg-limits', function (v) { state.limits = v; draw(); });
+    var fields = { attr: 'in-attr', focus: 'in-focus', base: 'in-base', perAttr: 'in-perattr', perFocus: 'in-perfocus' };
+    var presets = { game: [0, 10, 30], classic: [50, 3, 50] };
+    function markPreset() {
+      Array.prototype.forEach.call(document.getElementById('seg-limits').querySelectorAll('button'), function (b) {
+        var p = presets[b.getAttribute('data-v')];
+        b.setAttribute('aria-pressed', p[0] === state.base && p[1] === state.perAttr && p[2] === state.perFocus ? 'true' : 'false');
+      });
+    }
+    Object.keys(fields).forEach(function (key) {
+      var input = document.getElementById(fields[key]);
+      input.addEventListener('input', function () {
+        state[key] = readNumber(input, state[key]);
+        markPreset(); draw();
+      });
+    });
+    bindSeg('seg-limits', function (v) {
+      var p = presets[v];
+      state.base = p[0]; state.perAttr = p[1]; state.perFocus = p[2];
+      document.getElementById('in-base').value = p[0];
+      document.getElementById('in-perattr').value = p[1];
+      document.getElementById('in-perfocus').value = p[2];
+      draw();
+    });
     draw();
   })();
 
@@ -510,22 +561,31 @@
     var MAX = 62;
     function gameCurve() {
       var req = [0, 1], num = 1000, total = 1;
-      for (var i = 2; i <= MAX; i++) { total += num; req[i] = total; num += 1000 + Math.floor(num / 5); }
+      for (var i = 2; i <= 62; i++) { total += num; req[i] = total; num += 1000 + Math.floor(num / 5); }
       return req;
     }
     function customCurve(base, exp) {
       var req = [0], total = 0;
-      for (var i = 1; i <= MAX; i++) { total += Math.max(1, Math.floor(base * Math.pow(i, exp))); req[i] = total; }
+      for (var i = 1; i <= 62; i++) { total += Math.max(1, Math.floor(base * Math.pow(i, exp))); req[i] = total; }
       return req;
     }
     var series = [
       { id: 1, name: 'Game curve', long: 'Game curve: base game, War Sails, TAOM, The Old Realms, and the mod at defaults', total: gameCurve() },
-      { id: 2, name: 'Custom 25 / 3', long: 'Mod, custom curve with base 25, exponent 3 (the 1.x standard curve)', total: customCurve(25, 3) },
+      { id: 2, name: '', long: '', total: [] },
       { id: 3, name: 'Faster curve', long: 'Mod, Faster Leveling Curve (base 500, exponent 2)', total: customCurve(500, 2) }
     ];
-    series.forEach(function (s) { s.step = [0]; for (var i = 1; i <= MAX; i++) s.step[i] = s.total[i] - s.total[i - 1]; });
+    var FULL = 62;
+    function steps(s) { s.step = [0]; for (var i = 1; i <= FULL; i++) s.step[i] = s.total[i] - s.total[i - 1]; }
+    var state = { mode: 'total', scale: 'linear', base: 25, exp: 3 };
+    function setCustom() {
+      var s = series[1], pair = trim(state.base) + ' / ' + trim(state.exp);
+      s.name = 'Custom ' + pair;
+      s.long = 'Mod, custom curve with base ' + trim(state.base) + ', exponent ' + trim(state.exp) + (state.base === 25 && state.exp === 3 ? ' (the 1.x standard curve)' : '');
+      s.total = customCurve(state.base, state.exp);
+      steps(s);
+    }
+    steps(series[0]); steps(series[2]); setCustom();
 
-    var state = { mode: 'total', scale: 'linear' };
     var svg = document.getElementById('lvl-chart'), tip = document.getElementById('lvl-tip'), wrap = document.getElementById('lvl-wrap');
     var W = 940, H = 460, M = { l: 64, r: 150, t: 14, b: 40 };
     var PW = W - M.l - M.r, PH = H - M.t - M.b;
@@ -553,7 +613,7 @@
         svg.appendChild(el('line', { x1: M.l, x2: M.l + PW, y1: y(t), y2: y(t), 'class': t === ticks[0] ? 'axisline' : 'gridline' }));
         svg.appendChild(el('text', { x: M.l - 8, y: y(t) + 4, 'text-anchor': 'end' }, short(t)));
       });
-      [1, 10, 20, 30, 40, 50, 62].forEach(function (lvl) {
+      [1, 10, 20, 30, 40, 50, 62].filter(function (lvl) { return lvl <= MAX - 3; }).concat([MAX]).forEach(function (lvl) {
         svg.appendChild(el('line', { x1: x(lvl), x2: x(lvl), y1: M.t + PH, y2: M.t + PH + 5, 'class': 'axisline' }));
         svg.appendChild(el('text', { x: x(lvl), y: M.t + PH + 19, 'text-anchor': 'middle' }, String(lvl)));
       });
@@ -575,7 +635,7 @@
         svg.appendChild(el('circle', { cx: x(MAX), cy: yEnd, r: 4, 'class': 'dot f' + l.s.id }));
         svg.appendChild(el('line', { x1: x(MAX) + 5, x2: x(MAX) + 12, y1: yEnd, y2: l.y - 4, 'class': 'axisline' }));
         svg.appendChild(el('text', { x: x(MAX) + 15, y: l.y - 4, 'class': 'endlabel' }, l.s.name));
-        svg.appendChild(el('text', { x: x(MAX) + 15, y: l.y + 10 }, short(l.s[key][MAX]) + ' at level 62'));
+        svg.appendChild(el('text', { x: x(MAX) + 15, y: l.y + 10 }, short(l.s[key][MAX]) + ' at level ' + MAX));
       });
 
       var cross = el('line', { y1: M.t, y2: M.t + PH, 'class': 'cross', visibility: 'hidden' });
@@ -609,29 +669,55 @@
       hit.addEventListener('pointerdown', show);
       hit.addEventListener('pointerleave', hide);
 
-      var g = series[0][key][MAX], a = series[1][key][MAX], b = series[2][key][MAX];
-      document.getElementById('lvl-caption').textContent = key === 'total'
-        ? 'Reaching level 62 takes ' + full(g) + ' XP on the game curve, ' + full(a) + ' on custom 25 / 3 (' + Math.round(g / a) + ' times less) and ' + full(b) + ' on the faster curve (' + Math.round(g / b) + ' times less). The game stores XP as a whole number of at most 2,147,483,647, which is why its curve stops at 62.'
-        : 'Going from level 61 to 62 takes ' + full(g) + ' XP on the game curve, ' + full(a) + ' on custom 25 / 3 and ' + full(b) + ' on the faster curve. The game curve grows by about 20% per level; the mod curves grow much more slowly at high levels.';
+      var g = series[0][key][MAX], a = series[1][key][MAX], b = series[2][key][MAX], cn = series[1].name.toLowerCase();
+      function against(v) {
+        if (v <= 0) return '';
+        return g >= v * 1.5 ? ' (' + trim(g / v) + ' times less than the game)' : v >= g * 1.5 ? ' (' + trim(v / g) + ' times more than the game)' : ' (close to the game)';
+      }
+      var text = key === 'total'
+        ? 'Reaching level ' + MAX + ' takes ' + full(g) + ' XP on the game curve, ' + full(a) + ' on ' + cn + against(a) + ' and ' + full(b) + ' on the faster curve' + against(b) + '.'
+        : 'Going from level ' + (MAX - 1) + ' to ' + MAX + ' takes ' + full(g) + ' XP on the game curve, ' + full(a) + ' on ' + cn + ' and ' + full(b) + ' on the faster curve.';
+      if (series[1].total[FULL] > 2147483647) text += ' This custom curve needs more than 2,147,483,647 XP for level 62, the most the game can store, so its top levels cannot be reached.';
+      document.getElementById('lvl-caption').textContent = text;
+
+      var legend = document.getElementById('lvl-legend');
+      while (legend.firstChild) legend.removeChild(legend.firstChild);
+      series.forEach(function (s) {
+        var k = document.createElement('span'); k.className = 'key';
+        var sw = document.createElement('span'); sw.className = 'swatch b' + s.id;
+        k.appendChild(sw); k.appendChild(document.createTextNode(s.long));
+        legend.appendChild(k);
+      });
+      var head = '<thead><tr><th class="num">Level</th>';
+      series.forEach(function (s) { head += '<th class="num">' + s.name + ': total</th><th class="num">for this level</th>'; });
+      var body = '<tbody>';
+      for (var n = 1; n <= FULL; n++) {
+        body += '<tr><td class="num">' + n + '</td>';
+        series.forEach(function (s) { body += '<td class="num">' + full(s.total[n]) + '</td><td class="num">' + full(s.step[n]) + '</td>'; });
+        body += '</tr>';
+      }
+      document.getElementById('lvl-table').innerHTML = head + '</tr></thead>' + body + '</tbody>';
     }
 
-    var legend = document.getElementById('lvl-legend');
-    series.forEach(function (s) {
-      var k = document.createElement('span'); k.className = 'key';
-      var sw = document.createElement('span'); sw.className = 'swatch b' + s.id;
-      k.appendChild(sw); k.appendChild(document.createTextNode(s.long));
-      legend.appendChild(k);
+    var inBase = document.getElementById('in-cbase'), inExp = document.getElementById('in-cexp'), inMax = document.getElementById('in-maxlvl');
+    function markCurve() {
+      Array.prototype.forEach.call(document.getElementById('seg-curve').querySelectorAll('button'), function (b) {
+        var p = b.getAttribute('data-v').split(',');
+        b.setAttribute('aria-pressed', +p[0] === state.base && +p[1] === state.exp ? 'true' : 'false');
+      });
+    }
+    function typed() {
+      state.base = readNumber(inBase, state.base);
+      state.exp = readNumber(inExp, state.exp);
+      MAX = Math.round(readNumber(inMax, MAX));
+      setCustom(); markCurve(); draw();
+    }
+    [inBase, inExp, inMax].forEach(function (input) { input.addEventListener('input', typed); });
+    bindSeg('seg-curve', function (v) {
+      var p = v.split(',');
+      inBase.value = p[0]; inExp.value = p[1];
+      typed();
     });
-    var head = '<thead><tr><th class="num">Level</th>';
-    series.forEach(function (s) { head += '<th class="num">' + s.name + ': total</th><th class="num">for this level</th>'; });
-    var body = '<tbody>';
-    for (var i = 1; i <= MAX; i++) {
-      body += '<tr><td class="num">' + i + '</td>';
-      series.forEach(function (s) { body += '<td class="num">' + full(s.total[i]) + '</td><td class="num">' + full(s.step[i]) + '</td>'; });
-      body += '</tr>';
-    }
-    document.getElementById('lvl-table').innerHTML = head + '</tr></thead>' + body + '</tbody>';
-
     bindSeg('seg-mode', function (v) { state.mode = v; draw(); });
     bindSeg('seg-scale', function (v) { state.scale = v; draw(); });
     draw();
