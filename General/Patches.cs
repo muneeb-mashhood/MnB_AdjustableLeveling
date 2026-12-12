@@ -37,11 +37,6 @@ namespace AdjustableLeveling.General
 			TryPatch(AccessTools.Method(typeof(HeroDeveloper), "GainRawXp"), postfix: nameof(GainRawXp_Postfix));
 			TryPatch(AccessTools.Method(typeof(HeroDeveloper), "CheckLevel"), prefix: nameof(CheckLevel_Prefix));
 			TryPatch(AccessTools.Method(typeof(HeroDeveloper), "CheckLevel"), postfix: nameof(CheckLevel_Postfix));
-			if (DebugTraceUtility.TemporaryVerbose)
-			{
-				TryPatch(AccessTools.Method(typeof(HeroDeveloper), "AddFocus"), postfix: nameof(AddFocus_Postfix));
-				TryPatch(AccessTools.Method(typeof(HeroDeveloper), "AddAttribute"), postfix: nameof(AddAttribute_Postfix));
-			}
 			TryPatch(AccessTools.Method(typeof(TroopRoster), "AddXpToTroopAtIndex"), prefix: nameof(AddXpToTroopAtIndex_Prefix));
 			TryPatch(AccessTools.Method(typeof(MobilePartyHelper), "CanTroopGainXp"), postfix: nameof(CanTroopGainXp_Postfix));
 			TryPatch(AccessTools.Method(typeof(CraftingCampaignBehavior), "AddResearchPoints"), prefix: nameof(AddResearchPoints_Prefix));
@@ -134,21 +129,6 @@ namespace AdjustableLeveling.General
 					return;
 
 				var modifier = settings.GetSkillModifier(skill, __instance?.Hero);
-
-				// TEMP-LOG: every skill XP gain of the player's side, with what the game will do with it.
-				if (DebugTraceUtility.TemporaryVerbose && __instance != null && IsPlayerSide(__instance.Hero))
-				{
-					var hero = __instance.Hero;
-					var rate = __instance.GetFocusFactor(skill);
-					var model = Campaign.Current.Models.CharacterDevelopmentModel;
-					var limit = model.CalculateLearningLimit(hero.CharacterAttributes, __instance.GetFocus(skill), skill).ResultNumber;
-					var scaled = IsNeutral(modifier) ? rawXp : rawXp * Math.Max(0f, modifier);
-					GeneralUtility.TraceThrottled(
-						$"skill-detail:{hero.StringId}:{skill?.StringId}",
-						$"skill gain: hero='{hero.Name}' skill='{skill?.StringId}' level={hero.GetSkillValue(skill)} focus={__instance.GetFocus(skill)} " +
-						$"learning limit={limit:0.#} learning rate=x{rate:0.###} | raw xp={rawXp:0.###} x mod {modifier:0.###} = {scaled:0.###}, to skill={scaled * rate:0.###}, to level xp={scaled:0.###} x level mod {settings.LevelXPModifier:0.###}",
-						2f);
-				}
 
 				if (IsNeutral(modifier))
 					return;
@@ -268,79 +248,10 @@ namespace AdjustableLeveling.General
 					GeneralUtility.Info(line);
 				else
 					GeneralUtility.Trace(line);
-
-				// TEMP-LOG: the points handed out for these levels, against what the settings say.
-				if (DebugTraceUtility.TemporaryVerbose && playerSide)
-				{
-					var model = Campaign.Current.Models.CharacterDevelopmentModel;
-					var focusPerLevel = model.FocusPointsPerLevel;
-					var levelsPerAttribute = Math.Max(1, model.LevelsPerAttributePoint);
-					var expectedFocus = 0;
-					var expectedAttributes = 0;
-					for (var level = __state[0] + 1; level <= hero.Level; level++)
-					{
-						expectedFocus += focusPerLevel;
-						if (level % levelsPerAttribute == 0)
-							expectedAttributes++;
-					}
-					var gotFocus = __instance.UnspentFocusPoints - __state[1];
-					var gotAttributes = __instance.UnspentAttributePoints - __state[2];
-					var ok = gotFocus == expectedFocus && gotAttributes == expectedAttributes;
-					var settings = MCMSettings.Settings;
-					GeneralUtility.Trace(
-						$"level up points: hero='{hero.Name}' focus points +{gotFocus} (expected +{expectedFocus}: {focusPerLevel} per level; setting {settings?.FocusPointsPerLevel}), " +
-						$"attribute points +{gotAttributes} (expected +{expectedAttributes}: one every {levelsPerAttribute} level(s); setting {settings?.LevelsPerAttributePoint}) | " +
-						$"unspent now: focus {__instance.UnspentFocusPoints}, attribute {__instance.UnspentAttributePoints} -> {(ok ? "OK, matches the settings" : "MISMATCH")}");
-				}
 			}
 			catch (Exception exc)
 			{
 				GeneralUtility.TraceOnce("level-up-log-failed", $"level up: log failed: {exc}");
-			}
-		}
-
-		// TEMP-LOG: a focus point was put into a skill (the character screen applies them when it is closed with Done).
-		private static void AddFocus_Postfix(HeroDeveloper __instance, SkillObject skill, int changeAmount)
-		{
-			try
-			{
-				var hero = __instance?.Hero;
-				if (!DebugTraceUtility.TemporaryVerbose || hero == null || skill == null || !IsPlayerSide(hero))
-					return;
-
-				var model = Campaign.Current.Models.CharacterDevelopmentModel;
-				var focus = __instance.GetFocus(skill);
-				var max = model.MaxFocusPerSkill;
-				var limit = model.CalculateLearningLimit(hero.CharacterAttributes, focus, skill).ResultNumber;
-				GeneralUtility.Trace(
-					$"focus: hero='{hero.Name}' skill='{skill.StringId}' +{changeAmount} -> focus {focus} of max {max} (setting {MCMSettings.Settings?.MaxFocusPerSkill}), " +
-					$"learning limit now {limit:0.#}, learning rate x{__instance.GetFocusFactor(skill):0.###}, unspent focus {__instance.UnspentFocusPoints}" +
-					$" -> {(focus <= max ? (focus > 5 ? "OK, above the game's normal 5" : "OK") : "MISMATCH, above the maximum")}");
-			}
-			catch (Exception exc)
-			{
-				GeneralUtility.TraceOnce("focus-log-failed", $"focus: log failed: {exc}");
-			}
-		}
-
-		// TEMP-LOG: an attribute point was spent.
-		private static void AddAttribute_Postfix(HeroDeveloper __instance, CharacterAttribute attrib, int changeAmount)
-		{
-			try
-			{
-				var hero = __instance?.Hero;
-				if (!DebugTraceUtility.TemporaryVerbose || hero == null || attrib == null || !IsPlayerSide(hero))
-					return;
-
-				var max = Campaign.Current.Models.CharacterDevelopmentModel.MaxAttribute;
-				var value = hero.GetAttributeValue(attrib);
-				GeneralUtility.Trace(
-					$"attribute: hero='{hero.Name}' attribute='{attrib.StringId}' +{changeAmount} -> {value} of max {max} (setting {MCMSettings.Settings?.MaxAttribute}), unspent attribute {__instance.UnspentAttributePoints}" +
-					$" -> {(value <= max ? (value > 10 ? "OK, above the game's normal 10" : "OK") : "MISMATCH, above the maximum")}");
-			}
-			catch (Exception exc)
-			{
-				GeneralUtility.TraceOnce("attribute-log-failed", $"attribute: log failed: {exc}");
 			}
 		}
 
@@ -349,7 +260,7 @@ namespace AdjustableLeveling.General
 			try
 			{
 				var settings = MCMSettings.Settings;
-				if (settings == null || (!settings.EnableLogging && !DebugTraceUtility.TemporaryVerbose))
+				if (settings == null || !settings.EnableLogging)
 					return;
 
 				var hero = __instance?.Hero;
@@ -372,10 +283,6 @@ namespace AdjustableLeveling.General
 		private static void AddXpToTroopAtIndex_Prefix(ref int xpAmount)
 		{
 			var settings = MCMSettings.Settings;
-			// TEMP-LOG: shows troop XP arriving even while the multiplier is neutral.
-			if (DebugTraceUtility.TemporaryVerbose && settings != null && IsNeutral(settings.TroopXPModifier))
-				GeneralUtility.TraceThrottled("troop-xp-neutral", $"troop xp: {xpAmount} (x1, unchanged)", 5f);
-
 			if (settings == null || IsNeutral(settings.TroopXPModifier) || settings.TroopXPModifier <= 0f)
 				return;
 

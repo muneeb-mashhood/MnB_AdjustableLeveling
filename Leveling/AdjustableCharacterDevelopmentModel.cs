@@ -1,4 +1,4 @@
-﻿using AdjustableLeveling.Settings;
+using AdjustableLeveling.Settings;
 using AdjustableLeveling.Utility;
 using System;
 using TaleWorlds.CampaignSystem;
@@ -13,7 +13,8 @@ namespace AdjustableLeveling.Leveling
 	/// <summary>
 	/// Sits on top of whichever character development model was loaded before this mod: the base game's,
 	/// War Sails', or an overhaul's (TAOM, The Old Realms, ...). Everything is passed through to that model,
-	/// and a value is only changed where a setting was moved away from its neutral default.
+	/// and a value is only changed where a setting was moved away from its default (x1.00 for multipliers,
+	/// the game's own value for plain numbers).
 	/// </summary>
 	public sealed class AdjustableCharacterDevelopmentModel : CharacterDevelopmentModel
 	{
@@ -39,17 +40,34 @@ namespace AdjustableLeveling.Leveling
 
 		internal LevelTable Levels => _levels;
 
+		/// <summary>The highest level the model below this mod can reach on its own.</summary>
+		internal int GameMaxLevel
+		{
+			get
+			{
+				SkillsRequiredForLevel(1);
+				return _levels.GameMaxLevel;
+			}
+		}
+
 		private static MCMSettings Settings => MCMSettings.Settings;
 
-		private static int Override(int gameValue, int hardValue) => hardValue > 0 ? hardValue : gameValue;
+		/// <summary>
+		/// The setting replaces the game's value.
+		/// </summary>
+		private static int Override(int gameValue, string key)
+		{
+			var hardValue = Settings?.Changed(key) ?? 0;
+			return hardValue > 0 ? hardValue : gameValue;
+		}
 
-		#region HARD VALUES (0 = GAME VALUE)
-		public override int MaxAttribute => Override(Inner.MaxAttribute, Settings?.MaxAttribute ?? 0);
-		public override int MaxFocusPerSkill => Override(Inner.MaxFocusPerSkill, Settings?.MaxFocusPerSkill ?? 0);
-		public override int FocusPointsPerLevel => Override(Inner.FocusPointsPerLevel, Settings?.FocusPointsPerLevel ?? 0);
-		public override int FocusPointsAtStart => Override(Inner.FocusPointsAtStart, Settings?.FocusPointsAtStart ?? 0);
-		public override int AttributePointsAtStart => Override(Inner.AttributePointsAtStart, Settings?.AttributePointsAtStart ?? 0);
-		public override int LevelsPerAttributePoint => Override(Inner.LevelsPerAttributePoint, Settings?.LevelsPerAttributePoint ?? 0);
+		#region PLAIN NUMBERS
+		public override int MaxAttribute => Override(Inner.MaxAttribute, GameValues.MaxAttribute);
+		public override int MaxFocusPerSkill => Override(Inner.MaxFocusPerSkill, GameValues.MaxFocusPerSkill);
+		public override int FocusPointsPerLevel => Override(Inner.FocusPointsPerLevel, GameValues.FocusPointsPerLevel);
+		public override int FocusPointsAtStart => Override(Inner.FocusPointsAtStart, GameValues.FocusPointsAtStart);
+		public override int AttributePointsAtStart => Override(Inner.AttributePointsAtStart, GameValues.AttributePointsAtStart);
+		public override int LevelsPerAttributePoint => Override(Inner.LevelsPerAttributePoint, GameValues.LevelsPerAttributePoint);
 		#endregion
 
 		#region PASSED THROUGH UNCHANGED
@@ -102,8 +120,8 @@ namespace AdjustableLeveling.Leveling
 
 		private static bool IsLearningLimitNeutral(MCMSettings settings) =>
 			settings.BaseLearningLimit == 0
-			&& Math.Abs(settings.LearningLimitAttributeMultiplier - 1f) < 0.0005f
-			&& Math.Abs(settings.LearningLimitFocusMultiplier - 1f) < 0.0005f;
+			&& settings.LearningLimitIncreasePerAttributePoint == GameValues.LearningLimitPerAttributePoint
+			&& settings.LearningLimitIncreasePerFocusPoint == GameValues.LearningLimitPerFocusPoint;
 
 		/// <summary>
 		/// Splits the learning limit of the model below into its attribute part and its focus part without
@@ -115,9 +133,11 @@ namespace AdjustableLeveling.Leveling
 			var withoutFocus = inner.CalculateLearningLimit(characterAttributes, 0, skill).ResultNumber;
 			var withFocus = focusValue == 0 ? withoutFocus : inner.CalculateLearningLimit(characterAttributes, focusValue, skill).ResultNumber;
 
+			// The settings are amounts per point, with the base game's amounts as defaults. Applied as a
+			// proportion of those, so an overhaul with other amounts is scaled instead of overwritten.
 			basePart = settings.BaseLearningLimit;
-			attributePart = withoutFocus * Math.Max(0f, settings.LearningLimitAttributeMultiplier);
-			focusPart = (withFocus - withoutFocus) * Math.Max(0f, settings.LearningLimitFocusMultiplier);
+			attributePart = withoutFocus * Math.Max(0, settings.LearningLimitIncreasePerAttributePoint) / GameValues.LearningLimitPerAttributePoint;
+			focusPart = (withFocus - withoutFocus) * Math.Max(0, settings.LearningLimitIncreasePerFocusPoint) / GameValues.LearningLimitPerFocusPoint;
 		}
 		#endregion
 

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adjustable Leveling: XP needed per character level</title>
+<title>Adjustable Leveling: guide and comparison with the base game</title>
+<meta name="description" content="How to use the Adjustable Leveling mod for Mount &amp; Blade II: Bannerlord, with charts comparing it to the base game.">
 <style>
   :root { color-scheme: light dark; }
   .viz-root {
@@ -18,39 +19,37 @@
       --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
     }
   }
-  :root[data-theme="dark"] .viz-root {
-    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
-    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
-    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
-  }
   * { box-sizing: border-box; }
   body { margin: 0; }
   .viz-root {
     min-height: 100vh; background: var(--page); color: var(--text-primary);
-    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px 16px 48px;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px 16px 48px;
   }
   main { max-width: 980px; margin: 0 auto; }
-  h1 { font-size: 22px; line-height: 1.25; margin: 0 0 6px; font-weight: 650; }
-  h2 { font-size: 16px; margin: 0 0 4px; font-weight: 650; }
+  h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; font-weight: 650; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 650; }
+  h3 { font-size: 14.5px; margin: 14px 0 6px; font-weight: 650; }
   p { margin: 0 0 12px; }
-  .lede { color: var(--text-secondary); max-width: 72ch; }
+  a { color: var(--series-1); }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  .lede { color: var(--text-secondary); max-width: 76ch; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; margin-top: 10px; }
   .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 16px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 10px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 10px 0; }
   .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
-  .seg button {
-    font: inherit; font-size: 13px; padding: 5px 12px; border: 0; background: transparent; color: var(--text-secondary); cursor: pointer;
-  }
+  .seg button { font: inherit; font-size: 13px; padding: 5px 11px; border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; }
   .seg button + button { border-left: 1px solid var(--axis); }
   .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
   .seg button:focus-visible { outline: 2px solid var(--series-1); outline-offset: -2px; }
   .ctl-label { font-size: 13px; color: var(--text-secondary); margin-right: 6px; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
   .legend span.key { display: inline-flex; align-items: center; gap: 6px; }
-  .swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; flex: none; }
   .chart-wrap { position: relative; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
   svg text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
-  svg .endlabel { fill: var(--text-primary); font-size: 12px; }
+  svg .endlabel { fill: var(--text-primary); }
   .gridline { stroke: var(--grid); stroke-width: 1; }
   .axisline { stroke: var(--axis); stroke-width: 1; }
   .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
@@ -74,58 +73,101 @@
   .scroll { overflow-x: auto; }
   details summary { cursor: pointer; font-weight: 650; }
   .note { color: var(--text-secondary); font-size: 13.5px; }
-  code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; }
-  .formulas { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 8px; }
-  .formula { min-width: 0; }
-  .formula h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 650; display: flex; align-items: center; gap: 6px; }
-  .formula .eq { background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-weight: 600; margin-bottom: 8px; }
-  .formula table { margin-bottom: 8px; }
+  .eq { background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-weight: 600; margin-bottom: 8px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .two > div { min-width: 0; }
 </style>
 </head>
 <body>
 <div class="viz-root">
 <main>
-  <h1>XP needed per character level: every supported combination against the mod's curves</h1>
-  <p class="lede">The base game, War Sails, TAOM and The Old Realms all use the same level curve, so they share one line.
-    Adjustable Leveling 2.0 leaves that curve alone by default; it only differs when you switch on its custom curve.</p>
+  <h1>Adjustable Leveling</h1>
+  <p class="lede">A mod for Mount &amp; Blade II: Bannerlord that lets you set how fast characters level, how far skills can be trained,
+    and how much XP skills, troops and smithing research give. Every setting starts at the game's own value, so installing the mod changes nothing until you move a slider.</p>
+  <p class="note">Version 2.1 for Bannerlord 1.5.7 ·
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3665042349">Steam Workshop</a> ·
+    <a href="https://github.com/muneeb-mashhood/MnB_AdjustableLeveling">Source on GitHub</a></p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#start">Getting started</a>
+    <a href="#rate">Learning rate: game vs mod</a>
+    <a href="#levels">Level curves</a>
+    <a href="#compare">Mod vs base game</a>
+    <a href="#calc">Calculations</a>
+    <a href="#settings">All settings</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#compat">Compatibility</a>
+  </nav>
 
-  <section class="card">
-    <h2>How the XP for a level is calculated</h2>
-    <p class="note">"Step" is the XP needed to go from one level to the next. "Total" is all the steps added up, which is the number the game compares your XP against.</p>
-    <div class="formulas">
-      <div class="formula">
-        <h3><span class="swatch b1"></span>Game curve</h3>
-        <p class="eq">Step to level 2 = 1,000<br>Each next step = previous step + 1,000 + 20% of the previous step</p>
-        <table>
-          <thead><tr><th class="num">Level</th><th>Step</th><th class="num">Total XP</th></tr></thead>
-          <tbody>
-            <tr><td class="num">2</td><td>1,000</td><td class="num">1,001</td></tr>
-            <tr><td class="num">3</td><td>1,000 + 1,000 + 200 = 2,200</td><td class="num">3,201</td></tr>
-            <tr><td class="num">4</td><td>2,200 + 1,000 + 440 = 3,640</td><td class="num">6,841</td></tr>
-            <tr><td class="num">5</td><td>3,640 + 1,000 + 728 = 5,368</td><td class="num">12,209</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Because every step is 20% bigger than the last, late levels get very expensive: level 62 needs about 2 billion XP in total.</p>
-      </div>
-      <div class="formula">
-        <h3><span class="swatch b2"></span><span class="swatch b3"></span>Mod custom curve</h3>
-        <p class="eq">Step to level N = Base × N <sup>Exponent</sup><br>Total for level N = all steps from 1 to N added up</p>
-        <table>
-          <thead><tr><th class="num">Level</th><th>Base 25, exponent 3</th><th>Base 500, exponent 2</th></tr></thead>
-          <tbody>
-            <tr><td class="num">2</td><td>25 × 2³ = 200 (total 225)</td><td>500 × 2² = 2,000 (total 2,500)</td></tr>
-            <tr><td class="num">3</td><td>25 × 3³ = 675 (total 900)</td><td>500 × 3² = 4,500 (total 7,000)</td></tr>
-            <tr><td class="num">10</td><td>25 × 10³ = 25,000 (total 75,625)</td><td>500 × 10² = 50,000 (total 192,500)</td></tr>
-            <tr><td class="num">62</td><td>25 × 62³ = 5,958,200 (total 95,355,225)</td><td>500 × 62² = 1,922,000 (total 40,687,500)</td></tr>
-          </tbody>
-        </table>
-        <p class="note">You choose Base and Exponent in the mod options. A higher exponent makes late levels cost much more than early ones; a higher base makes every level cost more.</p>
-      </div>
-    </div>
+  <section class="card" id="start">
+    <h2>Getting started</h2>
+    <ol>
+      <li>Subscribe on the Steam Workshop. Harmony and Mod Configuration Menu (MCM) are required and must load before this mod.</li>
+      <li>Load order: put Adjustable Leveling below War Sails and below any overhaul (TAOM, The Old Realms). Launchers do this automatically for those three.</li>
+      <li>In the game, open <b>Options → Mod Options → Adjustable Leveling</b>.</li>
+      <li>Change what you want and press Done. Changes apply straight away, no restart needed.</li>
+      <li>For the full picture of what a number does, see <a href="#calc">the calculations</a> and <a href="#settings">the settings tables</a> below.</li>
+    </ol>
+    <p class="note">Settings changed from the main menu are the global ones and are used for new campaigns. Settings changed inside a campaign are saved for that campaign only.
+      Back up your save before switching the level curve in a running campaign.</p>
   </section>
 
-  <section class="card">
-    <h2 style="margin-bottom:10px">The curves side by side, levels 1 to 62</h2>
+  <section class="card" id="rate">
+    <h2>Learning rate: base game against the mod's smooth learning rate</h2>
+    <p>The learning rate is the multiplier on all XP a skill receives. It depends on the attribute points and focus points behind the skill, and on how close the skill is to its learning limit.</p>
+    <div class="two">
+      <div>
+        <h3><span class="swatch b1"></span> Base game</h3>
+        <p class="eq">Rate = 1.25 × (1 + 0.4 × attribute + focus)<br>Past the limit: minus 1.25 × (1 + 0.1 per skill point over)</p>
+        <p class="note">Full speed all the way to the learning limit, then a sudden drop and a short fade to zero.</p>
+      </div>
+      <div>
+        <h3><span class="swatch b2"></span> Mod: Use Smooth Learning Rate</h3>
+        <p class="eq">Up to the focus part of the limit:<br>Rate = (0.25 + 0.5 × left) × attribute + (0.5 + left) × focus<br>After it: Rate = (0.25 × attribute + 0.5 × focus) × left</p>
+        <p class="note">"left" runs from 1 to 0 as the skill uses up that part of the limit. The rate starts higher than the game's, falls steadily, and reaches zero exactly at the learning limit.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div><span class="ctl-label">Attribute points</span><span class="seg" id="seg-attr"></span></div>
+      <div><span class="ctl-label">Focus points</span><span class="seg" id="seg-focus"></span></div>
+      <div><span class="ctl-label">Learning limits</span>
+        <span class="seg" id="seg-limits">
+          <button type="button" data-v="game" aria-pressed="true">Game values</button>
+          <button type="button" data-v="classic" aria-pressed="false">1.x values (50 / 3 / 50)</button>
+        </span>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="key"><span class="swatch b1"></span>Base game (also the mod at default settings)</span>
+      <span class="key"><span class="swatch b2"></span>Mod with Use Smooth Learning Rate on</span>
+    </div>
+    <div class="chart-wrap" id="rate-wrap">
+      <svg id="rate-chart" viewBox="0 0 940 420" role="img" aria-label="Line chart of the learning rate by skill level for the base game and for the mod's smooth learning rate"></svg>
+      <div class="tip" id="rate-tip"></div>
+    </div>
+    <p class="note" id="rate-caption" style="margin:8px 0 0"></p>
+    <p class="note" style="margin-top:8px">"Game values" are the defaults: no base limit, 10 per attribute point above the first, 30 per focus point.
+      "1.x values" are the limits Adjustable Leveling 1.x shipped with: Base Learning Limit 50, 3 per attribute point, 50 per focus point. Both lines use the limits you pick.
+      With no focus points and the game's limits there is no focus part, so the smooth rate is low; it is designed around the 1.x limits.</p>
+    <details style="margin-top:10px">
+      <summary>These values as a table</summary>
+      <div class="scroll" style="margin-top:10px"><table id="rate-table"></table></div>
+    </details>
+  </section>
+
+  <section class="card" id="levels">
+    <h2>Level curves: XP needed per character level</h2>
+    <div class="two">
+      <div>
+        <h3><span class="swatch b1"></span> Game curve (mod default)</h3>
+        <p class="eq">Step to level 2 = 1,000<br>Each next step = previous step + 1,000 + 20% of the previous step</p>
+        <p class="note">Every step is 20% bigger than the last, so level 62 needs about 2 billion XP in total.</p>
+      </div>
+      <div>
+        <h3><span class="swatch b2"></span><span class="swatch b3"></span> Mod curves</h3>
+        <p class="eq">Step to level N = Base × N <sup>Exponent</sup></p>
+        <p class="note"><b>Faster Leveling Curve</b> is base 500, exponent 2. <b>Use Custom Level Curve</b> lets you choose both; base 25, exponent 3 was the standard curve of Adjustable Leveling 1.x.</p>
+      </div>
+    </div>
     <div class="controls">
       <div><span class="ctl-label">Show</span>
         <span class="seg" id="seg-mode">
@@ -140,237 +182,460 @@
         </span>
       </div>
     </div>
-    <div class="legend" id="legend"></div>
-    <div class="chart-wrap" id="wrap">
-      <svg id="chart" viewBox="0 0 940 460" role="img" aria-label="Line chart of XP needed per character level, levels 1 to 62, for the game curve and two custom curves of the mod"></svg>
-      <div class="tip" id="tip"></div>
+    <div class="legend" id="lvl-legend"></div>
+    <div class="chart-wrap" id="lvl-wrap">
+      <svg id="lvl-chart" viewBox="0 0 940 460" role="img" aria-label="Line chart of XP needed per character level, levels 1 to 62, for the game curve and two curves of the mod"></svg>
+      <div class="tip" id="lvl-tip"></div>
     </div>
-    <p class="note" id="caption" style="margin:8px 0 0"></p>
-  </section>
-
-  <section class="card">
-    <h2>Which combination uses which curve</h2>
-    <div class="scroll">
-    <table>
-      <thead><tr><th>You play with</th><th>Without the mod</th><th>Mod at default settings</th><th>Mod with custom curve on</th></tr></thead>
-      <tbody>
-        <tr><td>Base game</td><td>Game curve</td><td>Game curve (unchanged)</td><td>Your Base and Exponent</td></tr>
-        <tr><td>War Sails</td><td>Game curve</td><td>Game curve (unchanged)</td><td>Your Base and Exponent</td></tr>
-        <tr><td>TAOM</td><td>Game curve</td><td>Game curve (unchanged)</td><td>Your Base and Exponent</td></tr>
-        <tr><td>The Old Realms</td><td>Game curve</td><td>Game curve (unchanged)</td><td>Your Base and Exponent</td></tr>
-        <tr><td>War Sails + TAOM, or War Sails + The Old Realms</td><td>Game curve</td><td>Game curve (unchanged)</td><td>Your Base and Exponent</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="note" style="margin-top:10px">Base 25 / exponent 3 was the default of Adjustable Leveling 1.x, and base 500 / exponent 2 its "faster" option.
-      Values are taken from the game files of Bannerlord 1.5.7.</p>
-  </section>
-
-  <section class="card">
-    <details>
+    <p class="note" id="lvl-caption" style="margin:8px 0 0"></p>
+    <details style="margin-top:10px">
       <summary>All values as a table</summary>
-      <div class="scroll" style="margin-top:10px">
-        <table id="datatable"></table>
-      </div>
+      <div class="scroll" style="margin-top:10px"><table id="lvl-table"></table></div>
     </details>
+  </section>
+
+  <section class="card" id="compare">
+    <h2>The mod compared to the base game</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Area</th><th>Base game</th><th>Mod at default settings</th><th>What the mod lets you change</th></tr></thead>
+      <tbody>
+        <tr><td>XP per character level</td><td>Each step is 20% bigger than the last; level 62 needs about 2 billion XP</td><td>Same</td><td>Faster curve (40.7 million for level 62) or your own Base and Exponent</td></tr>
+        <tr><td>Highest level</td><td>62</td><td>62</td><td>Up to 1024 with the faster or custom curve</td></tr>
+        <tr><td>Points per level</td><td>1 focus point per level, 1 attribute point every 4 levels</td><td>Same</td><td>Any number of focus points per level; an attribute point every N levels</td></tr>
+        <tr><td>Caps</td><td>10 per attribute, 5 focus points per skill</td><td>Same</td><td>Both caps, up to 1000</td></tr>
+        <tr><td>Learning limit</td><td>10 per attribute point above the first, 30 per focus point</td><td>Same</td><td>A base limit and both per-point amounts</td></tr>
+        <tr><td>Learning rate</td><td>Full speed up to the limit, then a sudden drop</td><td>Same</td><td>Smooth learning rate; a minimum and a maximum rate</td></tr>
+        <tr><td>Skill XP</td><td>Same for everyone</td><td>Same</td><td>A multiplier per kind of hero and per skill</td></tr>
+        <tr><td>Troop XP, smithing research</td><td>Fixed</td><td>Same</td><td>A multiplier for each</td></tr>
+        <tr><td>Switching curve in a campaign</td><td>Not possible</td><td>Not applicable</td><td>Allowed at any time; heroes keep their level and their XP is fitted to it</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">With an overhaul loaded (War Sails, TAOM, The Old Realms), "base game" above means that overhaul's rules: the mod reads them and only replaces what you set.</p>
+  </section>
+
+  <section class="card" id="calc">
+    <h2>How it works: the calculations</h2>
+
+    <h3>1. From an action to skill XP</h3>
+    <p class="eq">Skill XP gained = raw XP × hero modifier × skill modifier × learning rate</p>
+    <ul>
+      <li><b>Raw XP</b> is what the game awards for the action (a hit, a trade, a day of travel).</li>
+      <li><b>Hero modifier</b> is the Player, NPC, Clan or Companion Skill XP Modifier, whichever fits the hero.</li>
+      <li><b>Skill modifier</b> is that skill's own slider in the matching group.</li>
+      <li><b>Learning rate</b> is the multiplier shown on the character screen (see 3).</li>
+    </ul>
+    <p class="note">Example: riding gives 2 raw XP. With Player Skill XP Modifier 100 and a learning rate of x2.25, Riding receives 2 × 100 × 1 × 2.25 = 450 XP.</p>
+
+    <h3>2. From skill XP to character levels</h3>
+    <p class="eq">Level XP gained = raw XP × hero modifier × skill modifier × Character Level XP Modifier</p>
+    <p>The learning rate does not count here. The character gains a level each time the total reaches the next step of the active level curve. On each level-up the hero receives <b>Focus Points per Level</b> focus points, and one attribute point whenever the new level can be divided by <b>Levels per Attribute Point</b>.</p>
+    <p class="note">Example: the same 2 raw XP with both modifiers at 100 give 2 × 100 × 100 = 20,000 level XP. With 3 focus points per level and an attribute point every 2 levels, going from level 4 to 6 gives 6 focus points and 1 attribute point (at level 6).</p>
+
+    <h3>3. Learning limit and learning rate</h3>
+    <p class="eq">Learning limit = Base Learning Limit + (attribute − 1) × per attribute point + focus × per focus point</p>
+    <p>"Attribute" is the attribute behind the skill (the average, for skills with two). The first attribute point does not count, as in the game.</p>
+    <div class="two">
+      <div>
+        <p class="eq">Game rate = 1.25 × (1 + 0.4 × attribute + focus)<br>Past the limit: minus 1.25 × (1 + 0.1 per skill point over)</p>
+      </div>
+      <div>
+        <p class="eq">Smooth rate, up to the base + focus part:<br>(0.25 + 0.5 × left) × attribute + (0.5 + left) × focus<br>After it: (0.25 × attribute + 0.5 × focus) × left</p>
+      </div>
+    </div>
+    <p>After either formula, <b>Minimum Learning Rate</b> and <b>Maximum Learning Rate</b> are applied when they are above 0.</p>
+    <p class="note">Example: Vigor 4, One Handed with 8 focus points. Game limits: (4 − 1) × 10 + 8 × 30 = 270, rate 1.25 × (1 + 1.6 + 8) = x13.25. With limits 50 / 3 / 50: 50 + 9 + 400 = 459, and the smooth rate at skill 10 is 15 − 10 ÷ 45 = x14.78.</p>
+
+    <h3>4. Level curves</h3>
+    <p class="eq">Game: step to level 2 = 1,000; each next step = previous + 1,000 + 20% of the previous<br>Faster: step to level N = 500 × N²<br>Custom: step to level N = Base × N <sup>Exponent</sup></p>
+    <p>The total for a level is all steps added up. The game stores XP as a whole number of at most 2,147,483,647; a level whose total would be higher cannot be reached, whatever the maximum level says.</p>
+
+    <h3>5. Changing the curve in a running campaign</h3>
+    <p>Every hero keeps their level. A hero whose total XP no longer lies between the requirement of that level and the next is set to halfway between the two, at once.</p>
+    <p class="note">Example: level 7 with 36,036 XP on the game curve. On the faster curve level 7 spans 70,000 to 102,000, so the XP becomes 86,000.</p>
+
+    <h3>6. Troops and smithing</h3>
+    <p class="eq">Troop XP = game amount × Troop XP Modifier<br>Part research = game amount × Part Research Modifier (× Free Build modifier in free build mode)</p>
+  </section>
+
+  <section class="card" id="settings">
+    <h2>All settings: what they change and when to use them</h2>
+    <h3>Character Leveling</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Setting</th><th class="num">Default</th><th>What it changes in the game</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Faster Leveling Curve</td><td class="num">Off</td><td>Levels need 500 × level² XP: 40.7 million for level 62 instead of 2 billion. Early levels cost a little more, late levels far less.</td><td>You want to reach levels 30 and up in a normal campaign.</td></tr>
+        <tr><td>Use Custom Level Curve</td><td class="num">Off</td><td>Levels need Base × level <sup>Exponent</sup> XP. Wins over the faster curve when both are on.</td><td>You want your own pace. Higher exponent: late levels much dearer. Higher base: every level dearer.</td></tr>
+        <tr><td>Custom Curve: Base / Exponent</td><td class="num">25 / 3.00</td><td>The two numbers of the custom curve. 25 / 3 is the standard curve of Adjustable Leveling 1.x.</td><td>Together with Use Custom Level Curve.</td></tr>
+        <tr><td>Maximum Character Level</td><td class="num">62</td><td>Highest level a character can reach.</td><td>You want levels above 62 (needs the faster or custom curve) or a lower cap.</td></tr>
+        <tr><td>Character Level XP Modifier</td><td class="num">1.00</td><td>Multiplies how much skill XP counts towards character levels, for every hero.</td><td>You want faster or slower character levels without touching skill speed.</td></tr>
+        <tr><td>Levels per Attribute Point</td><td class="num">4</td><td>An attribute point is granted on every level that can be divided by this number. Future level-ups only.</td><td>You want more attribute points over a career. Set before starting a campaign for full effect.</td></tr>
+        <tr><td>Focus Points per Level</td><td class="num">1</td><td>Focus points granted on each level-up.</td><td>You want to raise more skills, or to fill a higher focus cap.</td></tr>
+        <tr><td>Max Attribute Points for Attribute</td><td class="num">10</td><td>Cap per attribute. Higher attributes raise learning limits and rates.</td><td>You have more attribute points than the caps can hold.</td></tr>
+        <tr><td>Max Focus Points for Skill</td><td class="num">5</td><td>Cap per skill. Each extra point raises that skill's limit and rate. The screen draws only 5 points.</td><td>You want skills beyond what 5 focus points allow.</td></tr>
+        <tr><td>Attribute / Focus Points at Start</td><td class="num">15 / 5</td><td>Points heroes start with (11 focus with War Sails).</td><td>You want stronger or weaker starting heroes in a new campaign.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Skill Leveling</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Setting</th><th class="num">Default</th><th>What it changes in the game</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Learning Limit Increase per Attribute Point</td><td class="num">10</td><td>How far each attribute point pushes the skill level at which learning stops.</td><td>You want attributes to matter more or less for how high skills go.</td></tr>
+        <tr><td>Learning Limit Increase per Focus Point</td><td class="num">30</td><td>The same per focus point.</td><td>You want focus points to open up higher skills. 50 is the 1.x value.</td></tr>
+        <tr><td>Base Learning Limit</td><td class="num">0</td><td>A limit every skill has without any points.</td><td>You want every hero to learn every skill a little. 50 is the 1.x value.</td></tr>
+        <tr><td>Use Smooth Learning Rate</td><td class="num">Off</td><td>Replaces the game's rate with one that starts higher and falls steadily to zero at the limit.</td><td>You dislike the sudden stop at the limit. Best with the 1.x limits 50 / 3 / 50.</td></tr>
+        <tr><td>Minimum Learning Rate</td><td class="num">0.00</td><td>Above 0, the rate never falls below this, so skills never stop learning.</td><td>You want no hard limit at all. 0.50 to 1.00 keeps progress slow but alive.</td></tr>
+        <tr><td>Maximum Learning Rate</td><td class="num">0.00</td><td>Above 0, caps the rate.</td><td>High attributes and focus make skills rise too fast.</td></tr>
+        <tr><td>Player / NPC / Clan / Companion Skill XP Modifier</td><td class="num">1.00</td><td>Multiplies all skill XP of that kind of hero. Also speeds up their character levels.</td><td>You want your clan to grow faster than the world, or lords to keep pace with you.</td></tr>
+        <tr><td>Per-skill modifiers (four groups)</td><td class="num">1.00</td><td>A further multiplier for one skill of one kind of hero. 0 stops the skill entirely.</td><td>One skill is too slow or too fast, for example Smithing or Medicine.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Other and Smithing Research</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Setting</th><th class="num">Default</th><th>What it changes in the game</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Troop XP Modifier</td><td class="num">1.00</td><td>Multiplies the XP troops gain towards upgrades.</td><td>You want armies to upgrade faster or slower.</td></tr>
+        <tr><td>Part Research Modifier</td><td class="num">1.00</td><td>Multiplies smithing part research from smithing and smelting.</td><td>Unlocking weapon parts takes too long.</td></tr>
+        <tr><td>Free Build Part Research Modifier</td><td class="num">1.00</td><td>Multiplies part research in free build mode, on top of the game's own reduced rate.</td><td>You craft mostly outside of orders.</td></tr>
+        <tr><td>Enable Logging / Open Log Folder</td><td class="num">Off</td><td>Writes what the mod does to a log file. No effect on the game.</td><td>Something looks wrong and you want to report it.</td></tr>
+        <tr><td>Reset settings from defaults JSON</td><td class="num"></td><td>Sets everything back to the values in the mod's defaults file. Inside a campaign it resets that campaign; from the main menu, the values for new campaigns.</td><td>You want to start over, or keep your own preset in that file.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="recipes">
+    <h2>Recipes: which configuration for which goal</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>You want</th><th>Set</th></tr></thead>
+      <tbody>
+        <tr><td>Reach high levels in a normal campaign</td><td>Faster Leveling Curve on.</td></tr>
+        <tr><td>Levels above 62</td><td>Faster Leveling Curve on, then raise Maximum Character Level.</td></tr>
+        <tr><td>Play like Adjustable Leveling 1.x</td><td>Use Custom Level Curve on with 25 / 3 (or Faster Leveling Curve on), Use Smooth Learning Rate on, Base Learning Limit 50, per attribute point 3, per focus point 50.</td></tr>
+        <tr><td>Skills that never stop improving</td><td>Minimum Learning Rate 0.50 or higher.</td></tr>
+        <tr><td>Stronger companions, unchanged enemies</td><td>Raise Clan and Companion Skill XP Modifier; leave NPC at 1.00.</td></tr>
+        <tr><td>Slower smithing</td><td>Lower the Smithing value in the Player Skills group, or the Part Research Modifier.</td></tr>
+        <tr><td>Faster troop upgrades</td><td>Raise Troop XP Modifier.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="compat">
+    <h2>Compatibility</h2>
+    <ul>
+      <li><b>War Sails, TAOM, The Old Realms and other overhauls:</b> the mod works on top of whatever leveling rules are loaded. Where you have not set a value, the overhaul's rule stays in effect.</li>
+      <li><b>Hard values:</b> maximum level, points per level, attribute and focus caps and starting points are applied exactly as set, so they replace an overhaul's own numbers.</li>
+      <li><b>Extra skills:</b> skills added by War Sails and The Old Realms get their own XP sliders. Skills of other overhauls appear after a campaign has been loaded once and the game restarted.</li>
+      <li><b>Saves:</b> safe to add to a running campaign. Switching the level curve keeps every hero's level; a hero whose XP no longer fits that level restarts halfway to the next one.</li>
+    </ul>
+    <p class="note">Based on the original <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2896410558">Adjustable Leveling</a> by <a href="https://steamcommunity.com/profiles/76561197969125530">Syrus</a>, continued with the author's permission. Game values are from the game files of Bannerlord 1.5.7.</p>
   </section>
 </main>
 </div>
 
 <script>
 (function () {
-  var MAX = 62;
-
-  // Game curve, as in DefaultCharacterDevelopmentModel.InitializeSkillsRequiredForLevel (1.5.7).
-  function gameCurve() {
-    var req = [0, 1], num = 1000, total = 1;
-    for (var i = 2; i <= MAX; i++) {
-      total += num;
-      req[i] = total;
-      num += 1000 + Math.floor(num / 5);
-    }
-    return req;
-  }
-  // The mod's custom curve: XP for level N = floor(base * N^exp), summed.
-  function customCurve(base, exp) {
-    var req = [0], total = 0;
-    for (var i = 1; i <= MAX; i++) {
-      total += Math.max(1, Math.floor(base * Math.pow(i, exp)));
-      req[i] = total;
-    }
-    return req;
-  }
-
-  var series = [
-    { id: 1, name: 'Game curve', long: 'Game curve: base game, War Sails, TAOM, The Old Realms, and the mod at defaults', total: gameCurve() },
-    { id: 2, name: 'Mod custom 25 / 3', long: 'Mod, custom curve: base 25, exponent 3 (the 1.x default)', total: customCurve(25, 3) },
-    { id: 3, name: 'Mod custom 500 / 2', long: 'Mod, custom curve: base 500, exponent 2 (the 1.x "faster" curve)', total: customCurve(500, 2) }
-  ];
-  series.forEach(function (s) {
-    s.step = [0];
-    for (var i = 1; i <= MAX; i++) s.step[i] = s.total[i] - s.total[i - 1];
-  });
-
-  var state = { mode: 'total', scale: 'linear' };
-  var svg = document.getElementById('chart');
-  var tip = document.getElementById('tip');
-  var wrap = document.getElementById('wrap');
   var NS = 'http://www.w3.org/2000/svg';
-  var W = 940, H = 460, M = { l: 64, r: 150, t: 14, b: 40 };
-  var PW = W - M.l - M.r, PH = H - M.t - M.b;
-
   function el(name, attrs, text) {
     var e = document.createElementNS(NS, name);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     if (text != null) e.textContent = text;
     return e;
   }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
   function full(n) { return Math.round(n).toLocaleString('en-US'); }
+  function trim(x) { return (Math.round(x * 100) / 100).toString(); }
   function short(n) {
     if (n >= 1e9) return trim(n / 1e9) + 'B';
     if (n >= 1e6) return trim(n / 1e6) + 'M';
     if (n >= 1e3) return trim(n / 1e3) + 'K';
     return String(n);
   }
-  function trim(x) { return (Math.round(x * 100) / 100).toString(); }
-
-  function niceStep(max, count) {
-    var raw = max / count, pow = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / pow;
-    var nice = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
-    return nice * pow;
-  }
-
-  function draw() {
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var key = state.mode;
-    var maxV = 0;
-    series.forEach(function (s) { for (var i = 1; i <= MAX; i++) maxV = Math.max(maxV, s[key][i]); });
-
-    var x = function (lvl) { return M.l + (lvl - 1) / (MAX - 1) * PW; };
-    var y, ticks = [];
-    if (state.scale === 'log') {
-      var top = Math.ceil(Math.log10(maxV));
-      y = function (v) { return M.t + PH - Math.log10(Math.max(1, v)) / top * PH; };
-      for (var p = 0; p <= top; p++) ticks.push(Math.pow(10, p));
-    } else {
-      var step = niceStep(maxV, 5), topV = Math.ceil(maxV / step) * step;
-      y = function (v) { return M.t + PH - v / topV * PH; };
-      for (var t = 0; t <= topV + step / 2; t += step) ticks.push(t);
-    }
-
-    // grid + y axis
-    ticks.forEach(function (t) {
-      var yy = y(t);
-      svg.appendChild(el('line', { x1: M.l, x2: M.l + PW, y1: yy, y2: yy, 'class': t === ticks[0] ? 'axisline' : 'gridline' }));
-      svg.appendChild(el('text', { x: M.l - 8, y: yy + 4, 'text-anchor': 'end' }, short(t)));
-    });
-    // x axis
-    [1, 10, 20, 30, 40, 50, 62].forEach(function (lvl) {
-      svg.appendChild(el('line', { x1: x(lvl), x2: x(lvl), y1: M.t + PH, y2: M.t + PH + 5, 'class': 'axisline' }));
-      svg.appendChild(el('text', { x: x(lvl), y: M.t + PH + 19, 'text-anchor': 'middle' }, String(lvl)));
-    });
-    svg.appendChild(el('text', { x: M.l + PW / 2, y: H - 4, 'text-anchor': 'middle' }, 'Character level'));
-
-    // lines
-    series.forEach(function (s) {
-      var d = '';
-      for (var i = 1; i <= MAX; i++) d += (i === 1 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(s[key][i]).toFixed(1);
-      svg.appendChild(el('path', { d: d, 'class': 'line s' + s.id }));
-    });
-
-    // direct labels at the line ends, pushed apart where they would collide
-    var labels = series.map(function (s) { return { s: s, y: y(s[key][MAX]) }; }).sort(function (a, b) { return a.y - b.y; });
-    for (var i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 30) labels[i].y = labels[i - 1].y + 30;
-    var over = labels[labels.length - 1].y - (M.t + PH);
-    if (over > 0) labels.forEach(function (l) { l.y -= over; });
-    for (var j = labels.length - 2; j >= 0; j--) if (labels[j + 1].y - labels[j].y < 30) labels[j].y = labels[j + 1].y - 30;
-    labels.forEach(function (l) {
-      var yEnd = y(l.s[key][MAX]);
-      svg.appendChild(el('circle', { cx: x(MAX), cy: yEnd, r: 4, 'class': 'dot f' + l.s.id }));
-      svg.appendChild(el('line', { x1: x(MAX) + 5, x2: x(MAX) + 12, y1: yEnd, y2: l.y - 4, 'class': 'axisline' }));
-      svg.appendChild(el('text', { x: x(MAX) + 15, y: l.y - 4, 'class': 'endlabel' }, l.s.name));
-      svg.appendChild(el('text', { x: x(MAX) + 15, y: l.y + 10 }, short(l.s[key][MAX]) + ' at level 62'));
-    });
-
-    // hover layer
-    var cross = el('line', { y1: M.t, y2: M.t + PH, 'class': 'cross', visibility: 'hidden' });
-    svg.appendChild(cross);
-    var dots = series.map(function (s) {
-      var c = el('circle', { r: 4.5, 'class': 'dot f' + s.id, visibility: 'hidden' });
-      svg.appendChild(c);
-      return c;
-    });
-    var hit = el('rect', { x: M.l - 6, y: M.t, width: PW + 12, height: PH, fill: 'transparent' });
-    svg.appendChild(hit);
-
-    function show(evt) {
-      var r = svg.getBoundingClientRect();
-      var px = (evt.clientX - r.left) / r.width * W;
-      var lvl = Math.max(1, Math.min(MAX, Math.round((px - M.l) / PW * (MAX - 1)) + 1));
-      cross.setAttribute('x1', x(lvl)); cross.setAttribute('x2', x(lvl)); cross.setAttribute('visibility', 'visible');
-      var html = '<div class="t-head">Level ' + lvl + (key === 'step' ? ' (from level ' + (lvl - 1) + ')' : '') + '</div>';
-      series.forEach(function (s, idx) {
-        dots[idx].setAttribute('cx', x(lvl)); dots[idx].setAttribute('cy', y(s[key][lvl])); dots[idx].setAttribute('visibility', 'visible');
-        html += '<div class="t-row"><span class="swatch b' + s.id + '"></span><span class="t-name">' + s.name + '</span><span class="t-val">' + full(s[key][lvl]) + '</span></div>';
-      });
-      tip.innerHTML = html;
-      tip.style.display = 'block';
-      var wr = wrap.getBoundingClientRect();
-      var left = evt.clientX - wr.left + 14;
-      if (left + tip.offsetWidth > wr.width) left = evt.clientX - wr.left - tip.offsetWidth - 14;
-      tip.style.left = Math.max(0, left) + 'px';
-      tip.style.top = Math.max(0, evt.clientY - wr.top - tip.offsetHeight - 10) + 'px';
-    }
-    function hide() {
-      cross.setAttribute('visibility', 'hidden');
-      dots.forEach(function (c) { c.setAttribute('visibility', 'hidden'); });
-      tip.style.display = 'none';
-    }
-    hit.addEventListener('pointermove', show);
-    hit.addEventListener('pointerdown', show);
-    hit.addEventListener('pointerleave', hide);
-
-    var g = series[0][key][MAX], a = series[1][key][MAX], b = series[2][key][MAX];
-    document.getElementById('caption').textContent = key === 'total'
-      ? 'Reaching level 62 takes ' + full(g) + ' XP on the game curve, ' + full(a) + ' on custom 25 / 3 (' + Math.round(g / a) + ' times less) and ' + full(b) + ' on custom 500 / 2 (' + Math.round(g / b) + ' times less). The game stores XP as a whole number of at most 2,147,483,647, which is why its curve stops at 62.'
-      : 'Going from level 61 to 62 takes ' + full(g) + ' XP on the game curve, ' + full(a) + ' on custom 25 / 3 and ' + full(b) + ' on custom 500 / 2. The game curve grows by about 20% per level; the custom curves grow much more slowly at high levels.';
-  }
-
-  // legend
-  var legend = document.getElementById('legend');
-  series.forEach(function (s) {
-    var k = document.createElement('span'); k.className = 'key';
-    var sw = document.createElement('span'); sw.className = 'swatch b' + s.id;
-    k.appendChild(sw); k.appendChild(document.createTextNode(s.long));
-    legend.appendChild(k);
-  });
-
-  // table view
-  var table = document.getElementById('datatable');
-  var head = '<thead><tr><th class="num">Level</th>';
-  series.forEach(function (s) { head += '<th class="num">' + s.name + ': total</th><th class="num">for this level</th>'; });
-  var body = '<tbody>';
-  for (var i = 1; i <= MAX; i++) {
-    body += '<tr><td class="num">' + i + '</td>';
-    series.forEach(function (s) { body += '<td class="num">' + full(s.total[i]) + '</td><td class="num">' + full(s.step[i]) + '</td>'; });
-    body += '</tr>';
-  }
-  table.innerHTML = head + '</tr></thead>' + body + '</tbody>';
-
-  // controls
-  function bind(segId, prop) {
+  function bindSeg(segId, onPick) {
     var buttons = document.getElementById(segId).querySelectorAll('button');
     Array.prototype.forEach.call(buttons, function (btn) {
       btn.addEventListener('click', function () {
-        state[prop] = btn.getAttribute('data-v');
         Array.prototype.forEach.call(buttons, function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
-        draw();
+        onPick(btn.getAttribute('data-v'));
       });
     });
   }
-  bind('seg-mode', 'mode');
-  bind('seg-scale', 'scale');
-  draw();
+  function fillSeg(segId, values, selected) {
+    var seg = document.getElementById(segId);
+    values.forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('data-v', v); b.textContent = v;
+      b.setAttribute('aria-pressed', v === selected ? 'true' : 'false');
+      seg.appendChild(b);
+    });
+  }
+  function placeTip(tip, wrap, evt) {
+    tip.style.display = 'block';
+    var wr = wrap.getBoundingClientRect();
+    var left = evt.clientX - wr.left + 14;
+    if (left + tip.offsetWidth > wr.width) left = evt.clientX - wr.left - tip.offsetWidth - 14;
+    tip.style.left = Math.max(0, left) + 'px';
+    tip.style.top = Math.max(0, evt.clientY - wr.top - tip.offsetHeight - 10) + 'px';
+  }
+
+  /* ---------- Learning rate: base game vs smooth ---------- */
+  (function () {
+    var state = { attr: 6, focus: 3, limits: 'game' };
+    var XMAX = 420, YMAX = 16;
+    var svg = document.getElementById('rate-chart'), tip = document.getElementById('rate-tip'), wrap = document.getElementById('rate-wrap');
+    var W = 940, H = 420, M = { l: 52, r: 24, t: 14, b: 40 };
+    var PW = W - M.l - M.r, PH = H - M.t - M.b;
+    var x = function (s) { return M.l + s / XMAX * PW; };
+    var y = function (v) { return M.t + PH - v / YMAX * PH; };
+
+    function parts() {
+      var perAttr = state.limits === 'game' ? 10 : 3, perFocus = state.limits === 'game' ? 30 : 50;
+      return {
+        base: state.limits === 'game' ? 0 : 50,
+        attr: Math.max(0, state.attr - 1) * perAttr,
+        focus: state.focus * perFocus
+      };
+    }
+    function gameRate(skill) {
+      var p = parts(), limit = Math.round(p.base + p.attr + p.focus);
+      var factor = 1 + 0.4 * state.attr + state.focus;
+      if (skill > limit) factor += -1 - 0.1 * (skill - limit);
+      return Math.max(0, 1.25 * factor);
+    }
+    function smoothRate(skill) {
+      var p = parts(), focusMax = p.base + p.focus, finalMax = focusMax + p.attr, left;
+      if (focusMax > 0 && skill < focusMax) {
+        left = 1 - skill / focusMax;
+        return (0.25 + 0.5 * left) * state.attr + (0.5 + left) * state.focus;
+      }
+      if (p.attr > 0 && skill < finalMax) {
+        left = 1 - (skill - focusMax) / p.attr;
+        return 0.25 * left * state.attr + 0.5 * left * state.focus;
+      }
+      return 0;
+    }
+    var series = [
+      { id: 1, name: 'Base game', fn: gameRate },
+      { id: 2, name: 'Mod, smooth', fn: smoothRate }
+    ];
+    function zeroAt(fn) { for (var s = 0; s <= 1000; s++) if (fn(s) <= 0) return s; return null; }
+    function fmt(v) { return 'x' + v.toFixed(2); }
+
+    function draw() {
+      clear(svg);
+      for (var t = 0; t <= YMAX; t += 4) {
+        svg.appendChild(el('line', { x1: M.l, x2: M.l + PW, y1: y(t), y2: y(t), 'class': t === 0 ? 'axisline' : 'gridline' }));
+        svg.appendChild(el('text', { x: M.l - 8, y: y(t) + 4, 'text-anchor': 'end' }, 'x' + t));
+      }
+      for (var s = 0; s <= 400; s += 50) {
+        svg.appendChild(el('line', { x1: x(s), x2: x(s), y1: M.t + PH, y2: M.t + PH + 5, 'class': 'axisline' }));
+        svg.appendChild(el('text', { x: x(s), y: M.t + PH + 19, 'text-anchor': 'middle' }, String(s)));
+      }
+      svg.appendChild(el('text', { x: M.l + PW / 2, y: H - 4, 'text-anchor': 'middle' }, 'Skill level'));
+
+      var limit = Math.round(parts().base + parts().attr + parts().focus);
+      if (limit > 0 && limit <= XMAX) {
+        svg.appendChild(el('line', { x1: x(limit), x2: x(limit), y1: M.t, y2: M.t + PH, 'class': 'cross' }));
+        svg.appendChild(el('text', { x: x(limit) + 6, y: M.t + 10 }, 'Learning limit ' + limit));
+      }
+
+      series.forEach(function (sr) {
+        var d = '';
+        for (var s = 0; s <= XMAX; s++) d += (s === 0 ? 'M' : 'L') + x(s).toFixed(1) + ' ' + y(Math.min(YMAX, sr.fn(s))).toFixed(1);
+        svg.appendChild(el('path', { d: d, 'class': 'line s' + sr.id }));
+      });
+
+      // direct labels at the start of each line, pushed apart where they would collide
+      var labels = series.map(function (sr) { return { sr: sr, y: y(sr.fn(0)) - 8 }; }).sort(function (a, b) { return a.y - b.y; });
+      if (labels[1].y - labels[0].y < 16) labels[0].y = labels[1].y - 16;
+      if (labels[0].y < M.t + 10) { labels[0].y = M.t + 10; if (labels[1].y - labels[0].y < 16) labels[1].y = labels[0].y + 16; }
+      labels.forEach(function (l) {
+        svg.appendChild(el('circle', { cx: x(0), cy: y(l.sr.fn(0)), r: 4, 'class': 'dot f' + l.sr.id }));
+        svg.appendChild(el('text', { x: x(0) + 10, y: l.y, 'class': 'endlabel' }, l.sr.name + ' ' + fmt(l.sr.fn(0)) + ' at skill 0'));
+      });
+
+      var cross = el('line', { y1: M.t, y2: M.t + PH, 'class': 'cross', visibility: 'hidden' });
+      svg.appendChild(cross);
+      var dots = series.map(function (sr) {
+        var c = el('circle', { r: 4.5, 'class': 'dot f' + sr.id, visibility: 'hidden' });
+        svg.appendChild(c);
+        return c;
+      });
+      var hit = el('rect', { x: M.l - 6, y: M.t, width: PW + 12, height: PH, fill: 'transparent' });
+      svg.appendChild(hit);
+      function show(evt) {
+        var r = svg.getBoundingClientRect();
+        var px = (evt.clientX - r.left) / r.width * W;
+        var skill = Math.max(0, Math.min(XMAX, Math.round((px - M.l) / PW * XMAX)));
+        cross.setAttribute('x1', x(skill)); cross.setAttribute('x2', x(skill)); cross.setAttribute('visibility', 'visible');
+        var html = '<div class="t-head">Skill ' + skill + '</div>';
+        series.forEach(function (sr, i) {
+          var v = sr.fn(skill);
+          dots[i].setAttribute('cx', x(skill)); dots[i].setAttribute('cy', y(Math.min(YMAX, v))); dots[i].setAttribute('visibility', 'visible');
+          html += '<div class="t-row"><span class="swatch b' + sr.id + '"></span><span class="t-name">' + sr.name + '</span><span class="t-val">' + fmt(v) + '</span></div>';
+        });
+        tip.innerHTML = html;
+        placeTip(tip, wrap, evt);
+      }
+      function hide() {
+        cross.setAttribute('visibility', 'hidden');
+        dots.forEach(function (c) { c.setAttribute('visibility', 'hidden'); });
+        tip.style.display = 'none';
+      }
+      hit.addEventListener('pointermove', show);
+      hit.addEventListener('pointerdown', show);
+      hit.addEventListener('pointerleave', hide);
+
+      var gz = zeroAt(gameRate), sz = zeroAt(smoothRate);
+      var text = 'With ' + state.attr + ' attribute and ' + state.focus + ' focus points the learning limit is ' + limit + '. ' +
+        'The base game stays at ' + fmt(gameRate(0)) + ' up to skill ' + limit + ' and stops at skill ' + gz + '. ';
+      text += smoothRate(0) <= 0
+        ? 'The smooth rate is zero here, because there is neither a focus part nor an attribute part of the limit to work with.'
+        : 'The smooth rate starts at ' + fmt(smoothRate(0)) + ', is ' + fmt(smoothRate(Math.round(limit / 2))) + ' halfway to the limit, and stops at skill ' + sz + '.';
+      document.getElementById('rate-caption').textContent = text;
+
+      var rows = '<thead><tr><th class="num">Skill</th><th class="num">Base game</th><th class="num">Mod, smooth</th></tr></thead><tbody>';
+      for (var k = 0; k <= XMAX; k += 20) rows += '<tr><td class="num">' + k + '</td><td class="num">' + fmt(gameRate(k)) + '</td><td class="num">' + fmt(smoothRate(k)) + '</td></tr>';
+      document.getElementById('rate-table').innerHTML = rows + '</tbody>';
+    }
+
+    fillSeg('seg-attr', ['2', '4', '6', '8', '10'], '6');
+    fillSeg('seg-focus', ['0', '1', '2', '3', '4', '5'], '3');
+    bindSeg('seg-attr', function (v) { state.attr = +v; draw(); });
+    bindSeg('seg-focus', function (v) { state.focus = +v; draw(); });
+    bindSeg('seg-limits', function (v) { state.limits = v; draw(); });
+    draw();
+  })();
+
+  /* ---------- Level curves ---------- */
+  (function () {
+    var MAX = 62;
+    function gameCurve() {
+      var req = [0, 1], num = 1000, total = 1;
+      for (var i = 2; i <= MAX; i++) { total += num; req[i] = total; num += 1000 + Math.floor(num / 5); }
+      return req;
+    }
+    function customCurve(base, exp) {
+      var req = [0], total = 0;
+      for (var i = 1; i <= MAX; i++) { total += Math.max(1, Math.floor(base * Math.pow(i, exp))); req[i] = total; }
+      return req;
+    }
+    var series = [
+      { id: 1, name: 'Game curve', long: 'Game curve: base game, War Sails, TAOM, The Old Realms, and the mod at defaults', total: gameCurve() },
+      { id: 2, name: 'Custom 25 / 3', long: 'Mod, custom curve with base 25, exponent 3 (the 1.x standard curve)', total: customCurve(25, 3) },
+      { id: 3, name: 'Faster curve', long: 'Mod, Faster Leveling Curve (base 500, exponent 2)', total: customCurve(500, 2) }
+    ];
+    series.forEach(function (s) { s.step = [0]; for (var i = 1; i <= MAX; i++) s.step[i] = s.total[i] - s.total[i - 1]; });
+
+    var state = { mode: 'total', scale: 'linear' };
+    var svg = document.getElementById('lvl-chart'), tip = document.getElementById('lvl-tip'), wrap = document.getElementById('lvl-wrap');
+    var W = 940, H = 460, M = { l: 64, r: 150, t: 14, b: 40 };
+    var PW = W - M.l - M.r, PH = H - M.t - M.b;
+    function niceStep(max, count) {
+      var raw = max / count, pow = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / pow;
+      return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * pow;
+    }
+
+    function draw() {
+      clear(svg);
+      var key = state.mode, maxV = 0;
+      series.forEach(function (s) { for (var i = 1; i <= MAX; i++) maxV = Math.max(maxV, s[key][i]); });
+      var x = function (lvl) { return M.l + (lvl - 1) / (MAX - 1) * PW; };
+      var y, ticks = [];
+      if (state.scale === 'log') {
+        var top = Math.ceil(Math.log10(maxV));
+        y = function (v) { return M.t + PH - Math.log10(Math.max(1, v)) / top * PH; };
+        for (var p = 0; p <= top; p++) ticks.push(Math.pow(10, p));
+      } else {
+        var step = niceStep(maxV, 5), topV = Math.ceil(maxV / step) * step;
+        y = function (v) { return M.t + PH - v / topV * PH; };
+        for (var t = 0; t <= topV + step / 2; t += step) ticks.push(t);
+      }
+      ticks.forEach(function (t) {
+        svg.appendChild(el('line', { x1: M.l, x2: M.l + PW, y1: y(t), y2: y(t), 'class': t === ticks[0] ? 'axisline' : 'gridline' }));
+        svg.appendChild(el('text', { x: M.l - 8, y: y(t) + 4, 'text-anchor': 'end' }, short(t)));
+      });
+      [1, 10, 20, 30, 40, 50, 62].forEach(function (lvl) {
+        svg.appendChild(el('line', { x1: x(lvl), x2: x(lvl), y1: M.t + PH, y2: M.t + PH + 5, 'class': 'axisline' }));
+        svg.appendChild(el('text', { x: x(lvl), y: M.t + PH + 19, 'text-anchor': 'middle' }, String(lvl)));
+      });
+      svg.appendChild(el('text', { x: M.l + PW / 2, y: H - 4, 'text-anchor': 'middle' }, 'Character level'));
+
+      series.forEach(function (s) {
+        var d = '';
+        for (var i = 1; i <= MAX; i++) d += (i === 1 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(s[key][i]).toFixed(1);
+        svg.appendChild(el('path', { d: d, 'class': 'line s' + s.id }));
+      });
+
+      var labels = series.map(function (s) { return { s: s, y: y(s[key][MAX]) }; }).sort(function (a, b) { return a.y - b.y; });
+      for (var i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 30) labels[i].y = labels[i - 1].y + 30;
+      var over = labels[labels.length - 1].y - (M.t + PH);
+      if (over > 0) labels.forEach(function (l) { l.y -= over; });
+      for (var j = labels.length - 2; j >= 0; j--) if (labels[j + 1].y - labels[j].y < 30) labels[j].y = labels[j + 1].y - 30;
+      labels.forEach(function (l) {
+        var yEnd = y(l.s[key][MAX]);
+        svg.appendChild(el('circle', { cx: x(MAX), cy: yEnd, r: 4, 'class': 'dot f' + l.s.id }));
+        svg.appendChild(el('line', { x1: x(MAX) + 5, x2: x(MAX) + 12, y1: yEnd, y2: l.y - 4, 'class': 'axisline' }));
+        svg.appendChild(el('text', { x: x(MAX) + 15, y: l.y - 4, 'class': 'endlabel' }, l.s.name));
+        svg.appendChild(el('text', { x: x(MAX) + 15, y: l.y + 10 }, short(l.s[key][MAX]) + ' at level 62'));
+      });
+
+      var cross = el('line', { y1: M.t, y2: M.t + PH, 'class': 'cross', visibility: 'hidden' });
+      svg.appendChild(cross);
+      var dots = series.map(function (s) {
+        var c = el('circle', { r: 4.5, 'class': 'dot f' + s.id, visibility: 'hidden' });
+        svg.appendChild(c);
+        return c;
+      });
+      var hit = el('rect', { x: M.l - 6, y: M.t, width: PW + 12, height: PH, fill: 'transparent' });
+      svg.appendChild(hit);
+      function show(evt) {
+        var r = svg.getBoundingClientRect();
+        var px = (evt.clientX - r.left) / r.width * W;
+        var lvl = Math.max(1, Math.min(MAX, Math.round((px - M.l) / PW * (MAX - 1)) + 1));
+        cross.setAttribute('x1', x(lvl)); cross.setAttribute('x2', x(lvl)); cross.setAttribute('visibility', 'visible');
+        var html = '<div class="t-head">Level ' + lvl + (key === 'step' ? ' (from level ' + (lvl - 1) + ')' : '') + '</div>';
+        series.forEach(function (s, idx) {
+          dots[idx].setAttribute('cx', x(lvl)); dots[idx].setAttribute('cy', y(s[key][lvl])); dots[idx].setAttribute('visibility', 'visible');
+          html += '<div class="t-row"><span class="swatch b' + s.id + '"></span><span class="t-name">' + s.name + '</span><span class="t-val">' + full(s[key][lvl]) + '</span></div>';
+        });
+        tip.innerHTML = html;
+        placeTip(tip, wrap, evt);
+      }
+      function hide() {
+        cross.setAttribute('visibility', 'hidden');
+        dots.forEach(function (c) { c.setAttribute('visibility', 'hidden'); });
+        tip.style.display = 'none';
+      }
+      hit.addEventListener('pointermove', show);
+      hit.addEventListener('pointerdown', show);
+      hit.addEventListener('pointerleave', hide);
+
+      var g = series[0][key][MAX], a = series[1][key][MAX], b = series[2][key][MAX];
+      document.getElementById('lvl-caption').textContent = key === 'total'
+        ? 'Reaching level 62 takes ' + full(g) + ' XP on the game curve, ' + full(a) + ' on custom 25 / 3 (' + Math.round(g / a) + ' times less) and ' + full(b) + ' on the faster curve (' + Math.round(g / b) + ' times less). The game stores XP as a whole number of at most 2,147,483,647, which is why its curve stops at 62.'
+        : 'Going from level 61 to 62 takes ' + full(g) + ' XP on the game curve, ' + full(a) + ' on custom 25 / 3 and ' + full(b) + ' on the faster curve. The game curve grows by about 20% per level; the mod curves grow much more slowly at high levels.';
+    }
+
+    var legend = document.getElementById('lvl-legend');
+    series.forEach(function (s) {
+      var k = document.createElement('span'); k.className = 'key';
+      var sw = document.createElement('span'); sw.className = 'swatch b' + s.id;
+      k.appendChild(sw); k.appendChild(document.createTextNode(s.long));
+      legend.appendChild(k);
+    });
+    var head = '<thead><tr><th class="num">Level</th>';
+    series.forEach(function (s) { head += '<th class="num">' + s.name + ': total</th><th class="num">for this level</th>'; });
+    var body = '<tbody>';
+    for (var i = 1; i <= MAX; i++) {
+      body += '<tr><td class="num">' + i + '</td>';
+      series.forEach(function (s) { body += '<td class="num">' + full(s.total[i]) + '</td><td class="num">' + full(s.step[i]) + '</td>'; });
+      body += '</tr>';
+    }
+    document.getElementById('lvl-table').innerHTML = head + '</tr></thead>' + body + '</tbody>';
+
+    bindSeg('seg-mode', function (v) { state.mode = v; draw(); });
+    bindSeg('seg-scale', function (v) { state.scale = v; draw(); });
+    draw();
+  })();
 })();
 </script>
 </body>

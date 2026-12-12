@@ -5,9 +5,12 @@ using MCM.Abstractions.Base.Global;
 using MCM.Abstractions.Base.PerCampaign;
 using MCM.Abstractions.FluentBuilder;
 using MCM.Common;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
@@ -24,15 +27,16 @@ namespace AdjustableLeveling.Settings
 	}
 
 	/// <summary>
-	/// All settings start neutral: multipliers are x1.00 and hard values are 0, which means "use the value
-	/// of the game or of the overhaul that is loaded". A fresh install therefore changes nothing.
+	/// The settings screen of Adjustable Leveling 1.x. XP settings are modifiers (1.00 = unchanged). Level,
+	/// attribute, focus and learning limit settings are plain numbers that are applied as they are set; their
+	/// defaults are the base game's values (see <see cref="GameValues"/>).
 	/// </summary>
 	public class MCMSettings
 	{
 		#region CONSTANTS
-		// "_v2": the settings of 1.x had a different meaning (fixed values instead of "0 = game value"),
-		// so they must not be picked up by this version.
-		public const string Id = "AdjustableLeveling_v2";
+		// "_v3": the numbers of 2.0 had another meaning (0 = game value, learning limit multipliers), and
+		// those of 1.x another again, so neither file must be picked up by this version.
+		public const string Id = "AdjustableLeveling_v3";
 		public const string DisplayName = "Adjustable Leveling";
 		public const string FolderName = "AdjustableLeveling";
 		public const string FormatType = "json";
@@ -48,9 +52,8 @@ namespace AdjustableLeveling.Settings
 		private const string NPCSkillsGroup = SkillGroup + "/{=adjlvl_group_NPCSkills}NPC Skills";
 		private const string ClanSkillsGroup = SkillGroup + "/{=adjlvl_group_ClanSkills}Clan Member Skills";
 		private const string CompanionSkillsGroup = SkillGroup + "/{=adjlvl_group_CompanionSkills}Companion Skills";
-		private const string TroopGroup = "{=adjlvl_group_Troops}Troops";
 		private const string SmithingGroup = "{=adjlvl_group_SmithingResearch}Smithing Research";
-		private const string OtherGroup = "{=adjlvl_group_Other}Logs and Reset";
+		private const string OtherGroup = "{=adjlvl_group_Other}Other";
 
 		private const string PlayerSkillHint = "{=adjlvl_hint_PlayerSkillSpecific}Multiplies the XP the player gains in this skill, on top of the Player Skill XP Multiplier. [Default: 1.00]";
 		private const string NPCSkillHint = "{=adjlvl_hint_NPCSkillSpecific}Multiplies the XP NPCs gain in this skill, on top of the NPC Skill XP Multiplier. Clan members and companions have their own. [Default: 1.00]";
@@ -65,6 +68,7 @@ namespace AdjustableLeveling.Settings
 		public FluentPerCampaignSettings PerCampaignSettings { get; private set; }
 
 		#region CHARACTER LEVELING
+		public bool UseFasterLevelingCurve { get; set; }
 		public bool UseCustomLevelCurve { get; set; }
 		public int CustomCurveBase { get; set; }
 		public float CustomCurveExponent { get; set; }
@@ -80,8 +84,8 @@ namespace AdjustableLeveling.Settings
 		#endregion
 
 		#region SKILL LEVELING
-		public float LearningLimitAttributeMultiplier { get; set; }
-		public float LearningLimitFocusMultiplier { get; set; }
+		public int LearningLimitIncreasePerAttributePoint { get; set; }
+		public int LearningLimitIncreasePerFocusPoint { get; set; }
 		public int BaseLearningLimit { get; set; }
 
 		public bool UseSmoothLearningRate { get; set; }
@@ -125,21 +129,18 @@ namespace AdjustableLeveling.Settings
 		/// </summary>
 		public void ApplyDefaults()
 		{
+			UseFasterLevelingCurve = false;
 			UseCustomLevelCurve = false;
 			CustomCurveBase = 25;
 			CustomCurveExponent = 3f;
-			MaxCharacterLevel = 0;
 			LevelXPModifier = 1f;
 
-			LevelsPerAttributePoint = 0;
-			FocusPointsPerLevel = 0;
-			MaxAttribute = 0;
-			MaxFocusPerSkill = 0;
-			AttributePointsAtStart = 0;
-			FocusPointsAtStart = 0;
+			// The base game's values.
+			foreach (var key in GameValues.Keys)
+				SetNumber(key, GameValues.Get(key));
 
-			LearningLimitAttributeMultiplier = 1f;
-			LearningLimitFocusMultiplier = 1f;
+			LearningLimitIncreasePerAttributePoint = GameValues.LearningLimitPerAttributePoint;
+			LearningLimitIncreasePerFocusPoint = GameValues.LearningLimitPerFocusPoint;
 			BaseLearningLimit = 0;
 
 			UseSmoothLearningRate = false;
@@ -167,7 +168,7 @@ namespace AdjustableLeveling.Settings
 		{
 			ApplyDefaults();
 			OpenLogFolderAction = OpenLogFolder;
-			ResetAllValuesAction = ShowResetAllConfirmation;
+			ResetAllValuesAction = ResetFromDefaultsJson;
 
 			var groupOrder = 0;
 			_settingsBuilder = BaseSettingsBuilder.Create(Id, DisplayName)
@@ -179,58 +180,63 @@ namespace AdjustableLeveling.Settings
 				{
 					var order = 0;
 					g.SetGroupOrder(groupOrder++);
-					AddInt(g, nameof(MaxCharacterLevel), "{=adjlvl_name_MaxCharacterLevel}Maximum Character Level", 0, 1024, () => MaxCharacterLevel, v => MaxCharacterLevel = v, order++,
-						"{=adjlvl_hint_MaxCharacterLevel}Highest level a character can reach. 0 uses the game's value (62 in the base game). The game stores XP as a whole number of at most about 2.1 billion, and the base game's curve already needs most of that for level 62, so higher levels are only reachable with the custom level curve below. [Default: 0]");
-					AddFloat(g, nameof(LevelXPModifier), "{=adjlvl_name_CharacterLevelXPModifier}Character Level XP Multiplier", 0.01f, 100f, () => LevelXPModifier, v => LevelXPModifier = v, order++,
-						"{=adjlvl_hint_CharacterLevelXPModifier}Multiplies the XP that counts toward character levels. Skill XP is not changed by this. [Default: 1.00]");
+					g.AddBool(nameof(UseFasterLevelingCurve), "{=adjlvl_name_FasterLevelingCurve}Faster Leveling Curve", new ProxyRef<bool>(() => UseFasterLevelingCurve, v => UseFasterLevelingCurve = v), b => b
+						.SetHintText("{=adjlvl_hint_FasterLevelingCurve}OFF: levels need the XP the game asks for. ON: the faster curve of Adjustable Leveling 1.x is used (500 x Level ^ 2 for each next level, 40.7m XP in total for level 62). WARNING: make a backup save first. When this is changed in a running campaign, heroes keep their level, and a hero whose XP does not fit that level any more restarts halfway to the next level. [Default: OFF]")
+						.SetRequireRestart(false)
+						.SetOrder(order++));
+					AddInt(g, nameof(MaxCharacterLevel), "{=adjlvl_name_MaxCharacterLevel}Maximum Character Level", 1, 1024, () => MaxCharacterLevel, v => MaxCharacterLevel = v, order++,
+						"{=adjlvl_hint_MaxCharacterLevel}Adjust the maximum achievable character level. The game stores XP as a whole number of at most about 2.1 billion, and the game's own curve already needs most of that for level 62, so higher levels are only reachable with the faster or the custom level curve. [Default: 62]");
+					AddFloat(g, nameof(LevelXPModifier), "{=adjlvl_name_CharacterLevelXPModifier}Character Level XP Modifier", 0.01f, 100f, () => LevelXPModifier, v => LevelXPModifier = v, order++,
+						"{=adjlvl_hint_CharacterLevelXPModifier}Adjust how skill xp is converted into level xp, default is 1-to-1 at 1.00. [Default: 1.00]");
+
+					AddInt(g, nameof(LevelsPerAttributePoint), "{=adjlvl_name_LevelsPerAttributePoint}Levels per Attribute Point", 1, 100, () => LevelsPerAttributePoint, v => LevelsPerAttributePoint = v, order++,
+						"{=adjlvl_hint_LevelsPerAttributePoint}Number of level ups required to gain an attribute point. Only affects future level ups, so it should be changed before starting a new campaign to take full effect! [Default: 4]");
+					AddInt(g, nameof(FocusPointsPerLevel), "{=adjlvl_name_FocusPointsPerLevel}Focus Points per Level", 1, 100, () => FocusPointsPerLevel, v => FocusPointsPerLevel = v, order++,
+						"{=adjlvl_hint_FocusPointsPerLevel}Focus points gained per level. [Default: 1]");
+					AddInt(g, nameof(MaxAttribute), "{=adjlvl_name_MaxAttributePointsForAttribute}Max Attribute Points for Attribute", 1, 1000, () => MaxAttribute, v => MaxAttribute = v, order++,
+						"{=adjlvl_hint_MaxAttributePointsForAttribute}Attribute point limit per attribute. [Default: 10]");
+					AddInt(g, nameof(MaxFocusPerSkill), "{=adjlvl_name_MaxFocusPointsForSkill}Max Focus Points for Skill", 1, 1000, () => MaxFocusPerSkill, v => MaxFocusPerSkill = v, order++,
+						"{=adjlvl_hint_MaxFocusPointsForSkill}Focus point limit per skill. (UI will at most show 5 points) [Default: 5]");
+					AddInt(g, nameof(AttributePointsAtStart), "{=adjlvl_name_AttributePointsAtStart}Attribute Points at Start", 1, 1000, () => AttributePointsAtStart, v => AttributePointsAtStart = v, order++,
+						"{=adjlvl_hint_AttributePointsAtStart}Attribute points a newly created hero starts with. This applies to NPCs, not to the player's character creation. [Default: 15]");
+					AddInt(g, nameof(FocusPointsAtStart), "{=adjlvl_name_FocusPointsAtStart}Focus Points at Start", 1, 1000, () => FocusPointsAtStart, v => FocusPointsAtStart = v, order++,
+						"{=adjlvl_hint_FocusPointsAtStart}Focus points a newly created hero starts with. This applies to NPCs, not to the player's character creation. [Default: 5, or 11 with War Sails]");
 
 					AddBool(g, nameof(UseCustomLevelCurve), "{=adjlvl_name_CustomLevelCurve}Use Custom Level Curve", () => UseCustomLevelCurve, v => UseCustomLevelCurve = v, order++,
-						"{=adjlvl_hint_CustomLevelCurve}OFF: levels need the XP the game (or the loaded overhaul) asks for. ON: the XP for each next level is Base x Level ^ Exponent, set below. WARNING: make a backup save first. When this is changed in a running campaign, heroes keep their level, and a hero whose XP does not fit that level any more restarts halfway to the next level. [Default: OFF]");
+						"{=adjlvl_hint_CustomLevelCurve}ON: the XP for each next level is Base x Level ^ Exponent, set below; this replaces the game's curve and the faster curve. WARNING: make a backup save first. When this is changed in a running campaign, heroes keep their level, and a hero whose XP does not fit that level any more restarts halfway to the next level. [Default: OFF]");
 					AddInt(g, nameof(CustomCurveBase), "{=adjlvl_name_CustomCurveBase}Custom Curve: Base", 1, 100000, () => CustomCurveBase, v => CustomCurveBase = v, order++,
 						"{=adjlvl_hint_CustomCurveBase}Only used with the custom level curve. XP needed to go from level N-1 to level N is Base x N ^ Exponent. 25 with exponent 3 needs 95 million XP in total for level 62; 500 with exponent 2 needs 41 million. [Default: 25]");
 					AddFloat(g, nameof(CustomCurveExponent), "{=adjlvl_name_CustomCurveExponent}Custom Curve: Exponent", 0f, 6f, () => CustomCurveExponent, v => CustomCurveExponent = v, order++,
 						"{=adjlvl_hint_CustomCurveExponent}Only used with the custom level curve. Higher values make late levels much more expensive than early ones; 0 makes every level cost the same. Levels whose total XP would pass about 2.1 billion cannot be reached. [Default: 3.00]");
-
-					AddInt(g, nameof(LevelsPerAttributePoint), "{=adjlvl_name_LevelsPerAttributePoint}Levels per Attribute Point", 0, 100, () => LevelsPerAttributePoint, v => LevelsPerAttributePoint = v, order++,
-						"{=adjlvl_hint_LevelsPerAttributePoint}Number of level ups needed for one attribute point. 0 uses the game's value (4 in the base game). Only affects future level ups. [Default: 0]");
-					AddInt(g, nameof(FocusPointsPerLevel), "{=adjlvl_name_FocusPointsPerLevel}Focus Points per Level", 0, 100, () => FocusPointsPerLevel, v => FocusPointsPerLevel = v, order++,
-						"{=adjlvl_hint_FocusPointsPerLevel}Focus points gained with each level. 0 uses the game's value (1 in the base game). [Default: 0]");
-					AddInt(g, nameof(MaxAttribute), "{=adjlvl_name_MaxAttributePointsForAttribute}Max Attribute Points per Attribute", 0, 1000, () => MaxAttribute, v => MaxAttribute = v, order++,
-						"{=adjlvl_hint_MaxAttributePointsForAttribute}Highest value a single attribute can have. 0 uses the game's value (10 in the base game). [Default: 0]");
-					AddInt(g, nameof(MaxFocusPerSkill), "{=adjlvl_name_MaxFocusPointsForSkill}Max Focus Points per Skill", 0, 1000, () => MaxFocusPerSkill, v => MaxFocusPerSkill = v, order++,
-						"{=adjlvl_hint_MaxFocusPointsForSkill}Highest number of focus points in a single skill. 0 uses the game's value (5 in the base game). The character screen draws at most 5 points. [Default: 0]");
-					AddInt(g, nameof(AttributePointsAtStart), "{=adjlvl_name_AttributePointsAtStart}Attribute Points at Start", 0, 1000, () => AttributePointsAtStart, v => AttributePointsAtStart = v, order++,
-						"{=adjlvl_hint_AttributePointsAtStart}Attribute points a newly created hero starts with. This applies to NPCs, not to the player's character creation. 0 uses the game's value (15 in the base game). [Default: 0]");
-					AddInt(g, nameof(FocusPointsAtStart), "{=adjlvl_name_FocusPointsAtStart}Focus Points at Start", 0, 1000, () => FocusPointsAtStart, v => FocusPointsAtStart = v, order++,
-						"{=adjlvl_hint_FocusPointsAtStart}Focus points a newly created hero starts with. This applies to NPCs, not to the player's character creation. 0 uses the game's value (5 in the base game, 11 with War Sails). [Default: 0]");
 				})
 
 				.CreateGroup(SkillGroup, g =>
 				{
 					var order = 0;
 					g.SetGroupOrder(groupOrder++);
-					AddFloat(g, nameof(LearningLimitAttributeMultiplier), "{=adjlvl_name_LearningLimitAttribute}Learning Limit from Attributes Multiplier", 0f, 100f, () => LearningLimitAttributeMultiplier, v => LearningLimitAttributeMultiplier = v, order++,
-						"{=adjlvl_hint_LearningLimitAttribute}Multiplies the part of a skill's learning limit that comes from attribute points (10 per point above the first in the base game). [Default: 1.00]");
-					AddFloat(g, nameof(LearningLimitFocusMultiplier), "{=adjlvl_name_LearningLimitFocus}Learning Limit from Focus Multiplier", 0f, 100f, () => LearningLimitFocusMultiplier, v => LearningLimitFocusMultiplier = v, order++,
-						"{=adjlvl_hint_LearningLimitFocus}Multiplies the part of a skill's learning limit that comes from focus points (30 per point in the base game). [Default: 1.00]");
+					AddInt(g, nameof(LearningLimitIncreasePerAttributePoint), "{=adjlvl_name_LearningLimitAttributePoint}Learning Limit Increase per Attribute Point", 0, 1000, () => LearningLimitIncreasePerAttributePoint, v => LearningLimitIncreasePerAttributePoint = v, order++,
+						"{=adjlvl_hint_LearningLimitAttributePoint}E.g. at 10 and with 10 AP an additional 100 skill points can be gained at reducing learning rate. [Default: 10]");
+					AddInt(g, nameof(LearningLimitIncreasePerFocusPoint), "{=adjlvl_name_LearningLimitFocusPoint}Learning Limit Increase per Focus Point", 0, 1000, () => LearningLimitIncreasePerFocusPoint, v => LearningLimitIncreasePerFocusPoint = v, order++,
+						"{=adjlvl_hint_LearningLimitFocusPoint}Adjust the learning limit increase per focus point. [Default: 30]");
 					AddInt(g, nameof(BaseLearningLimit), "{=adjlvl_name_BaseLearningLimit}Base Learning Limit", 0, 1000, () => BaseLearningLimit, v => BaseLearningLimit = v, order++,
-						"{=adjlvl_hint_BaseLearningLimit}Added to every skill's learning limit, so skills can be learned to this level without any focus or attribute points. [Default: 0]");
+						"{=adjlvl_hint_BaseLearningLimit}The base learning limit achievable without focus points. [Default: 0]");
+
+					AddFloat(g, nameof(MinLearningRate), "{=adjlvl_name_MinLearningRate}Minimum Learning Rate", 0f, 100f, () => MinLearningRate, v => MinLearningRate = v, order++,
+						"{=adjlvl_hint_MinLearningRate}Set a minimum learning rate, so that no learning limit exists. [Default: 0.00]");
+					AddFloat(g, nameof(MaxLearningRate), "{=adjlvl_name_MaxLearningRate}Maximum Learning Rate", 0f, 100f, () => MaxLearningRate, v => MaxLearningRate = v, order++,
+						"{=adjlvl_hint_MaxLearningRate}Set a maximum learning rate, zero disables it. [Default: 0.00]");
+
+					AddFloat(g, nameof(PlayerSkillXPModifier), "{=adjlvl_name_PlayerSkillXPModifier}Player Skill XP Modifier", 0f, 100f, () => PlayerSkillXPModifier, v => PlayerSkillXPModifier = v, order++,
+						"{=adjlvl_hint_PlayerSkillXPModifier}Sets the skill learning rate for the player character. [Default: 1.00]");
+					AddFloat(g, nameof(NPCSkillXPModifier), "{=adjlvl_name_NPCSkillXPModifier}NPC Skill XP Modifier", 0f, 100f, () => NPCSkillXPModifier, v => NPCSkillXPModifier = v, order++,
+						"{=adjlvl_hint_NPCSkillXPModifier}Sets the skill learning rate for all NPCs, except clan members and companions. [Default: 1.00]");
+					AddFloat(g, nameof(ClanSkillXPModifier), "{=adjlvl_name_ClanSkillXPModifier}Clan Skill XP Modifier", 0f, 100f, () => ClanSkillXPModifier, v => ClanSkillXPModifier = v, order++,
+						"{=adjlvl_hint_ClanSkillXPModifier}Sets the skill learning rate for clan members. [Default: 1.00]");
+					AddFloat(g, nameof(CompanionSkillXPModifier), "{=adjlvl_name_CompanionSkillXPModifier}Companion Skill XP Modifier", 0f, 100f, () => CompanionSkillXPModifier, v => CompanionSkillXPModifier = v, order++,
+						"{=adjlvl_hint_CompanionSkillXPModifier}Sets the skill learning rate for companions. [Default: 1.00]");
 
 					AddBool(g, nameof(UseSmoothLearningRate), "{=adjlvl_name_SmoothLearningRate}Use Smooth Learning Rate", () => UseSmoothLearningRate, v => UseSmoothLearningRate = v, order++,
 						"{=adjlvl_hint_SmoothLearningRate}OFF: the learning rate of the game (or the loaded overhaul) is used. ON: the learning rate of Adjustable Leveling 1.x is used instead. It starts high and falls steadily as the skill approaches its learning limit, instead of staying constant and then dropping to zero. [Default: OFF]");
-					AddFloat(g, nameof(MinLearningRate), "{=adjlvl_name_MinLearningRate}Minimum Learning Rate", 0f, 100f, () => MinLearningRate, v => MinLearningRate = v, order++,
-						"{=adjlvl_hint_MinLearningRate}The learning rate never falls below this, so with a value above 0 skills keep growing past their learning limit. [Default: 0.00]");
-					AddFloat(g, nameof(MaxLearningRate), "{=adjlvl_name_MaxLearningRate}Maximum Learning Rate", 0f, 100f, () => MaxLearningRate, v => MaxLearningRate = v, order++,
-						"{=adjlvl_hint_MaxLearningRate}The learning rate never rises above this. 0 means no maximum. [Default: 0.00]");
-
-					AddFloat(g, nameof(PlayerSkillXPModifier), "{=adjlvl_name_PlayerSkillXPModifier}Player Skill XP Multiplier", 0f, 100f, () => PlayerSkillXPModifier, v => PlayerSkillXPModifier = v, order++,
-						"{=adjlvl_hint_PlayerSkillXPModifier}Multiplies all skill XP the player character gains. [Default: 1.00]");
-					AddFloat(g, nameof(NPCSkillXPModifier), "{=adjlvl_name_NPCSkillXPModifier}NPC Skill XP Multiplier", 0f, 100f, () => NPCSkillXPModifier, v => NPCSkillXPModifier = v, order++,
-						"{=adjlvl_hint_NPCSkillXPModifier}Multiplies all skill XP NPCs gain, except clan members and companions. [Default: 1.00]");
-					AddFloat(g, nameof(ClanSkillXPModifier), "{=adjlvl_name_ClanSkillXPModifier}Clan Skill XP Multiplier", 0f, 100f, () => ClanSkillXPModifier, v => ClanSkillXPModifier = v, order++,
-						"{=adjlvl_hint_ClanSkillXPModifier}Multiplies all skill XP the members of the player's clan gain. [Default: 1.00]");
-					AddFloat(g, nameof(CompanionSkillXPModifier), "{=adjlvl_name_CompanionSkillXPModifier}Companion Skill XP Multiplier", 0f, 100f, () => CompanionSkillXPModifier, v => CompanionSkillXPModifier = v, order++,
-						"{=adjlvl_hint_CompanionSkillXPModifier}Multiplies all skill XP companions gain. [Default: 1.00]");
 				})
 
 				// One slider per skill in each of these; they are filled by AddSkill below.
@@ -239,46 +245,40 @@ namespace AdjustableLeveling.Settings
 				.CreateGroup(ClanSkillsGroup, g => _clanSkillsGroupBuilder = g.SetGroupOrder(groupOrder++))
 				.CreateGroup(CompanionSkillsGroup, g => _companionSkillsGroupBuilder = g.SetGroupOrder(groupOrder++))
 
-				.CreateGroup(TroopGroup, g =>
-				{
-					var order = 0;
-					g.SetGroupOrder(groupOrder++);
-					AddFloat(g, nameof(TroopXPModifier), "{=adjlvl_name_TroopXPModifier}Troop XP Multiplier", 0.01f, 100f, () => TroopXPModifier, v => TroopXPModifier = v, order++,
-						"{=adjlvl_hint_TroopXPModifier}Multiplies the XP regular troops gain toward their next upgrade. The XP numbers in the party screen still show the unmodified requirement. [Default: 1.00]");
-				})
-
-				.CreateGroup(SmithingGroup, g =>
-				{
-					var order = 0;
-					g.SetGroupOrder(groupOrder++);
-					AddFloat(g, nameof(SmithingResearchModifier), "{=adjlvl_name_PartResearch}Part Research Multiplier", 0.01f, 100f, () => SmithingResearchModifier, v => SmithingResearchModifier = v, order++,
-						"{=adjlvl_hint_PartResearch}Multiplies the research points gained toward unlocking smithing parts, from smithing and from smelting. [Default: 1.00]");
-					AddFloat(g, nameof(SmithingFreeBuildResearchModifier), "{=adjlvl_name_FreeBuildPartResearch}Free Build Part Research Multiplier", 0f, 100f, () => SmithingFreeBuildResearchModifier, v => SmithingFreeBuildResearchModifier = v, order++,
-						"{=adjlvl_hint_FreeBuildPartResearch}Additional multiplier for the research points gained when a weapon is forged in free build mode. [Default: 1.00]");
-				})
-
 				.CreateGroup(OtherGroup, g =>
 				{
 					var order = 0;
 					g.SetGroupOrder(groupOrder++);
+					AddFloat(g, nameof(TroopXPModifier), "{=adjlvl_name_TroopXPModifier}Troop XP Modifier", 0.01f, 100f, () => TroopXPModifier, v => TroopXPModifier = v, order++,
+						"{=adjlvl_hint_TroopXPModifier}Modifies XP gained for upgrading troops. (Required XP numbers in roster will show unmodified values.) [Default: 1.00]");
 					AddBool(g, nameof(EnableLogging), "{=adjlvl_name_EnableLogging}Enable Logging", () => EnableLogging, v => EnableLogging = v, order++,
 						"{=adjlvl_hint_EnableLogging}Writes detail about every XP change to Documents\\Mount and Blade II Bannerlord\\Configs\\ModLogs\\AdjustableLeveling.log. The file grows quickly, so switch this on only while looking into a problem. Errors are always logged. [Default: OFF]");
 					g.AddButton(
 						nameof(OpenLogFolderAction),
 						"{=adjlvl_name_OpenLogFolder}Open Log Folder",
 						new ProxyRef<Action>(() => OpenLogFolderAction, v => OpenLogFolderAction = v),
-						"{=adjlvl_button_OpenLogFolder}Open",
+						"{=adjlvl_button_OpenLogFolder}Open Log Folder",
 						b => b
-						.SetHintText("{=adjlvl_hint_OpenLogFolder}Opens the folder with the Adjustable Leveling log file in Explorer.")
+						.SetHintText("{=adjlvl_hint_OpenLogFolder}Opens the Adjustable Leveling log folder in Explorer.")
 						.SetOrder(order++));
 					g.AddButton(
 						nameof(ResetAllValuesAction),
-						"{=adjlvl_name_ResetAll}Reset All Settings to Defaults",
+						"{=adjlvl_name_ResetFromJson}Reset settings from defaults JSON",
 						new ProxyRef<Action>(() => ResetAllValuesAction, v => ResetAllValuesAction = v),
-						"{=adjlvl_button_ResetAll}Reset",
+						"{=adjlvl_button_ResetFromJson}Reset from JSON",
 						b => b
-						.SetHintText("{=adjlvl_hint_ResetAll}Sets every Adjustable Leveling setting back to its default, which is the value of the game or the loaded overhaul. Reopen the mod options to see the refreshed values.")
+						.SetHintText("{=adjlvl_hint_ResetFromJson}Loads values from ModuleData/adjustableleveling.defaults.json and applies them. Reopen MCM to view refreshed values.")
 						.SetOrder(order++));
+				})
+
+				.CreateGroup(SmithingGroup, g =>
+				{
+					var order = 0;
+					g.SetGroupOrder(groupOrder++);
+					AddFloat(g, nameof(SmithingResearchModifier), "{=adjlvl_name_PartResearch}Part Research Modifier", 0.01f, 100f, () => SmithingResearchModifier, v => SmithingResearchModifier = v, order++,
+						"{=adjlvl_hint_PartResearch}Adjust smithing part research gain rate for smithing and smelting weapons. [Default: 1.00]");
+					AddFloat(g, nameof(SmithingFreeBuildResearchModifier), "{=adjlvl_name_FreeBuildPartResearch}Free Build Part Research Modifier", 0f, 100f, () => SmithingFreeBuildResearchModifier, v => SmithingFreeBuildResearchModifier = v, order++,
+						"{=adjlvl_hint_FreeBuildPartResearch}Adjust smithing part research gain rate when in free build mode, on top of what the game gives there. [Default: 1.00]");
 				});
 
 			foreach (var skill in skills)
@@ -326,6 +326,53 @@ namespace AdjustableLeveling.Settings
 		}
 
 		public bool HasSkill(string id) => !string.IsNullOrWhiteSpace(id) && _skillIds.Contains(id);
+
+		/// <summary>A plain-number setting by its name in <see cref="GameValues"/>.</summary>
+		public int Number(string key)
+		{
+			switch (key)
+			{
+				case GameValues.MaxCharacterLevel: return MaxCharacterLevel;
+				case GameValues.LevelsPerAttributePoint: return LevelsPerAttributePoint;
+				case GameValues.FocusPointsPerLevel: return FocusPointsPerLevel;
+				case GameValues.MaxAttribute: return MaxAttribute;
+				case GameValues.MaxFocusPerSkill: return MaxFocusPerSkill;
+				case GameValues.AttributePointsAtStart: return AttributePointsAtStart;
+				case GameValues.FocusPointsAtStart: return FocusPointsAtStart;
+				default: return 0;
+			}
+		}
+
+		public void SetNumber(string key, int value)
+		{
+			switch (key)
+			{
+				case GameValues.MaxCharacterLevel: MaxCharacterLevel = value; break;
+				case GameValues.LevelsPerAttributePoint: LevelsPerAttributePoint = value; break;
+				case GameValues.FocusPointsPerLevel: FocusPointsPerLevel = value; break;
+				case GameValues.MaxAttribute: MaxAttribute = value; break;
+				case GameValues.MaxFocusPerSkill: MaxFocusPerSkill = value; break;
+				case GameValues.AttributePointsAtStart: AttributePointsAtStart = value; break;
+				case GameValues.FocusPointsAtStart: FocusPointsAtStart = value; break;
+			}
+		}
+
+		/// <summary>The setting to apply instead of the game's value (0 only if the setting is not a positive number).</summary>
+		public int Changed(string key)
+		{
+			var value = Number(key);
+			return value > 0 ? value : 0;
+		}
+
+		/// <summary>Writes the current values to both settings files (this campaign's and the one for new campaigns).</summary>
+		public void SaveAll()
+		{
+			var provider = BaseSettingsProvider.Instance;
+			if (provider == null)
+				return;
+			Persist(provider, PerCampaignSettings);
+			Persist(provider, GlobalSettings);
+		}
 
 		/// <summary>The user-type multiplier times the multiplier of that skill for that user type.</summary>
 		public float GetSkillModifier(SkillObject skill, Hero hero)
@@ -429,41 +476,94 @@ namespace AdjustableLeveling.Settings
 				order, hint);
 		}
 
-		private void ShowResetAllConfirmation()
-		{
-			InformationManager.ShowInquiry(new InquiryData(
-				new TextObject("{=adjlvl_inquiryTitle_ResetAll}Reset Settings").ToString(),
-				new TextObject("{=adjlvl_inquiryText_ResetAll}Set all Adjustable Leveling settings back to their defaults?").ToString(),
-				true,
-				true,
-				new TextObject("{=adjlvl_yes}Yes").ToString(),
-				new TextObject("{=adjlvl_no}No").ToString(),
-				ResetAllValuesToDefaults,
-				() => { }));
-		}
+		private const string DefaultsFileName = "adjustableleveling.defaults.json";
 
-		private void ResetAllValuesToDefaults()
+		private static IEnumerable<PropertyInfo> ValueProperties =>
+			typeof(MCMSettings)
+				.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+				.Where(p => p.CanRead && p.CanWrite && (p.PropertyType == typeof(int) || p.PropertyType == typeof(float) || p.PropertyType == typeof(bool)));
+
+		/// <summary>
+		/// The "Reset from JSON" button. The defaults file lists every value setting by name; a value missing
+		/// from it falls back to the built-in default, and the file is created when it does not exist.
+		/// Per-skill modifiers go back to 1.00 unless the file lists them under "SkillXPModifiers".
+		/// </summary>
+		private void ResetFromDefaultsJson()
 		{
 			try
 			{
-				ApplyDefaults();
+				var assemblyDir = System.IO.Path.GetDirectoryName(typeof(MCMSettings).Assembly.Location) ?? "";
+				var path = System.IO.Path.GetFullPath(System.IO.Path.Combine(assemblyDir, "..", "..", "ModuleData", DefaultsFileName));
+				JObject file = null;
+				var source = "built-in defaults";
 
-				// Both settings objects read and write the properties above, so they only need to be told to save.
-				var provider = BaseSettingsProvider.Instance;
-				if (provider != null)
+				ApplyDefaults();
+				if (System.IO.File.Exists(path))
 				{
-					Persist(provider, PerCampaignSettings);
-					Persist(provider, GlobalSettings);
+					try
+					{
+						file = JObject.Parse(System.IO.File.ReadAllText(path));
+						source = path;
+					}
+					catch (Exception exc)
+					{
+						GeneralUtility.Info($"reset-from-json: '{path}' could not be read, built-in defaults are used: {exc.Message}");
+					}
+				}
+				else
+				{
+					try
+					{
+						var root = new JObject();
+						foreach (var property in ValueProperties)
+							root[property.Name] = JToken.FromObject(property.GetValue(this));
+						System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
+						System.IO.File.WriteAllText(path, root.ToString(Newtonsoft.Json.Formatting.Indented));
+					}
+					catch
+					{
+						// The module folder may be read-only; the built-in defaults are applied either way.
+					}
 				}
 
+				if (file != null)
+				{
+					foreach (var property in ValueProperties)
+					{
+						var token = file.GetValue(property.Name, StringComparison.OrdinalIgnoreCase) as JValue;
+						if (token == null || token.Type == JTokenType.Null)
+							continue;
+						try
+						{
+							property.SetValue(this, Convert.ChangeType(token.Value, property.PropertyType, System.Globalization.CultureInfo.InvariantCulture));
+						}
+						catch (Exception exc)
+						{
+							GeneralUtility.Info($"reset-from-json: value of '{property.Name}' in '{path}' is invalid, built-in default is used: {exc.Message}");
+						}
+					}
+
+					if (file.GetValue(nameof(SkillXPModifiers), StringComparison.OrdinalIgnoreCase) is JObject skillValues)
+					{
+						foreach (var entry in skillValues.Properties())
+						{
+							if (SkillXPModifiers.ContainsKey(entry.Name) && entry.Value is JValue value && value.Type != JTokenType.Null)
+								SkillXPModifiers[entry.Name] = Convert.ToSingle(value.Value, System.Globalization.CultureInfo.InvariantCulture);
+						}
+					}
+				}
+
+				// Both settings objects read and write the properties above, so they only need to be told to save.
+				SaveAll();
+
 				DebugTraceUtility.Enabled = EnableLogging;
-				GeneralUtility.Info("reset-to-defaults: all settings reset.");
+				GeneralUtility.Info($"reset-from-json: settings set from {source}.");
 				InformationManager.DisplayMessage(new InformationMessage(
-					new TextObject("{=adjlvl_text_ResetDone}Adjustable Leveling: settings reset to defaults. Reopen the mod options to see them.").ToString()));
+					new TextObject("{=adjlvl_text_ResetDone}Adjustable Leveling: settings reset from defaults JSON. Reopen MCM to view refreshed values.").ToString()));
 			}
 			catch (Exception exc)
 			{
-				GeneralUtility.Error(nameof(ResetAllValuesToDefaults), exc);
+				GeneralUtility.Error(nameof(ResetFromDefaultsJson), exc);
 			}
 		}
 
@@ -478,7 +578,7 @@ namespace AdjustableLeveling.Settings
 			}
 			catch (Exception exc)
 			{
-				GeneralUtility.Info($"reset-to-defaults: could not save '{settings.GetType().Name}': {exc.GetType().Name}: {exc.Message}");
+				GeneralUtility.Info($"settings: could not save '{settings.GetType().Name}': {exc.GetType().Name}: {exc.Message}");
 			}
 		}
 

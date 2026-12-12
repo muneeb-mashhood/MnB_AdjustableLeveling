@@ -1,4 +1,4 @@
-using AdjustableLeveling.Settings;
+﻿using AdjustableLeveling.Settings;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -118,17 +118,8 @@ namespace AdjustableLeveling.Utility
 			}
 		}
 
-		/// <summary>
-		/// TEMP-LOG: test phase switch. While true, routine detail and the extra test output are written
-		/// whatever the logging setting says. Set to false (and remove the TEMP-LOG blocks) after testing.
-		/// </summary>
-		public static readonly bool TemporaryVerbose = false;
-
 		private static bool IsEnabled()
 		{
-			if (TemporaryVerbose)
-				return true;
-
 			try
 			{
 				if (MCMSettings.Settings != null)

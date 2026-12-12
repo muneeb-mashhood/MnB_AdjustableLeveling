@@ -1,5 +1,15 @@
 # Adjustable Leveling — Change Notes
 
+## v2.1.0
+Brings back the settings and the settings screen of 1.x, running on the 2.0 engine for Bannerlord 1.5.7. Settings from 2.0 are not carried over.
+
+- The settings screen is laid out as in 1.x again: Character Leveling, Skill Leveling (with the per-skill groups), Other, Smithing Research, with the 1.x names.
+- Maximum level, levels per attribute point, focus points per level, attribute and focus maximums, starting points and the learning limit per attribute and focus point are plain numbers that are applied as set. Their defaults are the base game's values (62, 4, 1, 10, 5, 15, 5 and 10 / 30; 11 starting focus points with War Sails), so a fresh install plays like the base game.
+- "Faster Leveling Curve" is back: 40.7 million XP in total for level 62. With it off, levels need the game's own XP.
+- "Reset settings from defaults JSON" is back. The JSON file is created with the defaults on first use.
+- Kept from 2.0: the custom level curve, the smooth learning rate, and XP sliders for the skills of War Sails and overhauls. All are off or 1.00 by default.
+- Switching the level curve no longer asks for a restart. Hero XP is fitted to the new curve at once, so nobody gets sudden level-ups.
+- New guide page with interactive charts, every setting and the calculations: https://muneeb-mashhood.github.io/MnB_AdjustableLeveling/
 ## v2.0.0
 Built for Bannerlord 1.5.7. The mod now sits on top of whatever leveling rules are already loaded (base game, War Sails, TAOM, The Old Realms, or any other overhaul) instead of replacing them.
 

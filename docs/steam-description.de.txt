@@ -1,0 +1,133 @@
+[h1]Adjustable Leveling[/h1]
+Lege fest, wie schnell Charaktere aufsteigen, wie weit Fertigkeiten trainiert werden können und wie viel EP Fertigkeiten, Truppen und Schmiedeforschung geben.
+
+[b]Jede Einstellung beginnt mit dem Wert des Spiels.[/b] Nach der Installation ändert sich nichts, bis du einen Regler bewegst.
+
+Für Bannerlord 1.5.7. Funktioniert mit War Sails, TAOM und The Old Realms.
+
+[b]Ausführliche Anleitung mit interaktiven Diagrammen (englisch):[/b] [url=https://muneeb-mashhood.github.io/MnB_AdjustableLeveling/]muneeb-mashhood.github.io/MnB_AdjustableLeveling[/url]
+
+[hr][/hr]
+
+[h2]Voraussetzungen[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2859188632]Harmony[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2859238197]Mod Configuration Menu v5[/url]
+[/list]
+Ladereihenfolge: unter War Sails und unter jeder Overhaul-Mod.
+
+[h2]Erste Schritte[/h2]
+[olist]
+[*]Abonniere diese Mod und die beiden Voraussetzungen.
+[*]Öffne im Spiel Optionen > Mod-Optionen > Adjustable Leveling.
+[*]Ändere, was du möchtest, und bestätige. Kein Neustart nötig.
+[/olist]
+Im Hauptmenü geänderte Einstellungen gelten für neue Kampagnen. In einer Kampagne geänderte Einstellungen werden nur für diese Kampagne gespeichert.
+
+[hr][/hr]
+
+[h2]Charakter Level[/h2]
+[list]
+[*][b]Schnellere Level-Kurve:[/b] 500 x Level^2 EP pro Level. Level 62 braucht 40,7 Millionen EP statt 2 Milliarden.
+[*][b]Eigene Stufenkurve verwenden:[/b] eigene Basis und eigener Exponent. EP für Level N = Basis x N^Exponent.
+[*][b]Maximales Charakter Level:[/b] bis 1024. Level über 62 brauchen die schnellere oder die eigene Kurve.
+[*][b]Charakter-Level-EP Multiplikator:[/b] wie stark Fertigkeits-EP zum Charakterlevel zählen.
+[*][b]Level pro Attributpunkt[/b] und [b]Fokuspunkte pro Level.[/b]
+[*][b]Maximale Attributpunkte je Attribut[/b] und [b]Maximale Fokuspunkte je Fertigkeit.[/b] Der Charakterbildschirm zeigt höchstens 5 Fokuspunkte.
+[*][b]Attributpunkte[/b] und [b]Fokuspunkte am Anfang einer Kampagne.[/b]
+[/list]
+
+[table]
+[tr][th]Level-Kurve[/th][th]EP für das nächste Level[/th][th]EP gesamt für Level 62[/th][/tr]
+[tr][td]Spiel (Standard)[/td][td]vorheriger Schritt + 1.000 + 20 %[/td][td]2.027.685.990[/td][/tr]
+[tr][td]Schnellere Level-Kurve[/td][td]500 x Level^2[/td][td]40.687.500[/td][/tr]
+[tr][td]Eigene Kurve 25 / 3 (die 1.x-Kurve)[/td][td]25 x Level^3[/td][td]95.355.225[/td][/tr]
+[/table]
+
+[h2]Fertigkeiten[/h2]
+[list]
+[*][b]Lernlimit:[/b] Basis-Lernlimit sowie die Erhöhung pro Attributpunkt und pro Fokuspunkt.
+[*][b]Gleichmäßige Lernrate verwenden:[/b] ersetzt die Lernrate des Spiels durch eine allmählich fallende (siehe unten).
+[*][b]Minimale und Maximale Lernrate.[/b] Mit einem Minimum über 0 verbessern sich Fertigkeiten immer weiter.
+[*][b]Fertigkeits-EP Multiplikator[/b] für Spieler, NPCs, Clanmitglieder und Gefährten.
+[*][b]Multiplikatoren pro Fertigkeit,[/b] getrennt für jede dieser vier Gruppen.
+[/list]
+[b]Fertigkeitsgewinn gesamt[/b] = Gewinn x Helden-Multiplikator x Fertigkeits-Multiplikator
+
+[h2]Gleichmäßige Lernrate[/h2]
+Im Grundspiel lernt eine Fertigkeit bis zum Lernlimit mit voller Geschwindigkeit und hört dann fast sofort auf.
+
+Mit [b]Gleichmäßige Lernrate verwenden[/b] beginnt die Rate höher und fällt stetig bis auf null am Limit. Sie ist für die Lernlimits von 1.x gedacht: Basis-Lernlimit 50, 3 pro Attributpunkt, 50 pro Fokuspunkt.
+
+Beispiel mit 6 Attributpunkten und 3 Fokuspunkten, 1.x-Limits (Lernlimit 215):
+[table]
+[tr][th]Fertigkeit[/th][th]Grundspiel[/th][th]Gleichmäßig[/th][/tr]
+[tr][td]0[/td][td]x8,00[/td][td]x9,00[/td][/tr]
+[tr][td]100[/td][td]x8,00[/td][td]x6,00[/td][/tr]
+[tr][td]200[/td][td]x8,00[/td][td]x3,00[/td][/tr]
+[tr][td]215[/td][td]x8,00[/td][td]x0,00[/td][/tr]
+[/table]
+
+[h2]Weiteres[/h2]
+[list]
+[*][b]Truppen EP Multiplikator:[/b] EP, die Truppen für Aufwertungen sammeln.
+[*][b]Teil-Fortschritts Multiplikator[/b] und [b]Freies Bauen Teil-Fortschritt Multiplikator:[/b] Schmiedeforschung.
+[*][b]Einstellungen aus Standard-JSON zurücksetzen:[/b] zurück zu den Werten der Standarddatei der Mod, die du bearbeiten kannst.
+[*][b]Protokollierung aktivieren[/b] zur Fehlersuche.
+[/list]
+
+[hr][/hr]
+
+[h2]Spielen wie mit Adjustable Leveling 1.x[/h2]
+[list]
+[*]Eigene Stufenkurve mit Basis 25 und Exponent 3, oder Schnellere Level-Kurve
+[*]Gleichmäßige Lernrate verwenden: an
+[*]Basis-Lernlimit 50, pro Attributpunkt 3, pro Fokuspunkt 50
+[/list]
+
+[h2]Kompatibilität[/h2]
+[list]
+[*][b]War Sails, TAOM, The Old Realms, andere Overhauls:[/b] die Mod arbeitet auf den geladenen Regeln. Wo du nichts einstellst, gilt die Regel der Overhaul-Mod.
+[*][b]Feste Werte[/b] (Maximallevel, Punkte pro Level, Obergrenzen, Startpunkte) gelten genau wie eingestellt und ersetzen die Zahlen einer Overhaul-Mod.
+[*][b]Zusätzliche Fertigkeiten[/b] von War Sails und The Old Realms haben eigene EP-Regler.
+[/list]
+
+[h2]Laufende Kampagne oder Wechsel der Kurve[/h2]
+[b]Lege vorher einen Sicherungsspielstand an.[/b] Helden behalten ihr Level, wenn sich die Kurve ändert. Passt die Gesamt-EP nicht mehr zum Level, wird der Held auf die Hälfte zum nächsten Level gesetzt; es gibt keine plötzlichen Aufstiege.
+
+[hr][/hr]
+
+[h2]Links[/h2]
+[b]Diese Mod[/b]
+[list]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableLeveling]github.com/muneeb-mashhood/MnB_AdjustableLeveling[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10043]nexusmods.com/mountandblade2bannerlord/mods/10043[/url]
+[*]Anleitung: [url=https://muneeb-mashhood.github.io/MnB_AdjustableLeveling/]muneeb-mashhood.github.io/MnB_AdjustableLeveling[/url]
+[/list]
+
+[b]Original-Mod von [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url][/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2896410558]steamcommunity.com/sharedfiles/filedetails/?id=2896410558[/url]
+[*]GitHub: [url=https://github.com/XT-0xFF/MBAdjustableLeveling]github.com/XT-0xFF/MBAdjustableLeveling[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6519]nexusmods.com/mountandblade2bannerlord/mods/6519[/url]
+[/list]
+
+[b]Meine andere Mod: Adjustable Bandits[/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3663333289]steamcommunity.com/sharedfiles/filedetails/?id=3663333289[/url]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableBandit]github.com/muneeb-mashhood/MnB_AdjustableBandit[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]nexusmods.com/mountandblade2bannerlord/mods/10012[/url]
+[/list]
+
+[h2]Credits[/h2]
+[list]
+[*][b][url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url] (XT-0xFF auf GitHub):[/b] Original-Mod, Design und Code. Die gleichmäßige Lernrate, die Kurven 25 / 3 und 500 / 2 und das Multiplikator-System stammen von ihm.
+[*][b]Ich:[/b] Anpassung an die aktuelle Spielversion, Unterstützung für Overhauls und War Sails, eigene Stufenkurve, laufende Pflege.
+[*]Die Original-Mod wurde von "Leveling Rebalance" inspiriert.
+[/list]
+
+[h2]Hinweis[/h2]
+Die Original-Mod gehört nicht mir. Alle Anerkennung für die Grundlage dieses Projekts gebührt dem ursprünglichen Ersteller, [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]. Diese Version wird mit Erlaubnis des Autors fortgeführt, damit die Mod mit der aktuellen Spielversion funktioniert.
+
+[h2]Feedback[/h2]
+Vorschläge, Ideen und Fehlerberichte sind willkommen. Viel Spaß!

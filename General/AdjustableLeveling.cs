@@ -1,4 +1,4 @@
-using AdjustableLeveling.Leveling;
+﻿using AdjustableLeveling.Leveling;
 using AdjustableLeveling.Settings;
 using AdjustableLeveling.Utility;
 using System;
@@ -47,6 +47,7 @@ namespace AdjustableLeveling.General
 				_isInitialized = true;
 
 				var moduleNames = GetActiveModules();
+				GameValues.SetModules(moduleNames);
 				var skills = SkillCatalog.GetSkills(moduleNames);
 				MCMSettings.Settings = new MCMSettings(skills);
 				MCMSettings.Settings.Build();
@@ -175,21 +176,6 @@ namespace AdjustableLeveling.General
 				}
 				GeneralUtility.Info($"levels: total XP needed:{table}");
 
-				// TEMP-LOG: the settings and the values the game gets from the model.
-				if (DebugTraceUtility.TemporaryVerbose && MCMSettings.Settings is MCMSettings settings)
-				{
-					var values = typeof(MCMSettings)
-						.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
-						.Where(p => p.CanRead && p.PropertyType.IsPrimitive)
-						.Select(p => $"{p.Name}={Convert.ToString(p.GetValue(settings), System.Globalization.CultureInfo.InvariantCulture)}");
-					GeneralUtility.Trace("settings: " + string.Join(", ", values));
-					var changed = settings.SkillXPModifiers.Where(kv => Math.Abs(kv.Value - 1f) > 0.0005f).Select(kv => $"{kv.Key}={kv.Value:0.###}").ToList();
-					GeneralUtility.Trace($"settings: skill sliders={settings.SkillXPModifiers.Count}, not x1: {(changed.Count == 0 ? "none" : string.Join(", ", changed))}");
-					GeneralUtility.Trace(
-						$"model: levels per attribute point={model.LevelsPerAttributePoint}, focus points per level={model.FocusPointsPerLevel}, " +
-						$"max attribute={model.MaxAttribute}, max focus per skill={model.MaxFocusPerSkill}, attribute points at start={model.AttributePointsAtStart}, focus points at start={model.FocusPointsAtStart}");
-				}
-
 				var hero = Hero.MainHero;
 				if (hero != null)
 					GeneralUtility.Info($"levels: player '{hero.Name}': {Patches.DescribeLevel(hero)}");
@@ -236,7 +222,7 @@ namespace AdjustableLeveling.General
 		/// A hero keeps its level when the level curve changes. If its total XP no longer lies between the
 		/// requirement of its level and that of the next one, it is put halfway between the two.
 		/// </summary>
-		private static void FixHeroXpOutOfBounds(Game game)
+		internal static void FixHeroXpOutOfBounds(Game game)
 		{
 			var model = Campaign.Current?.Models?.CharacterDevelopmentModel;
 			var totalXpField = typeof(HeroDeveloper).GetField("_totalXp", BindingFlags.NonPublic | BindingFlags.Instance);

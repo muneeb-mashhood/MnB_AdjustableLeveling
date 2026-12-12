@@ -1,4 +1,4 @@
-using AdjustableLeveling.Settings;
+﻿using AdjustableLeveling.Settings;
 using AdjustableLeveling.Utility;
 using System;
 using System.Collections.Generic;
@@ -16,9 +16,11 @@ namespace AdjustableLeveling.Leveling
 
 		private int[] _required;
 		private bool _custom;
+		private bool _faster;
 		private int _curveBase;
 		private float _curveExponent;
 		private int _maxLevelSetting;
+		private bool _refitting;
 
 		/// <summary>The highest level the model below this mod can reach on its own.</summary>
 		public int GameMaxLevel { get; private set; }
@@ -37,9 +39,10 @@ namespace AdjustableLeveling.Leveling
 
 			if (_required == null
 				|| _custom != settings.UseCustomLevelCurve
+				|| _faster != settings.UseFasterLevelingCurve
 				|| _curveBase != settings.CustomCurveBase
 				|| _curveExponent != settings.CustomCurveExponent
-				|| _maxLevelSetting != settings.MaxCharacterLevel)
+				|| _maxLevelSetting != settings.Changed(GameValues.MaxCharacterLevel))
 				Build(inner, settings);
 
 			if (level < 0)
@@ -51,10 +54,13 @@ namespace AdjustableLeveling.Leveling
 
 		private void Build(CharacterDevelopmentModel inner, MCMSettings settings)
 		{
+			// A rebuild means a setting changed while the table was in use.
+			var rebuilt = _required != null;
 			_custom = settings.UseCustomLevelCurve;
+			_faster = settings.UseFasterLevelingCurve;
 			_curveBase = settings.CustomCurveBase;
 			_curveExponent = settings.CustomCurveExponent;
-			_maxLevelSetting = settings.MaxCharacterLevel;
+			_maxLevelSetting = settings.Changed(GameValues.MaxCharacterLevel);
 
 			// "Unreachable" is whatever the model below reports as the largest possible XP total.
 			var unreachable = inner.GetMaxSkillPoint();
@@ -87,10 +93,11 @@ namespace AdjustableLeveling.Leveling
 			var limit = (double)unreachable - 1d;
 			double total = 0d;
 
-			if (_custom)
+			if (_custom || _faster)
 			{
-				var curveBase = Math.Max(1, _curveBase);
-				var exponent = Math.Max(0f, _curveExponent);
+				// The custom curve wins over the faster curve, which is the fixed curve 500 x Level ^ 2.
+				var curveBase = _custom ? Math.Max(1, _curveBase) : 500;
+				var exponent = _custom ? Math.Max(0f, _curveExponent) : 2f;
 				for (var level = 1; level <= maxLevel; level++)
 				{
 					total += Math.Max(1d, Math.Floor(curveBase * Math.Pow(level, exponent)));
@@ -136,9 +143,28 @@ namespace AdjustableLeveling.Leveling
 
 			_required = required;
 			GeneralUtility.Info(
-				$"levels: curve={(_custom ? $"custom ({_curveBase} x level^{_curveExponent:0.##})" : "game")}, " +
+				$"levels: curve={(_custom ? $"custom ({_curveBase} x level^{_curveExponent:0.##})" : _faster ? "faster (500 x level^2)" : "game")}, " +
 				$"game max level={GameMaxLevel}, max level in effect={maxLevel}, highest reachable level={HighestReachableLevel}" +
 				(HighestReachableLevel > 0 ? $", total XP for it={required[HighestReachableLevel]}" : ""));
+
+			// The curve changed in a running campaign: fit every hero's XP to its level now, so nobody
+			// jumps several levels on the next XP gain. (On loading a campaign this is done separately.)
+			if (rebuilt && !_refitting && TaleWorlds.CampaignSystem.Campaign.Current != null && TaleWorlds.Core.Game.Current != null)
+			{
+				_refitting = true;
+				try
+				{
+					General.AdjustableLeveling.FixHeroXpOutOfBounds(TaleWorlds.Core.Game.Current);
+				}
+				catch (System.Exception exc)
+				{
+					GeneralUtility.TraceOnce("refit-failed", $"heroes: fitting xp after a curve change failed: {exc}");
+				}
+				finally
+				{
+					_refitting = false;
+				}
+			}
 		}
 	}
 }

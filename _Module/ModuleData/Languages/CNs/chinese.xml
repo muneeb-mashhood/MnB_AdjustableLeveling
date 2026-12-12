@@ -6,7 +6,7 @@
 	<strings>
 		<string id="adjlvl_text_ModelNotActive" text="Adjustable Leveling：“{MODEL}”在本模组之后加载，因此等级、属性、专精和学习相关设置不会生效。请在加载顺序中把 Adjustable Leveling 移到该模组下方。" />
 		<string id="adjlvl_text_NewSkills" text="Adjustable Leveling：发现 {COUNT} 个没有独立经验滑块的技能（{SKILLS}）。重启游戏后会为它们添加滑块。" />
-		<string id="adjlvl_inquiryText_LargeLog" text="Adjustable Leveling 的日志已增长到 {SIZE} MB。&#10;&#10;位置：{PATH}&#10;&#10;不排查问题时请在模组选项中关闭日志，并删除旧的日志文件。" />
+		<string id="adjlvl_inquiryText_LargeLog" text="Adjustable Leveling 的日志已增长到 {SIZE} MB。&#xA;&#xA;位置：{PATH}&#xA;&#xA;不排查问题时请在模组选项中关闭日志，并删除旧的日志文件。" />
 		<string id="adjlvl_inquiryTitle_LargeLog" text="Adjustable Leveling：日志文件过大" />
 		<string id="adjlvl_ok" text="确定" />
 		<string id="adjlvl_text_BaseLearningLimit" text="基础学习上限" />
@@ -16,43 +16,42 @@
 		<string id="adjlvl_group_NPCSkills" text="NPC 技能" />
 		<string id="adjlvl_group_ClanSkills" text="家族成员技能" />
 		<string id="adjlvl_group_CompanionSkills" text="同伴技能" />
-		<string id="adjlvl_group_Troops" text="部队" />
 		<string id="adjlvl_group_SmithingResearch" text="锻造研究" />
-		<string id="adjlvl_group_Other" text="日志与重置" />
+		<string id="adjlvl_group_Other" text="其他" />
 		<string id="adjlvl_hint_PlayerSkillSpecific" text="玩家在该技能上获得的经验的倍率，与“玩家技能经验倍率”叠加。[默认：1.00]" />
 		<string id="adjlvl_hint_NPCSkillSpecific" text="NPC 在该技能上获得的经验的倍率，与“NPC 技能经验倍率”叠加。家族成员和同伴有各自的设置。[默认：1.00]" />
 		<string id="adjlvl_hint_ClanSkillSpecific" text="家族成员在该技能上获得的经验的倍率，与“家族技能经验倍率”叠加。[默认：1.00]" />
 		<string id="adjlvl_hint_CompanionSkillSpecific" text="同伴在该技能上获得的经验的倍率，与“同伴技能经验倍率”叠加。[默认：1.00]" />
+		<string id="adjlvl_name_FasterLevelingCurve" text="更快的升级曲线" />
+		<string id="adjlvl_hint_FasterLevelingCurve" text="关闭：升级所需经验按游戏的数值。开启：使用 Adjustable Leveling 1.x 的更快曲线（每升一级需要 500 x 等级 ^ 2，升到 62 级共需 4070 万经验）。警告：请先备份存档。在进行中的战役里更改此项时，英雄保留原等级；经验已不符合该等级的英雄，会从通往下一级的一半处重新开始。[默认：关闭]" />
 		<string id="adjlvl_name_MaxCharacterLevel" text="角色最高等级" />
-		<string id="adjlvl_hint_MaxCharacterLevel" text="角色可达到的最高等级。0 表示使用游戏的数值（原版为 62）。游戏以整数保存经验，上限约为 21 亿，而原版曲线到 62 级就已用掉其中大部分，因此更高的等级只有使用下面的自定义等级曲线才能达到。[默认：0]" />
+		<string id="adjlvl_hint_MaxCharacterLevel" text="调整角色可达到的最高等级。游戏以整数保存经验，上限约为 21 亿，而游戏自身的曲线到 62 级就已用掉其中大部分，因此更高的等级只有使用更快的曲线或自定义等级曲线才能达到。[默认：62]" />
 		<string id="adjlvl_name_CharacterLevelXPModifier" text="角色等级经验倍率" />
 		<string id="adjlvl_hint_CharacterLevelXPModifier" text="计入角色等级的经验的倍率。技能经验不受此项影响。[默认：1.00]" />
+		<string id="adjlvl_name_LevelsPerAttributePoint" text="每个属性点所需等级数" />
+		<string id="adjlvl_hint_LevelsPerAttributePoint" text="获得一个属性点所需的升级次数（原版为 4）。只影响之后的升级。 [默认：4]" />
+		<string id="adjlvl_name_FocusPointsPerLevel" text="每级专精点" />
+		<string id="adjlvl_hint_FocusPointsPerLevel" text="每升一级获得的专精点（原版为 1）。 [默认：1]" />
+		<string id="adjlvl_name_MaxAttributePointsForAttribute" text="单项属性的属性点上限" />
+		<string id="adjlvl_hint_MaxAttributePointsForAttribute" text="单项属性可达到的最高值（原版为 10）。 [默认：10]" />
+		<string id="adjlvl_name_MaxFocusPointsForSkill" text="单项技能的专精点上限" />
+		<string id="adjlvl_hint_MaxFocusPointsForSkill" text="单项技能可投入的专精点上限（原版为 5）。角色界面最多只显示 5 点。 [默认：5]" />
+		<string id="adjlvl_name_AttributePointsAtStart" text="初始属性点" />
+		<string id="adjlvl_hint_AttributePointsAtStart" text="新生成的英雄的初始属性点（原版为 15）。适用于 NPC，不影响玩家的角色创建。 [默认：15]" />
+		<string id="adjlvl_name_FocusPointsAtStart" text="初始专精点" />
+		<string id="adjlvl_hint_FocusPointsAtStart" text="新生成的英雄的初始专精点（原版为 5，有 War Sails 时为 11）。适用于 NPC，不影响玩家的角色创建。 [默认：5，有 War Sails 时为 11]" />
 		<string id="adjlvl_name_CustomLevelCurve" text="使用自定义等级曲线" />
-		<string id="adjlvl_hint_CustomLevelCurve" text="关闭：升级所需经验按游戏（或已加载的大型模组）的数值。开启：每升一级所需经验为 基数 x 等级 ^ 指数，在下方设置。警告：请先备份存档。在进行中的战役里更改此项时，英雄保留原等级；经验已不符合该等级的英雄，会从通往下一级的一半处重新开始。[默认：关闭]" />
+		<string id="adjlvl_hint_CustomLevelCurve" text="开启：每升一级所需经验为 基数 x 等级 ^ 指数，在下方设置；它会取代游戏的曲线和更快的曲线。警告：请先备份存档。在进行中的战役里更改此项时，英雄保留原等级；经验已不符合该等级的英雄，会从通往下一级的一半处重新开始。[默认：关闭]" />
 		<string id="adjlvl_name_CustomCurveBase" text="自定义曲线：基数" />
 		<string id="adjlvl_hint_CustomCurveBase" text="仅在使用自定义等级曲线时生效。从 N-1 级升到 N 级所需经验为 基数 x N ^ 指数。基数 25、指数 3 时，升到 62 级共需 9500 万经验；基数 500、指数 2 时共需 4100 万。[默认：25]" />
 		<string id="adjlvl_name_CustomCurveExponent" text="自定义曲线：指数" />
 		<string id="adjlvl_hint_CustomCurveExponent" text="仅在使用自定义等级曲线时生效。数值越高，后期等级比前期贵得越多；为 0 时每级所需经验相同。总经验会超过约 21 亿的等级无法达到。[默认：3.00]" />
-		<string id="adjlvl_name_LevelsPerAttributePoint" text="每个属性点所需等级数" />
-		<string id="adjlvl_hint_LevelsPerAttributePoint" text="获得一个属性点所需的升级次数。0 表示使用游戏的数值（原版为 4）。只影响之后的升级。[默认：0]" />
-		<string id="adjlvl_name_FocusPointsPerLevel" text="每级专精点" />
-		<string id="adjlvl_hint_FocusPointsPerLevel" text="每升一级获得的专精点。0 表示使用游戏的数值（原版为 1）。[默认：0]" />
-		<string id="adjlvl_name_MaxAttributePointsForAttribute" text="单项属性的属性点上限" />
-		<string id="adjlvl_hint_MaxAttributePointsForAttribute" text="单项属性可达到的最高值。0 表示使用游戏的数值（原版为 10）。[默认：0]" />
-		<string id="adjlvl_name_MaxFocusPointsForSkill" text="单项技能的专精点上限" />
-		<string id="adjlvl_hint_MaxFocusPointsForSkill" text="单项技能可投入的专精点上限。0 表示使用游戏的数值（原版为 5）。角色界面最多只显示 5 点。[默认：0]" />
-		<string id="adjlvl_name_AttributePointsAtStart" text="初始属性点" />
-		<string id="adjlvl_hint_AttributePointsAtStart" text="新生成的英雄的初始属性点。适用于 NPC，不影响玩家的角色创建。0 表示使用游戏的数值（原版为 15）。[默认：0]" />
-		<string id="adjlvl_name_FocusPointsAtStart" text="初始专精点" />
-		<string id="adjlvl_hint_FocusPointsAtStart" text="新生成的英雄的初始专精点。适用于 NPC，不影响玩家的角色创建。0 表示使用游戏的数值（原版为 5，有 War Sails 时为 11）。[默认：0]" />
-		<string id="adjlvl_name_LearningLimitAttribute" text="属性提供的学习上限倍率" />
-		<string id="adjlvl_hint_LearningLimitAttribute" text="技能学习上限中来自属性点的部分的倍率（原版为第一点之后每点 10）。[默认：1.00]" />
-		<string id="adjlvl_name_LearningLimitFocus" text="专精提供的学习上限倍率" />
-		<string id="adjlvl_hint_LearningLimitFocus" text="技能学习上限中来自专精点的部分的倍率（原版为每点 30）。[默认：1.00]" />
+		<string id="adjlvl_name_LearningLimitAttributePoint" text="每点属性提高的学习上限" />
+		<string id="adjlvl_hint_LearningLimitAttributePoint" text="第一点之后的每点属性使该属性下技能的学习上限提高多少（原版为 10）。如果大型模组使用其他数值，则按相同比例缩放。[默认：10]" />
+		<string id="adjlvl_name_LearningLimitFocusPoint" text="每点专精提高的学习上限" />
+		<string id="adjlvl_hint_LearningLimitFocusPoint" text="每点专精使其技能的学习上限提高多少（原版为 30）。如果大型模组使用其他数值，则按相同比例缩放。[默认：30]" />
 		<string id="adjlvl_name_BaseLearningLimit" text="基础学习上限" />
 		<string id="adjlvl_hint_BaseLearningLimit" text="加到每项技能的学习上限上，使技能在没有专精点和属性点的情况下也能学到这个等级。[默认：0]" />
-		<string id="adjlvl_name_SmoothLearningRate" text="使用平滑学习速率" />
-		<string id="adjlvl_hint_SmoothLearningRate" text="关闭：使用游戏（或已加载的大型模组）的学习速率。开启：改用 Adjustable Leveling 1.x 的学习速率。它起始较高，随着技能接近学习上限而平稳下降，而不是保持不变然后骤降为零。[默认：关闭]" />
 		<string id="adjlvl_name_MinLearningRate" text="最低学习速率" />
 		<string id="adjlvl_hint_MinLearningRate" text="学习速率不会低于此值，因此设为大于 0 时，技能超过学习上限后仍会继续成长。[默认：0.00]" />
 		<string id="adjlvl_name_MaxLearningRate" text="最高学习速率" />
@@ -65,24 +64,22 @@
 		<string id="adjlvl_hint_ClanSkillXPModifier" text="玩家家族成员获得的全部技能经验的倍率。[默认：1.00]" />
 		<string id="adjlvl_name_CompanionSkillXPModifier" text="同伴技能经验倍率" />
 		<string id="adjlvl_hint_CompanionSkillXPModifier" text="同伴获得的全部技能经验的倍率。[默认：1.00]" />
+		<string id="adjlvl_name_SmoothLearningRate" text="使用平滑学习速率" />
+		<string id="adjlvl_hint_SmoothLearningRate" text="关闭：使用游戏（或已加载的大型模组）的学习速率。开启：改用 Adjustable Leveling 1.x 的学习速率。它起始较高，随着技能接近学习上限而平稳下降，而不是保持不变然后骤降为零。[默认：关闭]" />
 		<string id="adjlvl_name_TroopXPModifier" text="部队经验倍率" />
 		<string id="adjlvl_hint_TroopXPModifier" text="普通部队为下一次升级获得的经验的倍率。队伍界面中的经验数字仍显示未修改的需求。[默认：1.00]" />
+		<string id="adjlvl_name_EnableLogging" text="启用日志" />
+		<string id="adjlvl_hint_EnableLogging" text="把每次经验变化的详情写入 文档\Mount and Blade II Bannerlord\Configs\ModLogs\AdjustableLeveling.log。该文件增长很快，请只在排查问题时开启。错误始终会被记录。[默认：关闭]" />
+		<string id="adjlvl_name_OpenLogFolder" text="打开日志文件夹" />
+		<string id="adjlvl_button_OpenLogFolder" text="打开日志文件夹" />
+		<string id="adjlvl_hint_OpenLogFolder" text="在资源管理器中打开 Adjustable Leveling 日志文件所在的文件夹。" />
+		<string id="adjlvl_name_ResetFromJson" text="从默认 JSON 重置设置" />
+		<string id="adjlvl_button_ResetFromJson" text="从 JSON 重置" />
+		<string id="adjlvl_hint_ResetFromJson" text="从 ModuleData/adjustableleveling.defaults.json 加载并应用设置。重新打开 MCM 可查看更新后的数值。" />
 		<string id="adjlvl_name_PartResearch" text="部件研究倍率" />
 		<string id="adjlvl_hint_PartResearch" text="通过锻造和熔炼获得的、用于解锁锻造部件的研究点数的倍率。[默认：1.00]" />
 		<string id="adjlvl_name_FreeBuildPartResearch" text="自由锻造部件研究倍率" />
 		<string id="adjlvl_hint_FreeBuildPartResearch" text="在自由锻造模式下打造武器时获得的研究点数的额外倍率。[默认：1.00]" />
-		<string id="adjlvl_name_EnableLogging" text="启用日志" />
-		<string id="adjlvl_hint_EnableLogging" text="把每次经验变化的详情写入 文档\Mount and Blade II Bannerlord\Configs\ModLogs\AdjustableLeveling.log。该文件增长很快，请只在排查问题时开启。错误始终会被记录。[默认：关闭]" />
-		<string id="adjlvl_name_OpenLogFolder" text="打开日志文件夹" />
-		<string id="adjlvl_button_OpenLogFolder" text="打开" />
-		<string id="adjlvl_hint_OpenLogFolder" text="在资源管理器中打开 Adjustable Leveling 日志文件所在的文件夹。" />
-		<string id="adjlvl_name_ResetAll" text="将所有设置重置为默认值" />
-		<string id="adjlvl_button_ResetAll" text="重置" />
-		<string id="adjlvl_hint_ResetAll" text="把 Adjustable Leveling 的每项设置恢复为默认值，即游戏或已加载的大型模组的数值。重新打开模组选项即可看到刷新后的数值。" />
-		<string id="adjlvl_inquiryTitle_ResetAll" text="重置设置" />
-		<string id="adjlvl_inquiryText_ResetAll" text="要把 Adjustable Leveling 的所有设置恢复为默认值吗？" />
-		<string id="adjlvl_yes" text="是" />
-		<string id="adjlvl_no" text="否" />
-		<string id="adjlvl_text_ResetDone" text="Adjustable Leveling：设置已重置为默认值。重新打开模组选项即可看到。" />
+		<string id="adjlvl_text_ResetDone" text="Adjustable Leveling：设置已从默认 JSON 重置。重新打开 MCM 可查看更新后的数值。" />
 	</strings>
 </base>

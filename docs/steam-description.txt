@@ -1,0 +1,140 @@
+[h1]Adjustable Leveling[/h1]
+Set how fast characters level, how far skills can be trained, and how much XP skills, troops and smithing research give.
+
+[b]Every setting starts at the game's own value.[/b] Installing the mod changes nothing until you move a slider.
+
+Built for Bannerlord 1.5.7. Works with War Sails, TAOM and The Old Realms.
+
+[b]Full guide with interactive charts:[/b] [url=https://muneeb-mashhood.github.io/MnB_AdjustableLeveling/]muneeb-mashhood.github.io/MnB_AdjustableLeveling[/url]
+
+[hr][/hr]
+
+[h2]Requirements[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2859188632]Harmony[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2859238197]Mod Configuration Menu v5[/url]
+[/list]
+Load order: below War Sails and below any overhaul.
+
+[h2]Getting started[/h2]
+[olist]
+[*]Subscribe to this mod and the two requirements.
+[*]In the game, open Options > Mod Options > Adjustable Leveling.
+[*]Change what you want and press Done. No restart needed.
+[/olist]
+Settings changed from the main menu are used for new campaigns. Settings changed inside a campaign are saved for that campaign only.
+
+[hr][/hr]
+
+[h2]Character Leveling[/h2]
+[list]
+[*][b]Faster Leveling Curve:[/b] 500 x level^2 XP per level. Level 62 needs 40.7 million XP instead of the game's 2 billion.
+[*][b]Use Custom Level Curve:[/b] choose your own Base and Exponent. XP for level N = Base x N^Exponent.
+[*][b]Maximum Character Level:[/b] up to 1024. Levels above 62 need the faster or the custom curve.
+[*][b]Character Level XP Modifier:[/b] how much skill XP counts towards character levels.
+[*][b]Levels per Attribute Point[/b] and [b]Focus Points per Level.[/b]
+[*][b]Max Attribute Points for Attribute[/b] and [b]Max Focus Points for Skill.[/b] The character screen shows at most 5 focus points.
+[*][b]Attribute Points at Start[/b] and [b]Focus Points at Start.[/b]
+[/list]
+
+[table]
+[tr][th]Level curve[/th][th]XP for the next level[/th][th]Total XP for level 62[/th][/tr]
+[tr][td]Game (default)[/td][td]previous step + 1,000 + 20%[/td][td]2,027,685,990[/td][/tr]
+[tr][td]Faster Leveling Curve[/td][td]500 x level^2[/td][td]40,687,500[/td][/tr]
+[tr][td]Custom 25 / 3 (the 1.x curve)[/td][td]25 x level^3[/td][td]95,355,225[/td][/tr]
+[/table]
+
+[h2]Skill Leveling[/h2]
+[list]
+[*][b]Learning limit:[/b] Base Learning Limit, and the increase per attribute point and per focus point.
+[*][b]Use Smooth Learning Rate:[/b] replaces the game's learning rate with a gradual one (see below).
+[*][b]Minimum and Maximum Learning Rate.[/b] A minimum above 0 means skills never stop improving.
+[*][b]Skill XP Modifier[/b] for the player, NPCs, clan members and companions.
+[*][b]Per-skill modifiers[/b] for every skill, separately for each of those four groups.
+[/list]
+[b]Total skill gain[/b] = skill gain x hero modifier x skill modifier
+
+[h2]Smooth learning rate[/h2]
+In the base game a skill learns at full speed up to its learning limit and then stops almost at once.
+
+With [b]Use Smooth Learning Rate[/b] on, the rate starts higher and falls steadily as the skill approaches the limit, reaching zero at the limit. It is designed for the 1.x learning limits: Base Learning Limit 50, 3 per attribute point, 50 per focus point.
+
+Example with 6 attribute points and 3 focus points, 1.x limits (learning limit 215):
+[table]
+[tr][th]Skill[/th][th]Base game[/th][th]Smooth[/th][/tr]
+[tr][td]0[/td][td]x8.00[/td][td]x9.00[/td][/tr]
+[tr][td]100[/td][td]x8.00[/td][td]x6.00[/td][/tr]
+[tr][td]200[/td][td]x8.00[/td][td]x3.00[/td][/tr]
+[tr][td]215[/td][td]x8.00[/td][td]x0.00[/td][/tr]
+[/table]
+The guide page has a chart where you can pick your own attribute and focus points.
+
+[h2]Other[/h2]
+[list]
+[*][b]Troop XP Modifier:[/b] XP troops gain towards upgrades.
+[*][b]Part Research Modifier:[/b] smithing part research from smithing and smelting.
+[*][b]Free Build Part Research Modifier:[/b] part research in free build mode, on top of the game's own reduced rate.
+[*][b]Reset settings from defaults JSON:[/b] sets everything back to the values in the mod's defaults file, which you can edit to keep your own preset.
+[*][b]Enable Logging[/b] for troubleshooting.
+[/list]
+
+[hr][/hr]
+
+[h2]Play like Adjustable Leveling 1.x[/h2]
+The original mod changed leveling as soon as it was installed. This version starts at the game's values, so set these to get the original behaviour:
+[list]
+[*]Use Custom Level Curve on with Base 25 and Exponent 3, or Faster Leveling Curve on
+[*]Use Smooth Learning Rate on
+[*]Base Learning Limit 50
+[*]Learning Limit Increase per Attribute Point 3
+[*]Learning Limit Increase per Focus Point 50
+[/list]
+
+[h2]Compatibility[/h2]
+[list]
+[*][b]War Sails, TAOM, The Old Realms, other overhauls:[/b] the mod works on top of the leveling rules that are loaded. Where you have not set a value, the overhaul's rule stays in effect.
+[*][b]Hard values[/b] (maximum level, points per level, caps, starting points) are applied exactly as set, so they replace an overhaul's own numbers.
+[*][b]Extra skills[/b] of War Sails and The Old Realms get their own XP sliders. Skills of other overhauls appear after a campaign has been loaded once and the game restarted.
+[/list]
+
+[h2]Adding to a running campaign or switching the level curve[/h2]
+[b]Create a backup save first.[/b]
+
+Heroes keep their level when the curve changes. A hero whose total XP no longer fits that level is set to halfway to the next level, so nobody gets sudden level-ups. Switching back and forth is not recommended.
+
+[hr][/hr]
+
+[h2]Links[/h2]
+[b]This mod[/b]
+[list]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableLeveling]github.com/muneeb-mashhood/MnB_AdjustableLeveling[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10043]nexusmods.com/mountandblade2bannerlord/mods/10043[/url]
+[*]Guide and charts: [url=https://muneeb-mashhood.github.io/MnB_AdjustableLeveling/]muneeb-mashhood.github.io/MnB_AdjustableLeveling[/url]
+[/list]
+
+[b]Original mod by [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url][/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2896410558]steamcommunity.com/sharedfiles/filedetails/?id=2896410558[/url]
+[*]GitHub: [url=https://github.com/XT-0xFF/MBAdjustableLeveling]github.com/XT-0xFF/MBAdjustableLeveling[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6519]nexusmods.com/mountandblade2bannerlord/mods/6519[/url]
+[/list]
+
+[b]My other mod: Adjustable Bandits[/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3663333289]steamcommunity.com/sharedfiles/filedetails/?id=3663333289[/url]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableBandit]github.com/muneeb-mashhood/MnB_AdjustableBandit[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]nexusmods.com/mountandblade2bannerlord/mods/10012[/url]
+[/list]
+
+[h2]Credits[/h2]
+[list]
+[*][b][url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url] (XT-0xFF on GitHub):[/b] original mod, design and code. The smooth learning rate, the 25 / 3 and 500 / 2 level curves and the modifier system are theirs.
+[*][b]Me:[/b] update to the current game version, overhaul and War Sails support, custom level curve, and ongoing maintenance.
+[*]The original mod took inspiration from "Leveling Rebalance".
+[/list]
+
+[h2]Disclaimer[/h2]
+I do not own the original mod. All credit for the foundation of this project goes to the original creator, [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]. This version is continued with the author's permission, to keep the mod working with the latest game version.
+
+[h2]Feedback[/h2]
+Suggestions, ideas and bug reports are welcome. Enjoy shaping your world exactly the way you want it!

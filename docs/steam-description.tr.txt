@@ -1,0 +1,135 @@
+[h1]Adjustable Leveling[/h1]
+Karakterlerin ne kadar hızlı seviye atlayacağını, yeteneklerin ne kadar geliştirilebileceğini ve yeteneklerin, askerlerin ve demircilik araştırmasının ne kadar TP (XP) kazandıracağını ayarlayın.
+
+[b]Her ayar oyunun kendi değeriyle başlar.[/b] Modu kurmak, siz bir ayarı değiştirene kadar hiçbir şeyi değiştirmez.
+
+Bannerlord 1.5.7 içindir. War Sails, TAOM ve The Old Realms ile çalışır.
+
+[b]Etkileşimli grafikler içeren tam rehber (İngilizce):[/b] [url=https://muneeb-mashhood.github.io/MnB_AdjustableLeveling/]muneeb-mashhood.github.io/MnB_AdjustableLeveling[/url]
+
+Not: Modun oyun içi dili İngilizce, Almanca ve Basitleştirilmiş Çincedir. Bu yüzden ayar adları aşağıda oyunda göründüğü gibi İngilizce yazılmıştır.
+
+[hr][/hr]
+
+[h2]Gereksinimler[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2859188632]Harmony[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2859238197]Mod Configuration Menu v5[/url]
+[/list]
+Yükleme sırası: War Sails'in ve tüm büyük modların (overhaul) altında.
+
+[h2]Başlangıç[/h2]
+[olist]
+[*]Bu moda ve iki gereksinime abone olun.
+[*]Oyunda Options > Mod Options > Adjustable Leveling ekranını açın.
+[*]İstediğinizi değiştirip onaylayın. Yeniden başlatma gerekmez.
+[/olist]
+Ana menüden değiştirilen ayarlar yeni oyunlar için kullanılır. Oyun içinde değiştirilen ayarlar yalnızca o oyun için kaydedilir.
+
+[hr][/hr]
+
+[h2]Karakter seviyesi (Character Leveling)[/h2]
+[list]
+[*][b]Faster Leveling Curve:[/b] seviye başına 500 x seviye^2 TP. 62. seviye, oyunun 2 milyarı yerine 40,7 milyon TP ister.
+[*][b]Use Custom Level Curve:[/b] kendi Base ve Exponent değerleriniz. N. seviye için TP = Base x N^Exponent.
+[*][b]Maximum Character Level:[/b] en fazla 1024. 62'nin üzeri için hızlı ya da özel eğri gerekir.
+[*][b]Character Level XP Modifier:[/b] yetenek TP'sinin karakter seviyesine ne kadar sayılacağı.
+[*][b]Levels per Attribute Point[/b] ve [b]Focus Points per Level.[/b]
+[*][b]Max Attribute Points for Attribute[/b] ve [b]Max Focus Points for Skill.[/b] Karakter ekranı en fazla 5 odak puanı gösterir.
+[*][b]Attribute Points at Start[/b] ve [b]Focus Points at Start.[/b]
+[/list]
+
+[table]
+[tr][th]Seviye eğrisi[/th][th]Sonraki seviye için TP[/th][th]62. seviye için toplam TP[/th][/tr]
+[tr][td]Oyun (varsayılan)[/td][td]önceki adım + 1.000 + %20[/td][td]2.027.685.990[/td][/tr]
+[tr][td]Faster Leveling Curve[/td][td]500 x seviye^2[/td][td]40.687.500[/td][/tr]
+[tr][td]Custom 25 / 3 (1.x eğrisi)[/td][td]25 x seviye^3[/td][td]95.355.225[/td][/tr]
+[/table]
+
+[h2]Yetenekler (Skill Leveling)[/h2]
+[list]
+[*][b]Öğrenme sınırı:[/b] Base Learning Limit ile nitelik puanı ve odak puanı başına artış.
+[*][b]Use Smooth Learning Rate:[/b] oyunun öğrenme hızını kademeli olarak düşen bir hızla değiştirir (aşağıya bakın).
+[*][b]Minimum / Maximum Learning Rate.[/b] 0'ın üzerinde bir minimum, yeteneklerin gelişmeyi hiç bırakmaması demektir.
+[*][b]Skill XP Modifier:[/b] oyuncu, NPC'ler, klan üyeleri ve yoldaşlar için.
+[*][b]Yetenek başına çarpanlar:[/b] her yetenek için, bu dört grubun her birinde ayrı.
+[/list]
+[b]Toplam yetenek kazancı[/b] = kazanç x kahraman çarpanı x yetenek çarpanı
+
+[h2]Smooth learning rate[/h2]
+Ana oyunda bir yetenek, öğrenme sınırına kadar tam hızla gelişir ve sonra neredeyse hemen durur.
+
+[b]Use Smooth Learning Rate[/b] açıkken hız daha yüksek başlar, yetenek sınıra yaklaştıkça düzenli olarak düşer ve sınırda sıfıra iner. 1.x öğrenme sınırları için tasarlanmıştır: Base Learning Limit 50, nitelik puanı başına 3, odak puanı başına 50.
+
+6 nitelik puanı ve 3 odak puanı ile örnek, 1.x sınırları (öğrenme sınırı 215):
+[table]
+[tr][th]Yetenek[/th][th]Ana oyun[/th][th]Smooth[/th][/tr]
+[tr][td]0[/td][td]x8,00[/td][td]x9,00[/td][/tr]
+[tr][td]100[/td][td]x8,00[/td][td]x6,00[/td][/tr]
+[tr][td]200[/td][td]x8,00[/td][td]x3,00[/td][/tr]
+[tr][td]215[/td][td]x8,00[/td][td]x0,00[/td][/tr]
+[/table]
+
+[h2]Diğer[/h2]
+[list]
+[*][b]Troop XP Modifier:[/b] askerlerin terfi için kazandığı TP.
+[*][b]Part Research Modifier[/b] ve [b]Free Build Part Research Modifier:[/b] demircilik parça araştırması.
+[*][b]Reset settings from defaults JSON:[/b] modun varsayılanlar dosyasındaki değerlere döner; bu dosyayı düzenleyebilirsiniz.
+[*][b]Enable Logging:[/b] sorun giderme için.
+[/list]
+
+[hr][/hr]
+
+[h2]Adjustable Leveling 1.x gibi oynamak[/h2]
+[list]
+[*]Use Custom Level Curve açık, Base 25 ve Exponent 3; ya da Faster Leveling Curve açık
+[*]Use Smooth Learning Rate açık
+[*]Base Learning Limit 50, nitelik puanı başına 3, odak puanı başına 50
+[/list]
+
+[h2]Uyumluluk[/h2]
+[list]
+[*][b]War Sails, TAOM, The Old Realms ve diğer büyük modlar:[/b] mod, yüklü kuralların üzerinde çalışır. Bir değer ayarlamadığınız yerde büyük modun kuralı geçerli kalır.
+[*][b]Sabit değerler[/b] (en yüksek seviye, seviye başına puanlar, üst sınırlar, başlangıç puanları) tam olarak ayarlandığı gibi uygulanır ve büyük modun kendi sayılarının yerini alır.
+[*]War Sails ve The Old Realms'in [b]ek yetenekleri[/b] kendi TP ayarlarına sahiptir.
+[/list]
+
+[h2]Devam eden oyuna ekleme veya eğri değiştirme[/h2]
+[b]Önce yedek bir kayıt alın.[/b] Eğri değiştiğinde kahramanlar seviyelerini korur. Toplam TP'si o seviyeye artık uymayan kahraman, sonraki seviyenin yarısına ayarlanır; böylece ani seviye atlamaları olmaz.
+
+[hr][/hr]
+
+[h2]Bağlantılar[/h2]
+[b]Bu mod[/b]
+[list]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableLeveling]github.com/muneeb-mashhood/MnB_AdjustableLeveling[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10043]nexusmods.com/mountandblade2bannerlord/mods/10043[/url]
+[*]Rehber: [url=https://muneeb-mashhood.github.io/MnB_AdjustableLeveling/]muneeb-mashhood.github.io/MnB_AdjustableLeveling[/url]
+[/list]
+
+[b]Orijinal mod: [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url][/b]
+[list]
+[*]Steam Atölyesi: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2896410558]steamcommunity.com/sharedfiles/filedetails/?id=2896410558[/url]
+[*]GitHub: [url=https://github.com/XT-0xFF/MBAdjustableLeveling]github.com/XT-0xFF/MBAdjustableLeveling[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6519]nexusmods.com/mountandblade2bannerlord/mods/6519[/url]
+[/list]
+
+[b]Diğer modum: Adjustable Bandits[/b]
+[list]
+[*]Steam Atölyesi: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3663333289]steamcommunity.com/sharedfiles/filedetails/?id=3663333289[/url]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableBandit]github.com/muneeb-mashhood/MnB_AdjustableBandit[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]nexusmods.com/mountandblade2bannerlord/mods/10012[/url]
+[/list]
+
+[h2]Emeği geçenler[/h2]
+[list]
+[*][b][url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url] (GitHub'da XT-0xFF):[/b] orijinal mod, tasarım ve kod. Smooth learning rate, 25 / 3 ve 500 / 2 seviye eğrileri ve çarpan sistemi ona aittir.
+[*][b]Ben:[/b] güncel oyun sürümüne uyarlama, büyük mod ve War Sails desteği, özel seviye eğrisi, süregelen bakım.
+[*]Orijinal mod "Leveling Rebalance" modundan esinlenmiştir.
+[/list]
+
+[h2]Açıklama[/h2]
+Orijinal modun sahibi ben değilim. Bu projenin temelindeki tüm emek, orijinal yapımcı [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]'a aittir. Bu sürüm, modun güncel oyun sürümüyle çalışmaya devam etmesi için yazarın izniyle sürdürülmektedir.
+
+[h2]Geri bildirim[/h2]
+Öneriler, fikirler ve hata bildirimleri memnuniyetle karşılanır. İyi oyunlar!

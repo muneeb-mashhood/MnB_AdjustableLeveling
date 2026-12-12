@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <!-- SDK-style so it builds with both Visual Studio's MSBuild and the plain .NET SDK ("dotnet build"). -->
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
@@ -23,6 +23,7 @@
     <Compile Include="General\Patches.cs" />
     <Compile Include="Leveling\AdjustableCharacterDevelopmentModel.cs" />
     <Compile Include="Leveling\LevelTable.cs" />
+    <Compile Include="Settings\GameValues.cs" />
     <Compile Include="Settings\MCMSettings.cs" />
     <Compile Include="Settings\SkillCatalog.cs" />
     <Compile Include="Utility\DebugTraceUtility.cs" />
