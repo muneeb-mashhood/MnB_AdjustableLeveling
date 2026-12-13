@@ -81,5 +81,6 @@
 		<string id="adjlvl_name_FreeBuildPartResearch" text="Freies Bauen Teil-Fortschritt Multiplikator" />
 		<string id="adjlvl_hint_FreeBuildPartResearch" text="Zusätzlicher Multiplikator für die Forschungspunkte, wenn eine Waffe im freien Baumodus geschmiedet wird. [Standard: 1.00]" />
 		<string id="adjlvl_text_ResetDone" text="Adjustable Leveling: Einstellungen aus der Standard-JSON zurückgesetzt. MCM erneut öffnen, um die aktualisierten Werte zu sehen." />
+		<string id="adjlvl_text_SettingsCarriedOver" text="Adjustable Leveling: Deine Einstellungen aus der vorherigen Version wurden übernommen." />
 	</strings>
 </base>

@@ -49,8 +49,17 @@ namespace AdjustableLeveling.General
 				var moduleNames = GetActiveModules();
 				GameValues.SetModules(moduleNames);
 				var skills = SkillCatalog.GetSkills(moduleNames);
+
+				// Before the settings are read: bring the settings of 1.x and 2.0 over where this version has none yet.
+				var carriedOver = SettingsMigration.Run(System.IO.Path.Combine(DebugTraceUtility.ConfigsPath, "ModSettings"));
+
 				MCMSettings.Settings = new MCMSettings(skills);
 				MCMSettings.Settings.Build();
+
+				foreach (var line in carriedOver)
+					GeneralUtility.Info($"settings: {line}");
+				if (carriedOver.Any(SettingsMigration.IsCarriedOver))
+					GeneralUtility.Message(new TextObject("{=adjlvl_text_SettingsCarriedOver}Adjustable Leveling: your settings from the previous version were carried over.").ToString());
 
 				GeneralUtility.Info($"start: version {typeof(AdjustableLeveling).Assembly.GetName().Version}, {skills.Count} skills with sliders, modules: {string.Join(", ", moduleNames)}");
 			}

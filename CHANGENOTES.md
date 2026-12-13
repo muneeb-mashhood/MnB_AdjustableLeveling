@@ -1,7 +1,11 @@
 # Adjustable Leveling — Change Notes
 
+## v2.1.1
+- Settings from 1.x and 2.0 are carried over on first start, for the main menu and for each campaign. Values are converted to what they mean now; a 1.x file also switches on the 1.x level curve and the smooth learning rate, which 1.x always used. The old files are left as they are.
+- Settings from 2.0 are used unless they were never changed; then the 1.x file is used if there is one.
+
 ## v2.1.0
-Brings back the settings and the settings screen of 1.x, running on the 2.0 engine for Bannerlord 1.5.7. Settings from 2.0 are not carried over.
+Brings back the settings and the settings screen of 1.x, running on the 2.0 engine for Bannerlord 1.5.7.
 
 - The settings screen is laid out as in 1.x again: Character Leveling, Skill Leveling (with the per-skill groups), Other, Smithing Research, with the 1.x names.
 - Maximum level, levels per attribute point, focus points per level, attribute and focus maximums, starting points and the learning limit per attribute and focus point are plain numbers that are applied as set. Their defaults are the base game's values (62, 4, 1, 10, 5, 15, 5 and 10 / 30; 11 starting focus points with War Sails), so a fresh install plays like the base game.

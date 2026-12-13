@@ -81,5 +81,6 @@
 		<string id="adjlvl_name_FreeBuildPartResearch" text="Free Build Part Research Modifier" />
 		<string id="adjlvl_hint_FreeBuildPartResearch" text="Adjust smithing part research gain rate when in free build mode, on top of what the game gives there. [Default: 1.00]" />
 		<string id="adjlvl_text_ResetDone" text="Adjustable Leveling: settings reset from defaults JSON. Reopen MCM to view refreshed values." />
+		<string id="adjlvl_text_SettingsCarriedOver" text="Adjustable Leveling: your settings from the previous version were carried over." />
 	</strings>
 </base>

@@ -25,6 +25,7 @@
     <Compile Include="Leveling\LevelTable.cs" />
     <Compile Include="Settings\GameValues.cs" />
     <Compile Include="Settings\MCMSettings.cs" />
+    <Compile Include="Settings\SettingsMigration.cs" />
     <Compile Include="Settings\SkillCatalog.cs" />
     <Compile Include="Utility\DebugTraceUtility.cs" />
     <Compile Include="Utility\GeneralUtility.cs" />

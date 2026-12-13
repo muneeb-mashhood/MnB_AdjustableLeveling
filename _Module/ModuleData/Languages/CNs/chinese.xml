@@ -81,5 +81,6 @@
 		<string id="adjlvl_name_FreeBuildPartResearch" text="自由锻造部件研究倍率" />
 		<string id="adjlvl_hint_FreeBuildPartResearch" text="在自由锻造模式下打造武器时获得的研究点数的额外倍率。[默认：1.00]" />
 		<string id="adjlvl_text_ResetDone" text="Adjustable Leveling：设置已从默认 JSON 重置。重新打开 MCM 可查看更新后的数值。" />
+		<string id="adjlvl_text_SettingsCarriedOver" text="Adjustable Leveling：已沿用你在旧版本中的设置。" />
 	</strings>
 </base>
