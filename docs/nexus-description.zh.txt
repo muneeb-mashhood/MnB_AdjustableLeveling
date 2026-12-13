@@ -1,0 +1,141 @@
+[center][size=6][b]Adjustable Leveling（可调升级）[/b][/size][/center]
+自由设定角色升级的速度、技能可以训练到多高，以及技能、部队和锻造研究获得的经验。
+
+[b]所有设置的初始值都是游戏原版数值。[/b]安装后不会有任何变化，直到你自己调整滑块。
+
+适用于 Bannerlord 1.5.7。兼容 War Sails、TAOM 和 The Old Realms。
+
+[b]完整指南（含交互式图表，英文）：[/b][url=https://muneeb-mashhood.github.io/MnB_AdjustableLeveling/]muneeb-mashhood.github.io/MnB_AdjustableLeveling[/url]
+
+[line]
+
+[size=4][b]前置需求[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu v5[/url]
+[/list]
+加载顺序：放在 War Sails 和任何大型整合模组之后。
+
+[size=4][b]快速上手[/b][/size]
+[list=1]
+[*]安装本模组和两个前置模组。
+[*]在游戏中打开 选项 > 模组选项 > Adjustable Leveling。
+[*]修改你想要的设置并确认。无需重启。
+[/list]
+在主菜单修改的设置用于新战役。在战役中修改的设置只保存在该战役中。
+
+[line]
+
+[size=4][b]角色等级[/b][/size]
+[list]
+[*][b]更快的升级曲线：[/b]每级需要 500 x 等级^2 经验。62 级共需 4070 万经验，而原版需要 20 亿。
+[*][b]使用自定义等级曲线：[/b]自行设定基数和指数。第 N 级所需经验 = 基数 x N^指数。
+[*][b]角色最高等级：[/b]最高 1024。超过 62 级需要使用更快的曲线或自定义曲线。
+[*][b]角色等级经验倍率：[/b]技能经验计入角色等级的比例。
+[*][b]每个属性点所需等级数[/b]和[b]每级专精点。[/b]
+[*][b]单项属性的属性点上限[/b]和[b]单项技能的专精点上限。[/b]角色界面最多显示 5 个专精点。
+[*][b]初始属性点[/b]和[b]初始专精点。[/b]
+[/list]
+
+[list]
+[*][b]等级曲线 | 升到下一级所需经验 | 62 级所需总经验[/b]
+[*][b]原版（默认）:[/b] 上一级增量 + 1,000 + 20% | 2,027,685,990
+[*][b]更快的升级曲线:[/b] 500 x 等级^2 | 40,687,500
+[*][b]自定义 25 / 3（1.x 的曲线）:[/b] 25 x 等级^3 | 95,355,225
+[/list]
+
+[size=4][b]技能升级[/b][/size]
+[list]
+[*][b]学习上限：[/b]基础学习上限，以及每点属性和每点专精提高的学习上限。
+[*][b]使用平滑学习速率：[/b]用逐渐下降的学习速率替换原版速率（见下文）。
+[*][b]最低和最高学习速率。[/b]最低值大于 0 时，技能永远不会停止成长。
+[*][b]技能经验倍率：[/b]分别用于玩家、NPC、家族成员和同伴。
+[*][b]单项技能倍率：[/b]每个技能都可单独设置，四类角色各自独立。
+[/list]
+[b]技能总收益[/b] = 技能收益 x 角色倍率 x 技能倍率
+
+[size=4][b]平滑学习速率[/b][/size]
+在原版中，技能在达到学习上限之前全速成长，之后几乎立刻停止。
+
+开启[b]使用平滑学习速率[/b]后，速率起点更高，并随着技能接近上限而平稳下降，到上限时降为零。它是为 1.x 的学习上限设计的：基础学习上限 50，每点属性 3，每点专精 50。
+
+示例：6 点属性、3 点专精，使用 1.x 上限（学习上限 215）：
+[list]
+[*][b]技能 | 原版 | 平滑[/b]
+[*][b]0:[/b] x8.00 | x9.00
+[*][b]100:[/b] x8.00 | x6.00
+[*][b]200:[/b] x8.00 | x3.00
+[*][b]215:[/b] x8.00 | x0.00
+[/list]
+指南页面有一张图表，可以选择你自己的属性点和专精点。
+
+[size=4][b]其他[/b][/size]
+[list]
+[*][b]部队经验倍率：[/b]部队升级所获得的经验。
+[*][b]部件研究倍率：[/b]锻造和熔炼获得的部件研究进度。
+[*][b]自由锻造部件研究倍率：[/b]自由锻造模式下的部件研究进度。
+[*][b]从默认 JSON 重置设置：[/b]恢复为模组默认文件中的数值，你可以编辑该文件保存自己的预设。
+[*][b]启用日志：[/b]用于排查问题。
+[/list]
+
+[line]
+
+[size=4][b]想要 Adjustable Leveling 1.x 的玩法[/b][/size]
+原版模组安装后就会改变升级规则。此版本从游戏原值开始，按以下设置即可恢复原来的效果：
+[list]
+[*]开启使用自定义等级曲线，基数 25、指数 3；或开启更快的升级曲线
+[*]开启使用平滑学习速率
+[*]基础学习上限 50
+[*]每点属性提高的学习上限 3
+[*]每点专精提高的学习上限 50
+[/list]
+
+[size=4][b]兼容性[/b][/size]
+[list]
+[*][b]War Sails、TAOM、The Old Realms 及其他整合模组：[/b]本模组在已加载的升级规则之上运行。你没有设置的地方，整合模组的规则继续生效。
+[*][b]固定数值[/b]（最高等级、每级点数、上限、初始点数）会完全按设置生效，因此会替换整合模组自己的数值。
+[*]War Sails 和 The Old Realms 的[b]额外技能[/b]有各自的经验滑块。
+[/list]
+
+[size=4][b]加入进行中的战役或切换等级曲线[/b][/size]
+[b]请先备份存档。[/b]
+
+切换曲线时角色保持原有等级。如果总经验与该等级不再匹配，会被设为距离下一级一半的位置，因此不会突然连升多级。不建议来回切换。
+
+[line]
+
+[size=4][b]链接[/b][/size]
+[b]本模组[/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3665042349]steamcommunity.com/sharedfiles/filedetails/?id=3665042349[/url]
+[*]GitHub：[url=https://github.com/muneeb-mashhood/MnB_AdjustableLeveling]github.com/muneeb-mashhood/MnB_AdjustableLeveling[/url]
+[*]Nexus Mods：[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10043]nexusmods.com/mountandblade2bannerlord/mods/10043[/url]
+[*]指南和图表：[url=https://muneeb-mashhood.github.io/MnB_AdjustableLeveling/]muneeb-mashhood.github.io/MnB_AdjustableLeveling[/url]
+[/list]
+
+[b]原版模组，作者 [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url][/b]
+[list]
+[*]Steam 创意工坊：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2896410558]steamcommunity.com/sharedfiles/filedetails/?id=2896410558[/url]
+[*]GitHub：[url=https://github.com/XT-0xFF/MBAdjustableLeveling]github.com/XT-0xFF/MBAdjustableLeveling[/url]
+[*]Nexus Mods：[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6519]nexusmods.com/mountandblade2bannerlord/mods/6519[/url]
+[/list]
+
+[b]我的另一个模组：Adjustable Bandits[/b]
+[list]
+[*]Steam 创意工坊：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3663333289]steamcommunity.com/sharedfiles/filedetails/?id=3663333289[/url]
+[*]GitHub：[url=https://github.com/muneeb-mashhood/MnB_AdjustableBandit]github.com/muneeb-mashhood/MnB_AdjustableBandit[/url]
+[*]Nexus Mods：[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]nexusmods.com/mountandblade2bannerlord/mods/10012[/url]
+[/list]
+
+[size=4][b]致谢[/b][/size]
+[list]
+[*][b][url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]（GitHub 上的 XT-0xFF）：[/b]原版模组、设计和代码。平滑学习速率、25 / 3 和 500 / 2 等级曲线以及倍率系统都出自原作者。
+[*][b]我：[/b]适配当前游戏版本，支持整合模组和 War Sails，自定义等级曲线，并持续维护。
+[*]原版模组的灵感来自 "Leveling Rebalance"。
+[/list]
+
+[size=4][b]声明[/b][/size]
+原版模组并非我所有。本项目的基础全部归功于原作者 [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]。此版本经作者许可继续更新，以便模组能在最新游戏版本上运行。
+
+[size=4][b]反馈[/b][/size]
+欢迎提出建议、想法和错误报告。祝你游戏愉快！
