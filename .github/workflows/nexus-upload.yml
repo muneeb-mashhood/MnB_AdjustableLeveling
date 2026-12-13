@@ -1,0 +1,31 @@
+name: Upload to Nexus Mods
+
+# Runs when a GitHub release is published. The release must have the mod zip attached.
+on:
+  release:
+    types: [published]
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the release zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release download "$TAG" --pattern '*.zip' --dir release
+
+      - name: Upload to Nexus Mods
+        shell: pwsh
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          TAG: ${{ github.event.release.tag_name }}
+          NOTES: ${{ github.event.release.body }}
+        run: |
+          $zip = Get-ChildItem release -Filter *.zip | Select-Object -First 1
+          if (-not $zip) { throw 'The release has no zip attached.' }
+          ./_Workshop/NexusUpload.ps1 -Zip $zip.FullName -Version $env:TAG.TrimStart('v') -Changelog $env:NOTES -Upload
